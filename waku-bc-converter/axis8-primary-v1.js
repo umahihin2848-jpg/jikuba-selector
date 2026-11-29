@@ -30,10 +30,11 @@ const C=(function axis8Core(){
  }
  function cal(raw,g,N,k){const b=coeff[k],x=Math.max(1e-6,Math.min(1-1e-6,raw));return 1/(1+Math.exp(-(b[grades.indexOf(g)]+b[6]*Math.log(x/(1-x))+b[7]*N)));}
  function rank(p){return p>=.7?"S":p>=.6?"A":p>=.5?"B":"C";}
+ function gradedScope(grade,surface,name){return ["G1","G2","G3"].includes(grade)&&["芝","ダ","ダート"].includes(surface)&&!/障害|ジャンプ|J[・.\s-]*G(?:[123]|I{1,3})/i.test(norm(name));}
  function preliminary({grade,field,surface,name,ability,finish}){
-  if(!grades.includes(grade)||!Number.isInteger(field)||field<12||field>18||!["芝","ダ","ダート"].includes(surface)||/障害|ジャンプ|J[- ]?G[123]/i.test(name||""))return bad("平地3勝以上・12〜18頭の対象条件外","out");
+  if(!gradedScope(grade,surface,name)||!Number.isInteger(field)||field<12||field>18)return bad("対象外：JRA平地重賞（G1・G2・G3）・12〜18頭のみ","out");
   if(!ability?.ready||!finish?.ready||!Array.isArray(ability.rows)||!Array.isArray(finish.rows))return bad("Ability・M3の計算待ち");
-  if(/^G[123]$/.test(grade)?ability.activeModel!=="C":String(ability.activeModel).toLowerCase()!=="v1")return bad("対象クラスのAbilityモデルが未確定");
+  if(ability.activeModel!=="C")return bad("対象クラスのAbilityモデルが未確定");
   const tied=ability.leaderAmbiguous||finish.m3Top3BoundaryAmbiguous||ability.rows.some(h=>n(h.abilityTieStart)<=3&&n(h.abilityTieEnd)>n(h.abilityTieStart));
   const map=new Map(finish.rows.map(h=>[String(+h.no),h])),rows=ability.rows.map(h=>{const no=String(+h.no),f=map.get(no);return {no,name:norm(h.name),ar:n(h.abilityRank),mr:n(f?.finishRank),matched:!!f&&norm(f.name)===norm(h.name)};});
   if(rows.length!==field||map.size!==field||finish.rows.length!==field||new Set(rows.map(h=>h.no)).size!==field||rows.some(h=>!h.matched||!h.name||!Number.isInteger(+h.no)||+h.no<1||+h.no>18||!Number.isInteger(h.ar)||!Number.isInteger(h.mr)||h.ar<1||h.mr<1||h.ar>field||h.mr>field))return bad("全頭の馬番・馬名・順位の照合待ち");
@@ -133,7 +134,7 @@ const C=(function axis8Core(){
  for(let i=0;i<known.length;i++){const h=known[i],y=77+i*29,axis=h.no===m.axis,partner=m.partners.includes(h.no),fill=axis?"#7358c5":partner?"#0c968b":"#ebf3ed",name=Array.from(h.name),short=name.length>13?name.slice(0,12).join("")+"…":h.name;svg+='<g><title>'+E(h.no+"番 "+h.name+"／"+h.rank.toFixed(1)+"番手")+'</title><text x="34" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#dcefe1">'+h.rank.toFixed(1)+'</text><circle cx="57" cy="'+y+'" r="11" fill="'+fill+'"/><text x="57" y="'+(y+4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+(axis||partner?"#fff":"#183b30")+'">'+E(h.no)+'</text><text x="82" y="'+(y+4)+'" font-size="12" fill="#e4f4e9">'+E(short)+'</text>'+(h.range?'<text x="330" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#b9d4c5">'+h.range.join("〜")+'</text>':'')+'</g>';}
  return {svg:svg+'<text x="53" y="'+(height-8)+'" font-size="11" fill="#dcefe1">後方</text></svg>',known,unknown};
 }
- return {V,preliminary,compute,pl,cal,rank,direct,coverage,formation,verticalFormation,horseDetail,cornerProjection,lateFormation};
+ return {V,gradedScope,preliminary,compute,pl,cal,rank,direct,coverage,formation,verticalFormation,horseDetail,cornerProjection,lateFormation};
 })();root.RSAAxis8Core=C;
 (function ui(root,C){
  if(!root.document)return;
@@ -144,7 +145,7 @@ const C=(function axis8Core(){
  let dirty=true,started=0,timer=0,signature="",target=.75,metric="w",pairText="",pairKey="",latest=null,confirmed=false,snapshot=null,snapshotSig="",renderCount=0;
  function setAnalysisLock(locked){
   analysisLocked=!!locked;const el=$("axis8Primary");if(el)el.dataset.a8Locked=locked?"1":"0";D.documentElement.dataset.axis8Verdict=locked?"skip":"open";
-  for(const id of ["a8AxisDetailFold","a8AxisDetails","a8ResearchFold","a8FourModelCompare","a8ClosingCompare","a8RecordHost","abilityDCompare"]){const item=$(id);if(item)item.hidden=locked;}
+  for(const id of ["a8AxisDetailFold","a8AxisDetails","a8ResearchFold","a8FourModelCompare","a8ClosingCompare","a8RecordHost","abilityDCompare","abilityEResearch"]){const item=$(id);if(item)item.hidden=locked;}
   if(locked){activeTab="axis";lastFormation=null;}selectTab(activeTab);
  }
  function axisVerdict(x){
@@ -171,6 +172,7 @@ const C=(function axis8Core(){
   return el;
  }
  function readInput(){
+  if(!C.gradedScope($("grade")?.value,$("surface")?.value,$("raceName")?.value))return {ready:false,status:$("grade")?.value?"out":"hold",reason:$("grade")?.value?"対象外：JRA平地重賞のみ":"重賞の格（G1・G2・G3）を選択してください"};
   if(dirty||!started||root.RSAAnalysisTransitionState?.status!=="ready")return {ready:false,status:"hold",reason:"レース条件・過去走を入力して解析してください"};
   const a=root.M3PureAbilityState,f=root.Finish600State;
   if(!a?.ready||!f?.ready||Number(a.at)<started||Number(f.at)<started||!Number.isFinite(Number(a.at))||!Number.isFinite(Number(f.at)))return {ready:false,status:"hold",reason:"今回のAbility・M3計算を待っています"};
@@ -205,6 +207,7 @@ const C=(function axis8Core(){
   root.dispatchEvent(new root.CustomEvent("axis8-snapshot-changed"));
  }
  function currentSnapshot(){
+  if(!C.gradedScope($("grade")?.value,$("surface")?.value,$("raceName")?.value))return null;
   if(!snapshot||dirty||!confirmed||root.RSAAnalysisTransitionState?.status!=="ready"||snapshot.generation!==root.RSAAnalysisTransitionState?.generation||snapshot.winInput!==String($("oddsPaste")?.value||"")||pairText!==String($("axis8Pairs")?.value||""))return null;
   if(Object.entries(snapshot.meta).some(([id,value])=>String($(id)?.value||"")!==value))return null;
   return JSON.parse(JSON.stringify(snapshot));
