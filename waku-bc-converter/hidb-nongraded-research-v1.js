@@ -72,9 +72,9 @@ const D=root.document;if(!D)return;
 const $=id=>D.getElementById(id),val=id=>String($(id)?.value??"");
 const fields=["raceDate","venue","raceName","grade","surface","distance","fieldSize","going"];
 const key=()=>JSON.stringify(fields.map(val));
-let start=0,gen=0,runKey="",file=null,confirmed=false,odds="",invalid=true;
+let start=0,gen=0,runKey="",file=null,confirmed=false,odds="",confirmedSignature="",invalid=true;
 function scope(){const n=Number(val("fieldSize"));return C.gradedScope(val("grade"),val("surface"),val("raceName"))&&Number.isInteger(n)&&n>=12&&n<=18;}
-function clear(){confirmed=false;odds="";if($("hidb40Confirm"))$("hidb40Confirm").checked=false;}
+function clear(){confirmed=false;odds="";confirmedSignature="";if($("hidb40Confirm"))$("hidb40Confirm").checked=false;}
 function get(){
  const t=root.RSAAnalysisTransitionState,m=root.MobileAnalysisCoreState,a=root.M3PureAbilityState,f=root.Finish600State;
  if(!scope()||invalid||!start||t?.status!=="ready"||t.generation!==gen||runKey!==key()||file!==$("csvFile")?.files?.[0]||!m?.ready||m.generation!==gen||f?.generation!==gen||!a?.ready||!f?.ready||!(Number(a.at)>=start)||!(Number(f.at)>=start)||(a.generation!=null&&a.generation!==gen))return {ready:false,reason:"CSV・レース条件を確認して今回の解析を実行"};
@@ -85,6 +85,7 @@ function get(){
  const pre=C.preliminary(input);if(!pre.ready)return pre;
  return {ready:true,pre,input};
 }
+function signature(p){return JSON.stringify([p.pre.rows,p.input.ability.rows.map(h=>[h.no,h.logit]),p.input.finish.rows.map(h=>[h.no,h.score])]);}
 function render(){
  const panel=$("hidb40Panel");if(!panel)return;panel.hidden=!scope();if(panel.hidden)return;
  const out=$("hidb40Output"),list=$("hidb40Rows"),confirm=$("hidb40Confirm"),p=get();
@@ -93,7 +94,7 @@ function render(){
  const pre=p.pre;
  for(const h of pre.rows.slice().sort((a,b)=>a.ar-b.ar)){const tr=D.createElement("tr");for(const v of [h.no,h.name,h.ar,h.mr]){const td=D.createElement("td");td.textContent=String(v);tr.append(td);}list.append(tr);}
  if(pre.structure===null){clear();out.textContent=pre.reason;return;}
- if(confirmed&&odds!==val("oddsPaste"))clear();
+ if(confirmed&&(odds!==val("oddsPaste")||confirmedSignature!==signature(p)))clear();
  if(!confirmed){out.textContent="能力一致構造："+pre.structure+"｜馬番・馬名・全頭オッズを確認してください。";return;}
  const x=C.compute(p.input);
  if(!x.ready){out.textContent=x.reason;return;}
@@ -101,7 +102,7 @@ function render(){
 }
 // Fresh read only; no production state or storage writes.
 root.RSAHIDBNonGradedReadV1=Object.freeze({getSnapshot(){
- const p=get();if(!p.ready||!confirmed||odds!==val("oddsPaste")||!$("hidb40Confirm")?.checked)return null;
+ const p=get();if(!p.ready||!confirmed||odds!==val("oddsPaste")||!$("hidb40Confirm")?.checked||confirmedSignature!==signature(p))return null;
  const x=C.compute(p.input);if(!x.ready)return null;
  const m=root.MobileAnalysisCoreState.meta,a=p.input.ability,f=p.input.finish;
  const horses=x.rows.map(h=>{const ar=a.rows.find(v=>String(v.no)===h.no),fr=f.rows.find(v=>String(v.no)===h.no);return {no:Number(h.no),name:h.name,v1_rank:h.ar,m3_rank:h.mr,odds:h.od,v1_score:ar?.logit,m3_score:fr?.score};}).sort((a,b)=>a.no-b.no);
@@ -109,7 +110,7 @@ root.RSAHIDBNonGradedReadV1=Object.freeze({getSnapshot(){
 }});
 function invalidate(){invalid=true;clear();render();}
 function bind(){
- $("hidb40Confirm")?.addEventListener("change",()=>{const p=get();confirmed=!!$("hidb40Confirm").checked&&p.ready&&p.pre.structure!==null;odds=val("oddsPaste");render();});
+ $("hidb40Confirm")?.addEventListener("change",()=>{const p=get();confirmed=!!$("hidb40Confirm").checked&&p.ready&&p.pre.structure!==null;odds=val("oddsPaste");confirmedSignature=confirmed?signature(p):"";render();});
  for(const ev of ["input","change"])D.addEventListener(ev,e=>{if(fields.includes(e.target?.id)||e.target?.id==="csvFile")invalidate();else if(e.target?.id==="oddsPaste"){clear();render();}},true);
  D.addEventListener("click",e=>{if(["parseCsvBtn"].includes(e.target?.id))invalidate();if(["applyOddsBtn","clearOddsBtn"].includes(e.target?.id)){clear();render();}},true);
  root.addEventListener("rsa-analysis-start",()=>{const t=root.RSAAnalysisTransitionState;start=Number(t?.startedWall)||0;gen=t?.generation;runKey=key();file=$("csvFile")?.files?.[0];invalid=false;clear();render();});
