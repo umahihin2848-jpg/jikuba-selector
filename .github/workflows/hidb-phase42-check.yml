@@ -1,0 +1,22 @@
+name: HIDB Phase 42 profile integration
+on:
+  pull_request:
+    paths:
+      - 'waku-bc-converter/**'
+      - '.github/workflows/hidb-phase42-check.yml'
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node waku-bc-converter/tests/hidb-phase40-nongraded.test.cjs
+          node waku-bc-converter/tests/hidb-phase41-record.test.cjs
+          node waku-bc-converter/tests/hidb-phase42-profile.test.cjs
+          node waku-bc-converter/tests/hidb-forward-bridge-v1.test.cjs
+          node waku-bc-converter/tests/hidb-backup-v1.test.cjs
