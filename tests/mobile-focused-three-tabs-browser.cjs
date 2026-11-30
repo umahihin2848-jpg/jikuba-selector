@@ -9,6 +9,14 @@ const {chromium}=require('playwright');
   await page.waitForFunction(()=>window.RSAAddonHealth?.ready===true,null,{timeout:30000});
   assert.equal(await page.locator('#rsaFocusedView').isVisible(),false,'legacy shell hidden');
   assert.equal(await page.locator('#axis8Primary').isVisible(),false,'idle grade gate');
+  // A collapsed input disclosure is valid only if a real user can open it.
+  await page.waitForFunction(()=>document.documentElement.classList.contains('mpuReady'),null,{timeout:15000});
+  if(!(await page.locator('#csvCard').isVisible())){
+    await page.locator('#mpuSetup > summary').waitFor({state:'visible',timeout:10000});
+    if(!(await page.locator('#mpuSetup').evaluate(el=>el.open)))await page.locator('#mpuSetup > summary').click();
+  }
+  await page.locator('#csvCard').waitFor({state:'visible',timeout:10000});
+  await page.locator('#csvFile').waitFor({state:'visible',timeout:10000});
   assert.equal(await page.locator('#csvCard').isVisible(),true,'CSV before grade');
   await page.locator('#fieldSize').fill('16');
   await page.locator('#grade').selectOption('G2');
