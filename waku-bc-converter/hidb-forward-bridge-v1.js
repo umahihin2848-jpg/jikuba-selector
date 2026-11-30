@@ -34,22 +34,32 @@ function open(){return new Promise((resolve,reject)=>{let q;try{q=root.indexedDB
 async function tx(mode,fn){const db=await open();try{return await new Promise((resolve,reject)=>{const t=db.transaction("predictions",mode);let r;t.oncomplete=()=>resolve(r?.result);t.onabort=()=>reject(r?.error||t.error||Error("保存失敗"));t.onerror=()=>{};try{r=fn(t.objectStore("predictions"))}catch(e){t.abort();reject(e)}})}finally{db.close()}}
 const add=x=>tx("readwrite",s=>s.add(x)),all=()=>tx("readonly",s=>s.getAll());
 if(!D)return;
-let busy=false,key="";
+let busy=false,key="",readToken=0,lastExport=null;
 const say=m=>{if($("hidb24Status"))$("hidb24Status").textContent=m};
+async function refreshStored(){
+ const el=$("hidb36Stored");if(!el)return;const token=++readToken,id=norm(val("hidb24RaceId"));
+ el.textContent="端末内記録を確認中…";
+ try{const rows=await all();if(token!==readToken)return;const current=rows.find(r=>r.race?.race_id===id);
+ const state=/^\d{16}$/.test(id)?current?"このレース：保存済み":"このレース：未保存":"レースID入力後に個別確認";
+ const backup=lastExport?(lastExport.count===rows.length?"今回のセッションでJSON書き出し開始済み（保存先未確認）":"書き出し開始後に記録追加あり：再書き出し推奨"):"このセッションのJSON書き出し未確認";
+ el.textContent="端末内 "+rows.length+"件｜"+state+"｜"+backup;
+ }catch(err){if(token===readToken)el.textContent="端末内記録を確認できません。未保存とは限りません。 "+String(err?.message||err);}
+}
 function download(rows){const u=root.URL.createObjectURL(new Blob([JSON.stringify({schema:"hidb-forward-v1",records:rows},null,2)],{type:"application/json;charset=utf-8"}));const a=D.createElement("a");a.href=u;a.download="hidb_predictions.json";D.body.appendChild(a);a.click();a.remove();root.setTimeout(()=>root.URL.revokeObjectURL(u),3000)}
 function refresh(){
  let el=$("hidb24Receipt");
- if(!el){const host=D.querySelector("main.view");if(!host)return;el=D.createElement("details");el.id="hidb24Receipt";el.className="card";el.innerHTML='<summary>HIDB研究記録｜発走前分析を保存</summary><p>軸・購入・予算判定には影響しません。候補と見送りを研究用に記録します。時刻は利用者確認と端末時計です。</p><p id="hidb24Context"></p><label>公式16桁レースID <input id="hidb24RaceId" inputmode="numeric" maxlength="16" autocomplete="off"></label><label>発走予定時刻（JST） <input id="hidb24Time" type="time" step="60"></label><label><input id="hidb24Checked" type="checkbox"> 公式発走時刻・レースIDを照合済み</label><label><input id="hidb24Roster" type="checkbox"> 全馬の馬番・馬名を照合済み</label><button type="button" id="hidb24Save">発走前分析を固定保存</button><button type="button" id="hidb24Export">全記録JSON</button><p id="hidb24Status" role="status" aria-live="polite"></p><small>端末内保存。機種変更・履歴消去で失われる場合があります。PCへのバックアップを推奨。判定保留・取消等は未対応。</small>';
+ if(!el){const host=D.querySelector("main.view");if(!host)return;el=D.createElement("details");el.id="hidb24Receipt";el.className="card";el.innerHTML='<summary>HIDB研究記録｜発走前分析を保存</summary><p>軸・購入・予算判定には影響しません。候補と見送りを研究用に記録します。時刻は利用者確認と端末時計です。</p><p id="hidb24Context"></p><label>公式16桁レースID <input id="hidb24RaceId" inputmode="numeric" maxlength="16" autocomplete="off"></label><label>発走予定時刻（JST） <input id="hidb24Time" type="time" step="60"></label><label><input id="hidb24Checked" type="checkbox"> 公式発走時刻・レースIDを照合済み</label><label><input id="hidb24Roster" type="checkbox"> 全馬の馬番・馬名を照合済み</label><button type="button" id="hidb24Save">発走前分析を固定保存</button><button type="button" id="hidb24Export">全記録JSON</button><p id="hidb36Stored" role="status" aria-live="polite">開いて端末内記録を確認</p><button type="button" id="hidb36Refresh">保存状況を確認</button><p id="hidb24Status" role="status" aria-live="polite"></p><small>端末内保存。機種変更・履歴消去で失われる場合があります。PCへのバックアップを推奨。判定保留・取消等は未対応。</small>';
  const anchor=$("axis8Primary");if(anchor?.parentNode===host)anchor.insertAdjacentElement("afterend",el);else host.appendChild(el);
- el.addEventListener("click",async e=>{const id=e.target?.id;if(!["hidb24Save","hidb24Export"].includes(id)||busy)return;busy=true;try{
+ el.addEventListener("toggle",()=>{if(el.open)refreshStored()});$("hidb24RaceId").addEventListener("input",()=>{++readToken;$("hidb36Stored").textContent="レースID入力中。入力確定後に確認します。"});$("hidb24RaceId").addEventListener("change",refreshStored);el.addEventListener("click",async e=>{const id=e.target?.id;if(id==="hidb36Refresh"){refreshStored();return;}if(!["hidb24Save","hidb24Export"].includes(id)||busy)return;busy=true;try{
  if(id==="hidb24Save"){const p=capture({raceId:norm(val("hidb24RaceId")),time:val("hidb24Time"),checked:$("hidb24Checked").checked,rosterChecked:$("hidb24Roster").checked});await add(p);$("hidb24Checked").checked=false;$("hidb24Roster").checked=false;say("保存しました。JSONをバックアップしてください。");}
- else{const rows=await all();req(rows.length,"保存記録がありません");download(rows);say(rows.length+"件のJSON書き出しを開始しました");}
- }catch(err){say(err?.name==="ConstraintError"?"同じレースIDは保存済みです。上書きしません。":String(err?.message||err))}finally{busy=false;refresh()}});
+ else{const rows=await all();req(rows.length,"保存記録がありません");download(rows);lastExport={count:rows.length};say(rows.length+"件のJSON書き出しを開始しました。保存先は端末のファイルアプリで確認してください。");}
+ }catch(err){say(err?.name==="ConstraintError"?"同じレースIDは保存済みです。上書きしません。":String(err?.message||err))}finally{busy=false;refresh();refreshStored()}});
  }
- const k=JSON.stringify(fields.map(val));if(k!==key){key=k;$("hidb24RaceId").value="";$("hidb24Time").value="";$("hidb24Checked").checked=false;$("hidb24Roster").checked=false;}
+ const k=JSON.stringify(fields.map(val));if(k!==key){key=k;$("hidb24RaceId").value="";$("hidb24Time").value="";$("hidb24Checked").checked=false;$("hidb24Roster").checked=false;if(el.open)refreshStored();}
  const x=root.RSAAxis8PrimaryState;$("hidb24Context").textContent=fields.slice(0,3).map(val).filter(Boolean).join("｜")+"｜"+(x?.ready?x.status==="skip"?"見送り":x.status==="candidate"?"分析成立":"判定待ち":"判定待ち");
  $("hidb24Save").disabled=busy||!x?.ready||!["candidate","skip"].includes(x.status);$("hidb24Export").disabled=busy;
 }
 root.addEventListener("axis8-comparison-changed",refresh);root.addEventListener("axis8-snapshot-changed",refresh);root.addEventListener("rsa-analysis-start",()=>{if($("hidb24Checked")){$("hidb24Checked").checked=false;$("hidb24Roster").checked=false}refresh()});D.addEventListener("change",e=>{if(fields.includes(e.target?.id))refresh()},true);
+root.addEventListener("focus",()=>{if($("hidb24Receipt")?.open)refreshStored()});root.addEventListener("pageshow",()=>{if($("hidb24Receipt")?.open)refreshStored()});
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",refresh,{once:true});else refresh();
 })(window);
