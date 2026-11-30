@@ -2,7 +2,7 @@
 (function(root){'use strict';
 const D=root.document;if(!D||D.getElementById('hidb34'))return;
 const $=id=>D.getElementById(id),norm=v=>String(v??'').normalize('NFKC').trim(),date=v=>/^\d{4}-\d{2}-\d{2}$/.test(v),idok=v=>/^\d{10}$/.test(v),V='axis8-primary-20261125-v1';
-let data=null,key='',loading=0;
+let data=null,nameIndex=null,key='',loading=0;
 function snapshot(){
  const s=root.RSAAxis8SnapshotV1?.getSnapshot?.(),x=root.RSAAxis8PrimaryState,t=root.RSAAnalysisTransitionState;
  if(!s||s.version!==V||s.numberMappingConfirmed!==true||!['S','A','B'].includes(s.tier)||x?.status!=='candidate'||x?.tier!==s.tier||t?.status!=='ready'||s.generation!==t.generation)return null;
@@ -22,12 +22,13 @@ function valid(d){
  for(const r of h[2]){if(!Array.isArray(r)||!date(r[0])||r[0]>d.cutoff)throw Error('履歴データが不正です');hist++;}
  }if(n!==52060||hist!==97970)throw Error('データ件数が不一致です');return d;
 }
+function indexNames(d){const index=new Map();for(const entry of Object.entries(d.horses)){const name=norm(entry[1][0]);if(!index.has(name))index.set(name,[]);index.get(name).push(entry);}return index;}
 function txt(id,v){$(id).textContent=v}
 function option(v,t){const o=D.createElement('option');o.value=v;o.textContent=t;return o}
 function ensure(){if($('hidb34'))return true;const host=$('a8RecordHost');if(!host)return false;const el=D.createElement('details');el.id='hidb34';el.hidden=true;el.className='a8fold';el.innerHTML='<summary>HIDB｜馬個体カルテ参照（研究）</summary><p>過去研究の閲覧専用。能力・軸判定には反映しません。対象日より前の収録走だけを表示します。後年の凍結モデル・確定オッズによる過去研究であり、当時の事前予測ではありません。</p><label>Ver.4専用データ <input id="hidb34File" type="file" accept=".json,application/json"></label><p id="hidb34Status" role="status"></p><label>今回の出走馬 <select id="hidb34Horse"></select></label><p id="hidb34Candidates"></p><label>TARGETで照合した血統登録番号（10桁） <input id="hidb34Id" inputmode="numeric" maxlength="10" autocomplete="off"></label><button type="button" id="hidb34Show">過去カルテを表示</button><div id="hidb34Body" aria-live="polite"></div>';host.appendChild(el);
- $('hidb34File').addEventListener('change',async e=>{const token=++loading;data=null;clear();try{const f=e.target.files?.[0];if(!f||f.size>25*1024*1024)throw Error('専用JSON（25MB以下）を選択してください');const d=valid(JSON.parse(await f.text()));if(token!==loading)return;data=d;txt('hidb34Status','8,287頭の参照データを読込済み。端末内のみ。');}catch(err){if(token===loading)txt('hidb34Status',String(err.message||err));}finally{if(token===loading)refresh()}});
+ $('hidb34File').addEventListener('change',async e=>{const token=++loading;data=null;nameIndex=null;clear();txt('hidb34Status','参照データを読み込み・検証中…');refresh();try{const f=e.target.files?.[0];if(!f||f.size>25*1024*1024)throw Error('専用JSON（25MB以下）を選択してください');const d=valid(JSON.parse(await f.text()));if(token!==loading)return;const index=indexNames(d);data=d;nameIndex=index;txt('hidb34Status','8,287頭の参照データを読込済み。端末内のみ。');}catch(err){if(token===loading)txt('hidb34Status',String(err.message||err));}finally{if(token===loading)refresh()}});
  $('hidb34Horse').addEventListener('change',clear);$('hidb34Id').addEventListener('input',()=>txt('hidb34Body',''));$('hidb34Show').addEventListener('click',show);return true;}
-function matches(s,h){return data&&h?Object.entries(data.horses).filter(([id,v])=>norm(v[0])===norm(h.name)&&v[1].some(r=>r[0]<s.meta.raceDate)):[]}
+function matches(s,h){return data&&nameIndex&&h?(nameIndex.get(norm(h.name))||[]).filter(([id,v])=>v[1].some(r=>r[0]<s.meta.raceDate)):[]}
 function clear(){if(!$('hidb34'))return;$('hidb34Id').value='';txt('hidb34Body','');const s=snapshot(),h=s?.roster.find(v=>String(v.no)===$('hidb34Horse').value),m=s?matches(s,h):[];txt('hidb34Candidates',!data?'データを読み込んでください':m.length?'馬名一致の候補ID（本人確認前）：'+m.map(x=>x[0]).join('、'):'過去の馬名一致候補なし');}
 function refresh(){if(!ensure())return;const s=snapshot(),el=$('hidb34');el.hidden=!s;if(!s){el.open=false;key='';$('hidb34Horse').replaceChildren();clear();return;}const k=JSON.stringify([s.generation,s.meta,s.roster.map(h=>[h.no,h.name])]);if(k!==key){key=k;$('hidb34Horse').replaceChildren(option('','出走馬を選択'),...[...s.roster].sort((a,b)=>Number(a.no)-Number(b.no)).map(h=>option(String(h.no),h.no+'番 '+h.name)));clear();} $('hidb34Show').disabled=!data;}
 function show(){const s=snapshot();txt('hidb34Body','');if(!s){refresh();return;}const h=s.roster.find(v=>String(v.no)===$('hidb34Horse').value),id=norm($('hidb34Id').value),m=matches(s,h).find(v=>v[0]===id);if(!m){txt('hidb34Body','馬名と照合済み個体IDが一致しません。');return;}const b=$('hidb34Body'),put=(tag,t)=>{const el=D.createElement(tag);el.textContent=t;b.appendChild(el)},day=s.meta.raceDate,rows=m[1][1].filter(r=>r[0]<day),hist=m[1][2].filter(r=>r[0]<day),fmt=v=>v==null?'—':typeof v==='number'?String(Math.round(v*10000)/10000):String(v),read=(r,k,f)=>fmt(r[9][k]?.[data.columns[k]?.indexOf(f)]);
