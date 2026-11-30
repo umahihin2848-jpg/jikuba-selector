@@ -173,7 +173,6 @@ const C=(function axis8Core(){
  }
  function annualCheck(){return root.RSAAnnualScope2027?.check($("raceDate")?.value,$("raceName")?.value,$("grade")?.value)||{ok:false,reason:"年間登録リスト未読込"};}
  function readInput(){
-  const annual=annualCheck();if(!annual.ok)return {ready:false,status:"out",reason:annual.reason};
   if(!C.gradedScope($("grade")?.value,$("surface")?.value,$("raceName")?.value))return {ready:false,status:$("grade")?.value?"out":"hold",reason:$("grade")?.value?"対象外：JRA平地重賞のみ":"重賞の格（G1・G2・G3）を選択してください"};
   if(dirty||!started||root.RSAAnalysisTransitionState?.status!=="ready")return {ready:false,status:"hold",reason:"レース条件・過去走を入力して解析してください"};
   const a=root.M3PureAbilityState,f=root.Finish600State;
@@ -209,7 +208,6 @@ const C=(function axis8Core(){
   root.dispatchEvent(new root.CustomEvent("axis8-snapshot-changed"));
  }
  function currentSnapshot(){
-  if(!annualCheck().ok)return null;
   if(!C.gradedScope($("grade")?.value,$("surface")?.value,$("raceName")?.value))return null;
   if(!snapshot||dirty||!confirmed||root.RSAAnalysisTransitionState?.status!=="ready"||snapshot.generation!==root.RSAAnalysisTransitionState?.generation||snapshot.winInput!==String($("oddsPaste")?.value||"")||pairText!==String($("axis8Pairs")?.value||""))return null;
   if(Object.entries(snapshot.meta).some(([id,value])=>String($(id)?.value||"")!==value))return null;

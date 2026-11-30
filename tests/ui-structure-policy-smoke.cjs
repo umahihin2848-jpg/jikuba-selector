@@ -8,8 +8,22 @@ const UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605
   const page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(BASE,{waitUntil:'domcontentloaded',timeout:30000});
-  await page.waitForSelector('#axis8Primary',{state:'visible',timeout:15000});
+  await page.waitForSelector('#axis8Primary',{state:'attached',timeout:15000});
   await page.waitForFunction(()=>window.RSAAddonHealth?.ready===true,null,{timeout:25000});
+  assert.strictEqual(await page.locator('#axis8Primary').isVisible(),false,'initial grade gate');
+  // A collapsed input disclosure is valid only if a real user can open it.
+  await page.waitForFunction(()=>document.documentElement.classList.contains('mpuReady'),null,{timeout:15000});
+  if(!(await page.locator('#csvCard').isVisible())){
+    await page.locator('#mpuSetup > summary').waitFor({state:'visible',timeout:10000});
+    if(!(await page.locator('#mpuSetup').evaluate(el=>el.open)))await page.locator('#mpuSetup > summary').click();
+  }
+  await page.locator('#csvCard').waitFor({state:'visible',timeout:10000});
+  await page.locator('#csvFile').waitFor({state:'visible',timeout:10000});
+  assert.strictEqual(await page.locator('#csvCard').isVisible(),true,'initial CSV access');
+  await page.locator('#fieldSize').fill('16');
+  await page.locator('#grade').selectOption('G2');
+  await page.waitForSelector('#axis8Primary',{state:'visible',timeout:15000});
+  await page.waitForFunction(()=>document.querySelector('#axis8Primary')?.dataset.a8Locked==='0');
   const s=await page.evaluate(()=>({
     shellFlag:Boolean(window.__IOS_MOBILE_SHELL_V2),
     bodyClass:document.body.className,

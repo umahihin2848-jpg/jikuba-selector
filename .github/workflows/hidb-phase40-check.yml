@@ -1,0 +1,21 @@
+name: HIDB Phase 40 independent scope
+on:
+  pull_request:
+    paths:
+      - 'waku-bc-converter/**'
+      - '.github/workflows/hidb-phase40-check.yml'
+permissions:
+  contents: read
+jobs:
+  phase40:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node waku-bc-converter/tests/hidb-phase40-nongraded.test.cjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1 && npx playwright install --with-deps chromium
+      - run: python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/hidb-http.log 2>&1 &
+      - run: node waku-bc-converter/tests/hidb-phase40-browser.cjs
