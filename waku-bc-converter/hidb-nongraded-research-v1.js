@@ -99,6 +99,14 @@ function render(){
  if(!x.ready){out.textContent=x.reason;return;}
  out.textContent="研究判定 "+x.tier+"｜"+(x.status==="skip"?"見送り（参考）":"候補（参考）")+"｜"+x.axis.no+"番 "+x.axis.name+"｜構造 "+x.structure+"｜較正参考値 勝 "+(x.calibrated[0]*100).toFixed(1)+"%／連対 "+(x.calibrated[1]*100).toFixed(1)+"%／3着内 "+(x.calibrated[2]*100).toFixed(1)+"%";
 }
+// Fresh read only; no production state or storage writes.
+root.RSAHIDBNonGradedReadV1=Object.freeze({getSnapshot(){
+ const p=get();if(!p.ready||!confirmed||odds!==val("oddsPaste")||!$("hidb40Confirm")?.checked)return null;
+ const x=C.compute(p.input);if(!x.ready)return null;
+ const m=root.MobileAnalysisCoreState.meta,a=p.input.ability,f=p.input.finish;
+ const horses=x.rows.map(h=>{const ar=a.rows.find(v=>String(v.no)===h.no),fr=f.rows.find(v=>String(v.no)===h.no);return {no:Number(h.no),name:h.name,v1_rank:h.ar,m3_rank:h.mr,odds:h.od,v1_score:ar?.logit,m3_score:fr?.score};}).sort((a,b)=>a.no-b.no);
+ return JSON.parse(JSON.stringify({version:C.V,generation:gen,race:{date:m.date,venue:m.venue,name:m.raceName,grade:m.grade,surface:m.surface,distance:m.distance,field_size:m.fieldSize},going:m.going,status:x.status,tier:x.tier,axis:Number(x.axis.no),structure:x.structure,calibrated:x.calibrated,horses}));
+}});
 function invalidate(){invalid=true;clear();render();}
 function bind(){
  $("hidb40Confirm")?.addEventListener("change",()=>{const p=get();confirmed=!!$("hidb40Confirm").checked&&p.ready&&p.pre.structure!==null;odds=val("oddsPaste");render();});
