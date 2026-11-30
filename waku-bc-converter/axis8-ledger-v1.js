@@ -38,13 +38,14 @@
  let current="",listSig="",inputSig="",noteRace="",locked=false;
  function records(){const raw=root.localStorage.getItem(key);if(raw===null)return [];const a=JSON.parse(raw);if(!Array.isArray(a)||a.some(r=>r?.version!==C.version||typeof r.key!=="string"||!r.forecast))throw Error("保存データの形式が不正です。上書きしません");return a;}
  function write(a){root.localStorage.setItem(key,JSON.stringify(a));}
+ function registeredSnapshot(){const s=root.RSAAxis8SnapshotV1?.getSnapshot();const m=s?.meta;return m&&root.RSAAnnualScope2027?.check(m.raceDate,m.raceName,m.grade)?.ok===true?s:null;}
  function say(t){const e=$("a8LedgerStatus");if(e)e.textContent=t;}
  function ensure(){if($("axis8Ledger"))return true;const host=$("a8RecordHost")||$("axis8Primary");if(!host)return false;
   const el=D.createElement("details");el.id="axis8Ledger";el.open=false;el.innerHTML='<summary>予想記録・結果照合（新版）</summary><p>発走前の予測を固定。馬券や金額は記録しません。保存はこの端末のみ。発走前かは自己申告です。</p><div id="a8LedgerCurrent"></div><label>予想メモ<textarea id="a8LedgerNotes" maxlength="4000" rows="3"></textarea></label><label><input type="checkbox" id="a8LedgerAttest"> 発走前・確定馬番を確認済み</label><button type="button" id="a8LedgerFreeze">予測を固定</button><hr><label>保存したレース<select id="a8LedgerPick"></select></label><div id="a8LedgerRecord"></div><div id="a8LedgerOutcome" hidden><label>確定1・2・3着の馬番（順番）<input id="a8LedgerTop" placeholder="5 8 3"></label><label>初角の全馬通過順（任意、同着・並列・取消は入力しない）<textarea id="a8LedgerCorner" rows="2"></textarea></label><button type="button" id="a8LedgerSettle">結果を固定</button></div><button type="button" id="a8LedgerExport">全記録JSONを保存</button><p id="a8LedgerStatus" role="status" aria-live="polite"></p>';
   host.appendChild(el);
   el.addEventListener("change",e=>{if(e.target.id==="a8LedgerPick"){current=e.target.value;try{showRecord(true);}catch(err){say(String(err.message||err));}}if(e.target.id==="a8LedgerAttest")refresh();});
   el.addEventListener("click",e=>{const id=e.target.id;if(!["a8LedgerFreeze","a8LedgerSettle","a8LedgerExport"].includes(id)||locked)return;locked=true;try{
-   if(id==="a8LedgerFreeze"){const s=root.RSAAxis8SnapshotV1?.getSnapshot();if(!s)throw Error("現在の予測は未確定です");const a=records(),rec=C.freeze(s,a,$("a8LedgerNotes").value,new Date().toISOString(),$("a8LedgerAttest").checked);write([...a,rec]);current=rec.key;$("a8LedgerNotes").value="";$("a8LedgerAttest").checked=false;refresh();say("予測を固定しました");}
+   if(id==="a8LedgerFreeze"){const s=registeredSnapshot();if(!s)throw Error("現在の予測は未確定です");const a=records(),rec=C.freeze(s,a,$("a8LedgerNotes").value,new Date().toISOString(),$("a8LedgerAttest").checked);write([...a,rec]);current=rec.key;$("a8LedgerNotes").value="";$("a8LedgerAttest").checked=false;refresh();say("予測を固定しました");}
    if(id==="a8LedgerSettle"){const a=records(),i=a.findIndex(r=>r.key===current);if(i<0)throw Error("保存レースを選択してください");a[i]=C.settle(a[i],$("a8LedgerTop").value,$("a8LedgerCorner").value,new Date().toISOString());write(a);showRecord(true);say("結果を固定しました");}
    if(id==="a8LedgerExport"){const url=root.URL.createObjectURL(new Blob([JSON.stringify({version:C.version,records:records()},null,2)],{type:"application/json"})),a=D.createElement("a");a.href=url;a.download="axis8-predictions.json";D.body.appendChild(a);a.click();a.remove();setTimeout(()=>root.URL.revokeObjectURL(url),1000);}
   }catch(err){say(String(err.message||err));}finally{locked=false;}});
@@ -58,7 +59,7 @@
  function refresh(){
   if(!ensure())return;
   try{
-   const a=records(),s=root.RSAAxis8SnapshotV1?.getSnapshot(),k=s?C.raceKey(s):"",sig=JSON.stringify([k,s?.generation,s?.winInput,s?.pairInput,s?.target,s?.metric,s?.tier,s?.axis?.no]);
+   const a=records(),s=registeredSnapshot(),k=s?C.raceKey(s):"",sig=JSON.stringify([k,s?.generation,s?.winInput,s?.pairInput,s?.target,s?.metric,s?.tier,s?.axis?.no]);
    if(sig!==inputSig){inputSig=sig;$("a8LedgerAttest").checked=false;}
    if(k&&noteRace!==k){if(noteRace)$("a8LedgerNotes").value="";noteRace=k;}
    const exists=k&&a.some(r=>r.key===k);
