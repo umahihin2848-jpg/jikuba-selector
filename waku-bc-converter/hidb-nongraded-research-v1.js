@@ -40,6 +40,7 @@ const C=(()=>{
   const map=new Map(finish.rows.map(h=>[String(+h.no),h])),rows=ability.rows.map(h=>{const no=String(+h.no),f=map.get(no);return {no,name:norm(h.name),ar:n(h.abilityRank),mr:n(f?.finishRank),matched:!!f&&norm(f.name)===norm(h.name)};});
   if(rows.length!==field||map.size!==field||finish.rows.length!==field||new Set(rows.map(h=>h.no)).size!==field||rows.some(h=>!h.matched||!h.name||!Number.isInteger(+h.no)||+h.no<1||+h.no>18||!Number.isInteger(h.ar)||!Number.isInteger(h.mr)||h.ar<1||h.mr<1||h.ar>field||h.mr>field))return bad("全頭の馬番・馬名・順位の照合待ち");
   const uniqueTop=["ar","mr"].every(k=>[1,2,3].every(i=>rows.filter(h=>h[k]===i).length===1));
+  if(rows.some(h=>+h.no>field)||new Set(rows.map(h=>h.name)).size!==field)return bad("全頭の確定馬番・馬名が不一致");
   if(tied||!uniqueTop)return {ready:true,structure:null,candidates:[],rows,reason:"上位順位の同点：構造判定保留"};
   const candidates=rows.filter(h=>h.ar<=3&&h.mr<=3).sort((a,b)=>a.ar-b.ar),structure=candidates.length?candidates.map(h=>"A"+h.ar).join("+"):"none";
   return {ready:true,structure,candidates,rows};
@@ -72,11 +73,11 @@ const $=id=>D.getElementById(id),val=id=>String($(id)?.value??"");
 const fields=["raceDate","venue","raceName","grade","surface","distance","fieldSize","going"];
 const key=()=>JSON.stringify(fields.map(val));
 let start=0,gen=0,runKey="",file=null,confirmed=false,odds="",invalid=true;
-function scope(){return C.gradedScope(val("grade"),val("surface"),val("raceName"));}
+function scope(){const n=Number(val("fieldSize"));return C.gradedScope(val("grade"),val("surface"),val("raceName"))&&Number.isInteger(n)&&n>=12&&n<=18;}
 function clear(){confirmed=false;odds="";if($("hidb40Confirm"))$("hidb40Confirm").checked=false;}
 function get(){
  const t=root.RSAAnalysisTransitionState,m=root.MobileAnalysisCoreState,a=root.M3PureAbilityState,f=root.Finish600State;
- if(!scope()||invalid||!start||t?.status!=="ready"||t.generation!==gen||runKey!==key()||file!==$("csvFile")?.files?.[0]||!m?.ready||m.generation!==gen||f?.generation!==gen||!a?.ready||!f?.ready||!(Number(a.at)>=start)||!(Number(f.at)>=start))return {ready:false,reason:"CSV・レース条件を確認して今回の解析を実行"};
+ if(!scope()||invalid||!start||t?.status!=="ready"||t.generation!==gen||runKey!==key()||file!==$("csvFile")?.files?.[0]||!m?.ready||m.generation!==gen||f?.generation!==gen||!a?.ready||!f?.ready||!(Number(a.at)>=start)||!(Number(f.at)>=start)||(a.generation!=null&&a.generation!==gen))return {ready:false,reason:"CSV・レース条件を確認して今回の解析を実行"};
  const k=m.meta||{}, expected={date:val("raceDate"),venue:val("venue"),raceName:val("raceName"),grade:val("grade"),surface:val("surface"),distance:Number(val("distance")),fieldSize:Number(val("fieldSize")),going:val("going")};
  if(Object.entries(expected).some(([x,y])=>String(k[x])!==String(y)))return {ready:false,reason:"レース条件が不一致：再解析してください"};
  if(!["札幌","函館","福島","新潟","東京","中山","中京","京都","阪神","小倉"].includes(expected.venue)||!file)return {ready:false,reason:"JRA競馬場とCSVを確認"};
