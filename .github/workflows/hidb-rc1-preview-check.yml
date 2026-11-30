@@ -1,0 +1,37 @@
+name: HIDB RC1 pinned archive preview
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/hidb-rc1-preview-check.yml'
+      - 'waku-bc-converter/tests/hidb-rc1-preview.py'
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Export pinned release commit only
+        run: |
+          SHA=88a777c73b8742466257437037a19e93d6461041
+          git archive --format=zip --prefix=jikuba-selector-$SHA/ -o /tmp/hidb-rc1.zip "$SHA"
+          unzip -tq /tmp/hidb-rc1.zip
+      - name: Serve archive with RC1 preview helper
+        run: |
+          python3 waku-bc-converter/tests/hidb-rc1-preview.py /tmp/hidb-rc1.zip --port 8080 >/tmp/preview.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/ > /tmp/index.html && break; sleep 1; done
+          grep -F '88a777c73b8742466257437037a19e93d6461041' /tmp/index.html
+          curl -fsS http://127.0.0.1:8080/waku-bc-converter/v3.html | grep -F 'hidb-market-profile-v1.js'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/.git/config)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8080/)" = 501
+      - run: npm install --no-save --no-package-lock playwright@1.51.1 && npx playwright install --with-deps chromium
+      - name: Full app real CSV research regression through archive server
+        run: node waku-bc-converter/tests/hidb-phase40-browser.cjs
+      - if: always()
+        run: tail -40 /tmp/preview.log || true
