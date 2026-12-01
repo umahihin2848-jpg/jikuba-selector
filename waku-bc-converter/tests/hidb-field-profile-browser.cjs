@@ -31,6 +31,11 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  assert.match(await row.innerText(),csvIdentity?.status==="csv"?/CSV自動照合済/:/馬名一致・未照合/);
  assert.match(await row.innerText(),/市場期待差\s*\+20.0pt/);
  assert.equal(await row.locator(".hidbProfileFold").first().evaluate(e=>e.open),false);
+ assert.equal(await row.locator(".hidbQuickCondition:not(.hidbQuickHead)").count(),5);
+ assert.match(await row.locator(".hidbConditionOverview").innerText(),/1\/1/);
+ assert.match(await row.locator(".hidbConditionOverview").innerText(),/条件差は保留/);
+ assert.match(await row.locator(".hidbConditionOverview").innerText(),/\+20.0pt/);
+ assert.equal(await row.locator(".hidbProfileHero .hidbFieldGapPlus").count(),1);
  if(csvIdentity?.status==="csv")assert.equal(await row.locator("input").count(),0,"no manual ID field for exact CSV match");
  else{await row.getByText("個体IDを確認（任意）",{exact:true}).click();await row.locator("input").fill(id==="2020100002"?"2020100003":"2020100002");await row.getByRole("button",{name:"IDを照合して表示"}).click();assert.match(await row.innerText(),/一致しません/);await row.locator("input").fill(id);await row.getByRole("button",{name:"IDを照合して表示"}).click();assert.match(await row.innerText(),/手動照合済/);}
  await p.locator("#oddsPaste").fill(c.market.winOdds);await p.locator("#hidbFieldConfirm").check();
