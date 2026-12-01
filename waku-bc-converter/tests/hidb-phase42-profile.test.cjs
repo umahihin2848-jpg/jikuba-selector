@@ -12,6 +12,21 @@ const change=(i,val)=>{const d=JSON.parse(JSON.stringify(doc));d.horses["2020100
 fail(()=>C.validate(change(1,"2026010106010111")),"venue");fail(()=>C.validate(change(15,2)),"residual");fail(()=>C.validate(change(6,13)),"finish");fail(()=>C.validate(change(0,"2026-02-30")),"bad date");
 const d=JSON.parse(JSON.stringify(doc));d.horses["2020100002"]={name:"テスト",history:[rows[0]]};d.counts.horses=2;d.counts.starts=13;d.market_coverage.starts_total=13;d.market_coverage.eligible_starts=13;
 const q=C.validate(d);ck(q.index.get("テスト").length===2,"homonym");ck(C.summarize(q,"テスト","2020100002","2026-01-13",meta).n===1,"explicit ID");
+const grid=[["馬名","血統登録番号"],["テスト","2020100001"],["テスト","2020100001"],["別馬","2020100003"]];
+const ids=C.extractIdentity(grid),day="2026-01-13";
+ck(ids.get("テスト").id==="2020100001","repeated past starts same identity");
+ck(C.resolveIdentity(q,"テスト",day,ids.get("テスト")).status==="csv","exact CSV ID resolves homonym");
+ck(C.resolveIdentity(v,"テスト",day).status==="name","unique name provisional only");
+ck(C.resolveIdentity(q,"テスト",day).status==="ambiguous","homonym requires manual");
+ck(C.resolveIdentity(q,"テスト",day,null,"2020100002").status==="manual","manual valid");
+ck(C.resolveIdentity(v,"テスト",day,{status:"csv",id:"2020100002"}).status==="mismatch","never fallback on explicit mismatch");
+ck(C.resolveIdentity(v,"テスト","2026-01-01",ids.get("テスト")).status==="no-history","strict target date");
+ck(C.extractIdentity([grid[0],grid[1],["テスト","2020100002"]]).get("テスト").status==="conflict","same name conflicting IDs");
+ck(C.extractIdentity([grid[0],grid[1],["別馬","2020100001"]]).get("テスト").status==="conflict","same ID conflicting names");
+ck(C.extractIdentity([grid[0],["テスト","2.0201E+09"]]).get("テスト").status==="conflict","reject malformed");
+ck(C.extractIdentity([["馬名"],["テスト"]]).size===0,"no ID header");
+ck(C.resolveIdentity(v,"テスト",day,{status:"pending"}).status==="pending","wait for identity");
+ck(C.resolveIdentity(v,"テスト",day,{status:"conflict"},"2020100001").status==="conflict","no manual override of conflicting CSV");
 return n;
 }
 if(typeof require==="function"){const fs=require("node:fs"),p=require("node:path");console.log("Phase42 PASS",test(f=>fs.readFileSync(p.join(__dirname,"..",f),"utf8")));if(process.env.HIDB42_REAL_PROFILE){const w={};new Function("window",fs.readFileSync(p.join(__dirname,"..","hidb-market-profile-v1.js"),"utf8"))(w);const d=w.RSAHIDBMarketProfileV1.validate(JSON.parse(fs.readFileSync(process.env.HIDB42_REAL_PROFILE,"utf8")));console.log("actual profile validated",d.data.counts);}}
