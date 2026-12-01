@@ -3,5 +3,10 @@ for(let n=12;n<=18;n++){const f=C.frames(n),x=fixture(n),a=C.analyze(x);ck(f.len
 ck(C.frames(12).join(",")==="1,2,3,4,5,5,6,6,7,7,8,8","12 mapping");ck(C.frames(18).join(",")==="1,1,2,2,3,3,4,4,5,5,6,6,7,7,7,8,8,8","18 mapping");
 const x=fixture(16),a=C.analyze(x);ck(a.rows.find(h=>h.no===2).label==="配当注意","low price");ck(a.rows.find(h=>h.no===3).label==="重点分析","focus");ck(a.rows.some(h=>h.label==="評価下位"),"lower rank");const ties=C.analyze({...x,frameRaw:x.frameRaw.split("\n").map(l=>l.replace(/\d+$/,"10")).join("\n")});ck(ties.ready&&ties.rows.every(h=>h.global[0]===1&&h.global[1]===36),"ties no fabricated rank");ck(ties.rows.every(h=>h.label!=="重点分析"&&h.label!=="評価下位"),"ties not strong or weak");
 for(const bad of [{axis:0},{frameRaw:"1 2 3"},{frameRaw:x.frameRaw+"\n1 2 12"},{pairRaw:"1 4"},{pairRaw:"2 5\n2 6"},{rows:x.rows.map((h,i)=>i===0?{...h,gap:.9}:h)}])ck(!C.analyze({...x,...bad}).ready,"reject invalid");
+ck(a.rows.filter(h=>h.band==="focus").length===6,"focus six");ck(a.rows.filter(h=>h.band==="other").length===9,"all nonfocus retained");
+const focusAxis=C.analyze({...x,axis:4,pairRaw:""});ck(focusAxis.ready&&focusAxis.rows.filter(h=>h.band==="focus").length===5,"axis not its own partner");ck(focusAxis.rows.length===15,"no candidate excluded");
+const tied=C.analyze({...x,rows:x.rows.map(h=>h.no===2?{...h,odds:10}:h)});ck(tied.ready&&tied.rows.filter(h=>[2,3].includes(h.no)).every(h=>h.band==="boundary"&&h.pop.join(",")==="2,3"),"tied popularity boundary");
+const price=C.analyze({...x,pairRaw:"2 20\n3 6"});ck(price.ready&&price.rows.find(h=>h.no===2).label!=="配当注意"&&price.rows.find(h=>h.no===3).label==="配当注意","price uses PL break-even not fixed odds");
+ck(a.rows.every((h,i)=>!i||h.pop[0]>=a.rows[i-1].pop[0]),"popularity ordering, no frame filtering");
 return checks;}
 if(typeof require==="function"){const fs=require("node:fs"),p=require("node:path");console.log("axis frame PASS",test(f=>fs.readFileSync(p.join(__dirname,"..",f),"utf8")));}
