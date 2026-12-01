@@ -19,22 +19,25 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  const pre=await p.locator("#hidbFieldRows > details > summary").allTextContents();
  assert(pre.every(s=>/M3 \d+\.\d%/.test(s)&&!s.includes("差 ")));
  const horse=await p.evaluate(()=>window.Finish600State.rows.find(h=>Number(h.no)===1).name);
- const date="2026-01-01",id="2020100001",cols=["date","race_id","venue","surface","distance","field_size","finish","going","grade_code","odds","pci","rpci","last3f","gap600","corner4","market_rank_residual"];
+ const csvIdentity=await p.evaluate(async name=>{const f=document.getElementById("csvFile").files[0],c=window.ShapeCore;return window.RSAHIDBMarketProfileV1.extractIdentity(c.parseCSV(c.decode(await f.arrayBuffer()))).get(name)??null},horse);
+ const date="2026-01-01",id=csvIdentity?.status==="csv"?csvIdentity.id:"2020100001",cols=["date","race_id","venue","surface","distance","field_size","finish","going","grade_code","odds","pci","rpci","last3f","gap600","corner4","market_rank_residual"];
  const doc={schema:"hidb-market-residual-v1",columns:cols,from:date,through_requested:date,through_observed:date,counts:{horses:1,starts:1,races:1},market_coverage:{starts_total:1,races_total:1,eligible_starts:1},horses:{[id]:{name:horse,history:[[date,"2026010105010111","東京","ダート",1600,12,2,"良","131",5,50,50,36,0.5,3,.2]]}}};
  await p.locator("#hidbFieldSettings > summary").click();
  await p.locator("#hidbFieldFile").setInputFiles({name:"synthetic-profile.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(doc))});
  await p.waitForFunction(()=>document.getElementById("hidbFieldDbStatus")?.textContent.includes("端末に保存済み"),{},{timeout:15000});
  const row=p.locator('#hidbFieldRows > details[data-hidb-no="1"]');
  await row.locator("summary").first().click();
- await row.locator("input").fill("2020100002");await row.getByRole("button",{name:"IDを照合して表示"}).click();
- assert.match(await row.innerText(),/一致しません/);
- await row.locator("input").fill(id);await row.getByRole("button",{name:"IDを照合して表示"}).click();
- assert.match(await row.innerText(),/収録 1走/);assert.match(await row.innerText(),/市場期待差平均 \+20.0pt/);
+ await row.locator(".hidbProfileHead").waitFor({state:"visible"});
+ assert.match(await row.innerText(),csvIdentity?.status==="csv"?/CSV自動照合済/:/馬名一致・未照合/);
+ assert.match(await row.innerText(),/市場期待差\s*\+20.0pt/);
+ assert.equal(await row.locator(".hidbProfileFold").first().evaluate(e=>e.open),false);
+ if(csvIdentity?.status==="csv")assert.equal(await row.locator("input").count(),0,"no manual ID field for exact CSV match");
+ else{await row.getByText("個体IDを確認（任意）",{exact:true}).click();await row.locator("input").fill(id==="2020100002"?"2020100003":"2020100002");await row.getByRole("button",{name:"IDを照合して表示"}).click();assert.match(await row.innerText(),/一致しません/);await row.locator("input").fill(id);await row.getByRole("button",{name:"IDを照合して表示"}).click();assert.match(await row.innerText(),/手動照合済/);}
  await p.locator("#oddsPaste").fill(c.market.winOdds);await p.locator("#hidbFieldConfirm").check();
  await p.waitForFunction(()=>document.getElementById("hidbFieldStatus")?.textContent.includes("市場とM3の比較"));
  const post=await p.locator("#hidbFieldRows > details > summary").allTextContents();
  assert(post.every(s=>s.includes("差 ")));assert(pre.every(s=>post.some(t=>t.startsWith(s+" ／ 差 "))),"M3 unchanged by odds");
- assert.match(await row.innerText(),/収録 1走/,"confirmed profile retained");
+ assert.match(await row.innerText(),/市場期待差\s*\+20.0pt/,"profile retained");
  // Real CSV, synthetic complete frame/pair quotes. Research classification only.
  await p.locator("#hidb40Confirm").check();
  await p.waitForFunction(()=>window.RSAHIDBNonGradedReadV1?.getSnapshot()?.status==="candidate");
