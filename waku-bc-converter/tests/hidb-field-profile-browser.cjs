@@ -35,6 +35,19 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  const post=await p.locator("#hidbFieldRows > details > summary").allTextContents();
  assert(post.every(s=>s.includes("差 ")));assert(pre.every(s=>post.some(t=>t.startsWith(s+" ／ 差 "))),"M3 unchanged by odds");
  assert.match(await row.innerText(),/収録 1走/,"confirmed profile retained");
+ // Real CSV, synthetic complete frame/pair quotes. Research classification only.
+ await p.locator("#hidb40Confirm").check();
+ await p.waitForFunction(()=>window.RSAHIDBNonGradedReadV1?.getSnapshot()?.status==="candidate");
+ await p.locator("#hidbFramePanel > summary").click();
+ await p.locator("#hidbFrameInput > details > summary").click();
+ const input=await p.evaluate(()=>{const s=window.RSAHIDBNonGradedReadV1.getSnapshot(),f=window.RSAHIDBAxisFrameReviewV1.frames(s.horses.length),quotes=[];for(let a=1;a<=8;a++)for(let b=a;b<=8;b++)if(a!==b||f.filter(x=>x===a).length>=2)quotes.push(a+" "+b+" "+(3+quotes.length));return {axis:s.axis,frame:quotes.join("\n"),pair:s.horses.filter(h=>h.no!==s.axis).map(h=>h.no+" "+(4+h.no)).join("\n"),n:s.horses.length}});
+ await p.locator("#hidbFrameOdds").fill(input.frame);await p.locator("#hidbFramePair").fill(input.pair);await p.locator("#hidbFrameConfirm").check();
+ await p.waitForFunction(n=>document.querySelectorAll("#hidbFrameRows .hidbFieldHorse").length===n,input.n-1);
+ assert.equal(await p.locator("#hidbFrameRows [data-hidb-field]").count(),input.n-1);
+ assert.match(await p.locator("#hidbFrameRows").textContent(),/損益分岐的中率/);
+ await p.locator("#hidbFramePair").press("End");await p.locator("#hidbFramePair").press("Backspace");
+ await p.waitForFunction(()=>!document.getElementById("hidbFrameConfirm").checked&&document.querySelectorAll("#hidbFrameRows .hidbFieldHorse").length===0);
+
  await p.locator("#oddsPaste").focus();await p.locator("#oddsPaste").press("ControlOrMeta+a");await p.locator("#oddsPaste").press("Backspace");await p.waitForFunction(()=>document.getElementById("oddsPaste").value===""&&!document.getElementById("hidbFieldConfirm").checked);assert(!(await p.locator("#hidbFieldConfirm").isChecked()));assert((await p.locator("#hidbFieldRows > details > summary").allTextContents()).every(s=>!s.includes("差 ")));
  await p.locator("#fieldSize").fill("11");assert.equal(await p.locator("#hidbFieldRows > details").count(),0);
  await p.reload();await p.waitForFunction(()=>document.getElementById("hidbFieldDbStatus")?.textContent.includes("端末保存から復元"),{},{timeout:15000});
