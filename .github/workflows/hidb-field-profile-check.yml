@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node waku-bc-converter/tests/hidb-field-market-gap-v1.test.cjs
+      - run: node waku-bc-converter/tests/hidb-field-market-gap-v1.test.cjs && node waku-bc-converter/tests/hidb-axis-frame-review-v1.test.cjs
       - run: npm install --no-save --no-package-lock playwright@1.51.1 && npx playwright install --with-deps ${{ matrix.browser }}
       - run: python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/hidb-http.log 2>&1 &
       - run: node waku-bc-converter/tests/hidb-field-profile-browser.cjs
