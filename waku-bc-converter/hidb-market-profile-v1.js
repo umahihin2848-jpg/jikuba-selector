@@ -33,7 +33,27 @@ function summarize(store,name,id,target,meta){
  const effects=keys.map((k,i)=>{const known=market.filter(r=>conditions(r)[i]!=null),a=known.filter(r=>conditions(r)[i]===k),b=known.filter(r=>conditions(r)[i]!==k),n=a.length,m=b.length,eff=n&&m?n*m/(n+m):0;return {key:k,n,m,mean:avg(a),effect:k!=null&&n>=5&&m>=5?(avg(a)-avg(b))*eff/(eff+5):null};});
  return {n:hist.length,wins:hist.filter(r=>r[6]===1).length,top3:hist.filter(r=>r[6]<=3).length,marketN:market.length,residual:avg(market),effects,history:hist.slice(0,20)};
 }
-root.RSAHIDBMarketProfileV1=Object.freeze({validate,summarize,schema});
+
+function extractIdentity(grid){
+ const map=new Map(),normHead=v=>norm(v).replace(/^\uFEFF/,"").replace(/\s/g,"");
+ if(!Array.isArray(grid)||!Array.isArray(grid[0]))return map;
+ const head=grid[0].map(normHead),ni=head.indexOf("馬名"),ii=head.indexOf("血統登録番号");
+ if(ni<0||ii<0||head.filter(v=>v==="馬名").length!==1||head.filter(v=>v==="血統登録番号").length!==1)return map;
+ for(const row of grid.slice(1)){const name=norm(row[ni]),id=norm(row[ii]);if(!name)continue;if(!map.has(name))map.set(name,{ids:new Set(),bad:false});const x=map.get(name);if(id){if(/^\d{10}$/.test(id))x.ids.add(id);else x.bad=true;}}
+ const used=new Map();for(const [name,x] of map)for(const id of x.ids){if(!used.has(id))used.set(id,[]);used.get(id).push(name);}
+ return new Map([...map].map(([name,x])=>{const id=[...x.ids][0];return [name,x.bad||x.ids.size>1||(id&&used.get(id).length>1)?{status:"conflict"}:id?{status:"csv",id}:{status:"missing"}]}));
+}
+function resolveIdentity(store,name,date,identity,manual){
+ const list=store?.index.get(norm(name))||[],eligible=list.filter(id=>store.data.horses[id].history.some(r=>r[0]<date));
+ if(identity?.status==="conflict")return {status:"conflict",eligible};
+ if(identity?.status==="csv")return eligible.includes(identity.id)?{status:"csv",id:identity.id,eligible}:{status:list.includes(identity.id)?"no-history":"mismatch",eligible};
+ if(identity?.status==="pending")return {status:"pending",eligible};
+ if(manual&&eligible.includes(manual))return {status:"manual",id:manual,eligible};
+ if(list.length===1&&eligible.length===1)return {status:"name",id:eligible[0],eligible};
+ return {status:eligible.length?"ambiguous":"no-history",eligible};
+}
+
+root.RSAHIDBMarketProfileV1=Object.freeze({validate,summarize,schema,extractIdentity,resolveIdentity});
 const D=root.document;if(!D)return;
 const $=id=>D.getElementById(id),val=id=>String($(id)?.value??""),txt=(id,t)=>{const el=$(id);if(el)el.textContent=t;};
 const fields=["raceDate","venue","raceName","grade","surface","distance","fieldSize","going"];
