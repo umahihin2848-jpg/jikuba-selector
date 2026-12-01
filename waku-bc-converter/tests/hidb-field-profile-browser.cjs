@@ -35,7 +35,7 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  const post=await p.locator("#hidbFieldRows > details > summary").allTextContents();
  assert(post.every(s=>s.includes("差 ")));assert(pre.every(s=>post.some(t=>t.startsWith(s+" ／ 差 "))),"M3 unchanged by odds");
  assert.match(await row.innerText(),/収録 1走/,"confirmed profile retained");
- await p.locator("#oddsPaste").fill("");assert(!(await p.locator("#hidbFieldConfirm").isChecked()));assert((await p.locator("#hidbFieldRows > details > summary").allTextContents()).every(s=>!s.includes("差 ")));
+ await p.locator("#oddsPaste").focus();await p.locator("#oddsPaste").press("ControlOrMeta+a");await p.locator("#oddsPaste").press("Backspace");await p.waitForFunction(()=>document.getElementById("oddsPaste").value===""&&!document.getElementById("hidbFieldConfirm").checked);assert(!(await p.locator("#hidbFieldConfirm").isChecked()));assert((await p.locator("#hidbFieldRows > details > summary").allTextContents()).every(s=>!s.includes("差 ")));
  await p.locator("#fieldSize").fill("11");assert.equal(await p.locator("#hidbFieldRows > details").count(),0);
  await p.reload();await p.waitForFunction(()=>document.getElementById("hidbFieldDbStatus")?.textContent.includes("端末保存から復元"),{},{timeout:15000});
  console.log("PASS real CSV pre-odds M3 and profile, identity rejection, odds comparison, stale invalidation, actual IndexedDB reload",process.env.HIDB_BROWSER||"chromium");
