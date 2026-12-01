@@ -46,7 +46,7 @@ function bind(){if(!$("hidbFieldPanel"))return;
  root.addEventListener("rsa-analysis-start",()=>{const t=root.RSAAnalysisTransitionState;gen=t?.generation;started=Number(t?.startedWall)||0;runKey=key();file=$("csvFile")?.files?.[0];valid=!!started&&!!file;ids.clear();confirmedOdds=null;$("hidbFieldConfirm").checked=false;renderKey="";render()});
  for(const ev of ["rsa-analysis-complete","rsa-analysis-error","finish600-ready","m3-pure-ability-ready"])root.addEventListener(ev,render);
  const token=++load;transact("readonly",s=>s.get("latest")).then(raw=>{if(token!==load)return;if(!raw){txt("hidbFieldDbStatus","未読込：カルテJSONを選択");return}store=validate(raw);txt("hidbFieldDbStatus",dbText(store)+"｜端末保存から復元");renderKey="";render()}).catch(e=>{if(token===load)txt("hidbFieldDbStatus","復元できません。JSONを選択してください")});
- root.fetch("data/m3_top3_probability_v1.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("model");return r.json()}).then(x=>{model=x;render()}).catch(()=>txt("hidbFieldStatus","M3モデル読込失敗。カルテは閲覧可能"));
+ root.fetch("data/m3_top3_probability_v1.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("model");return r.json()}).then(x=>{model=x;render();root.dispatchEvent(new root.CustomEvent("hidb-field-comparison-ready"))}).catch(()=>txt("hidbFieldStatus","M3モデル読込失敗。カルテは閲覧可能"));
  render();
 }
 root.RSAHIDBFieldProfileViewV1=Object.freeze({getComparison(){const s=get();if(!s||!model)return null;const x=root.RSAHIDBFieldMarketGapV1?.compare(s.input);return x?.ready?JSON.parse(JSON.stringify({generation:gen,meta:s.meta,rows:x.rows})):null;}});
