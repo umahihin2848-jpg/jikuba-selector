@@ -114,7 +114,7 @@ root.RSAHIDBNonGradedReadV1=Object.freeze({getSnapshot(){
 function invalidate(){invalid=true;clear();render();}
 function bind(){
  $("hidb40Confirm")?.addEventListener("change",()=>{const p=get();confirmed=!!$("hidb40Confirm").checked&&p.ready&&p.pre.structure!==null;odds=val("oddsPaste");confirmedSignature=confirmed?signature(p):"";render();});
- for(const ev of ["input","change"])D.addEventListener(ev,e=>{if(fields.includes(e.target?.id)||e.target?.id==="csvFile")invalidate();else if(e.target?.id==="oddsPaste"){clear();render();}},true);
+ for(const ev of ["input","change","keyup","focusout"])D.addEventListener(ev,e=>{if(["input","change"].includes(ev)&&(fields.includes(e.target?.id)||e.target?.id==="csvFile"))invalidate();else if(e.target?.id==="oddsPaste"&&confirmed&&odds!==val("oddsPaste")){clear();render();}},true);
  D.addEventListener("click",e=>{if(["parseCsvBtn"].includes(e.target?.id))invalidate();if(["applyOddsBtn","clearOddsBtn"].includes(e.target?.id)){clear();render();}},true);
  root.addEventListener("rsa-analysis-start",()=>{const t=root.RSAAnalysisTransitionState;start=Number(t?.startedWall)||0;gen=t?.generation;runKey=key();file=$("csvFile")?.files?.[0];invalid=false;clear();render();});
  for(const ev of ["rsa-analysis-complete","finish600-ready","m3-pure-ability-ready","pageshow"])root.addEventListener(ev,render);
