@@ -24,7 +24,7 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  if(await p.locator("#hidb40Confirm").isEnabled()){await p.locator("#hidb40Confirm").check();console.log(id,"research result:",await p.locator("#hidb40Output").textContent());}
  else console.log(id,"research hold:",await p.locator("#hidb40Output").textContent());
  assert.equal(await p.evaluate(()=>window.RSAAxis8SnapshotV1?.getSnapshot()??null),null);
- await p.locator("#oddsPaste").fill("");assert(!(await p.locator("#hidb40Confirm").isChecked()));
+ await p.locator("#oddsPaste").focus();await p.locator("#oddsPaste").press("ControlOrMeta+a");await p.locator("#oddsPaste").press("Backspace");await p.waitForFunction(()=>document.getElementById("oddsPaste").value===""&&!document.getElementById("hidb40Confirm").checked);assert.equal(await p.evaluate(()=>window.RSAHIDBNonGradedReadV1?.getSnapshot()??null),null);
  await p.locator("#grade").selectOption("G2");assert(!(await p.locator("#hidb40Panel").isVisible()));
  await p.locator("#grade").selectOption(r.grade);assert.equal(await p.locator("#hidb40Rows tr").count(),0);
  await p.locator("#fieldSize").fill("11");assert.equal(await p.locator("html").getAttribute("data-graded-scope"),"blocked");

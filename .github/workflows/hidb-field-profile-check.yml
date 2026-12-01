@@ -1,0 +1,27 @@
+name: HIDB all-horse profile and market comparison
+on:
+  pull_request:
+    paths:
+      - 'waku-bc-converter/**'
+      - '.github/workflows/hidb-field-profile-check.yml'
+permissions:
+  contents: read
+jobs:
+  field:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node waku-bc-converter/tests/hidb-field-market-gap-v1.test.cjs && node waku-bc-converter/tests/hidb-axis-frame-review-v1.test.cjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1 && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/hidb-http.log 2>&1 &
+      - run: node waku-bc-converter/tests/hidb-field-profile-browser.cjs
+        env:
+          HIDB_BROWSER: ${{ matrix.browser }}
