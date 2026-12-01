@@ -28,11 +28,16 @@ function profile(host,h,meta){host.replaceChildren();if(!store){put(host,"p","�
  const body=put(host,"div",null,"hidbCompactProfile");
  if(match.id){try{const a=core.summarize(store,h.name,match.id,meta.date,meta);
  const header=put(body,"div",null,"hidbProfileHead");put(header,"b","HIDBカルテ");put(header,"small",match.status==="csv"?"CSV自動照合済":match.status==="manual"?"手動照合済":"馬名一致・未照合",match.status==="name"?"hidbIdentityWarn":"hidbIdentityOK");
- const g=put(body,"div",null,"hidbFieldMetrics");metric(g,"過去3着内率",pct(a.n?a.top3/a.n:null),a.top3+"/"+a.n+"走");metric(g,"市場期待差",pt(a.residual),a.marketN+"走");metric(g,"過去勝率",pct(a.n?a.wins/a.n:null),a.wins+"/"+a.n+"走");
- const cond=put(body,"details",null,"hidbProfileFold");put(cond,"summary","条件別成績・市場期待差");const labels=["芝・ダート","距離帯","競馬場","馬場","クラス"],grades={"195":"G1","179":"G2","163":"G3","115":"L","131":"OP","67":"3勝"};
- for(const [i,e] of a.effects.entries()){const r=put(cond,"div",null,"hidbCondRow");const left=put(r,"div");put(left,"b",labels[i]+"｜"+(i===4?(grades[e.key]??e.key??"—"):(e.key??"—")));put(left,"small","今回条件 "+e.n+"走／その他 "+e.m+"走");put(r,"strong",e.effect===null?"比較不足":pt(e.effect),e.effect===null?"":e.effect>=0?"hidbFieldGapPlus":"hidbFieldGapMinus");}
- put(cond,"small","双方5走以上の縮小補正値。未収録競走あり。市場期待差は先着割合の残差であり、今回の好走率ではありません。");
- const d=put(body,"details",null,"hidbProfileFold");put(d,"summary","過去走｜直近"+a.history.length+"走");for(const r of a.history){const line=put(d,"div",null,"hidbCondRow");const l=put(line,"div");put(l,"b",r[2]+" "+r[3]+r[4]+"m");put(l,"small",r[0]+"｜"+r[6]+"/"+r[5]+"着");put(line,"strong",pt(r[15]));}
+ const tone=x=>x===null||!Number.isFinite(x)?"hidbNoData":x>0?"hidbFieldGapPlus":x<0?"hidbFieldGapMinus":"";
+ const overall=put(body,"div",null,"hidbProfileHero");const left=put(overall,"div");put(left,"small","過去の市場期待差");const number=put(left,"strong",pt(a.residual),tone(a.residual));put(left,"small",a.residual===null?"有効データなし":a.residual>0?"期待以上":a.residual<0?"期待以下":"期待どおり");const right=put(overall,"div");put(right,"small","過去3着内率");put(right,"strong",pct(a.n?a.top3/a.n:null));put(right,"small",a.top3+"/"+a.n+"走｜"+a.wins+"勝");
+ put(body,"small","収録"+a.n+"走・市場期待差は有効"+a.marketN+"走の平均（今回の確率ではない）");
+ const labels=["芝・ダート","距離帯","競馬場","馬場","クラス"],grades={"195":"G1","179":"G2","163":"G3","115":"L","131":"OP","67":"3勝"};
+ const conditions=put(body,"div",null,"hidbConditionOverview");put(conditions,"b","今回の条件での実績");const desc=put(conditions,"small","好走＝3着以内｜期待差＝過去の平均");
+ const heading=put(conditions,"div",null,"hidbQuickCondition hidbQuickHead");for(const t of ["条件","好走数","期待差"])put(heading,"span",t);
+ for(const [i,e] of a.effects.entries()){const o=e.observed,r=put(conditions,"div",null,"hidbQuickCondition");const name=put(r,"div");put(name,"b",i===0?(e.key??"芝・ダート"):i===4?(grades[e.key]??e.key??"クラス"):String(e.key??labels[i]).replace(/^(芝|ダート) /,""));if(e.effect===null&&o.starts>0)put(name,"small","条件差は保留","hidbIdentityWarn");else if(!o.starts)put(name,"small","履歴なし");const results=put(r,"div");put(results,"strong",o.starts?o.top3+"/"+o.starts:"—");if(o.starts)put(results,"small",pct(o.top3/o.starts));const market=put(r,"div");put(market,"strong",pt(o.mean),tone(o.mean));if(o.marketN!==o.starts)put(market,"small","有効"+o.marketN+"走");}
+ const cond=put(body,"details",null,"hidbProfileFold");put(cond,"summary","条件差の統計判定・詳細");for(const [i,e] of a.effects.entries()){const r=put(cond,"div",null,"hidbCondRow"),l=put(r,"div");put(l,"b",labels[i]+"｜"+(i===4?(grades[e.key]??e.key??"—"):(e.key??"—")));put(l,"small","有効：今回 "+e.n+"走／その他 "+e.m+"走");put(r,"strong",e.effect===null?"判定保留":pt(e.effect),tone(e.effect));}
+ put(cond,"small","双方5走以上のときだけ縮小補正値を表示。条件差は因果効果や将来の適性を証明しません。");
+ const d=put(body,"details",null,"hidbProfileFold");put(d,"summary","過去走｜直近"+a.history.length+"走");for(const r of a.history){const line=put(d,"div",null,"hidbCondRow");const l=put(line,"div");put(l,"b",r[2]+" "+r[3]+r[4]+"m");put(l,"small",r[0]+"｜"+r[6]+"/"+r[5]+"着");put(line,"strong",pt(r[15]),tone(r[15]));}
  if(match.status!=="name")return;
  }catch(e){put(body,"p",String(e.message||e));return;}}
  const fold=put(body,"details",null,"hidbProfileFold");fold.open=match.status==="ambiguous";put(fold,"summary",match.status==="name"?"個体IDを確認（任意）":"同名馬あり：個体IDの照合が必要");put(fold,"small","候補ID："+match.eligible.join("、")+"。TARGETで本人照合してください。");
