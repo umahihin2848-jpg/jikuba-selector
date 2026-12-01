@@ -7,7 +7,8 @@ function readFrame(raw,f){const counts=Array.from({length:8},(_,i)=>f.filter(x=>
 function readPair(raw,axis,n){const map=new Map();for(const line of norm(raw).split(/\r?\n/)){if(!line.trim())continue;const m=line.trim().match(/^(\d+)[\s,]+(\d+(?:\.\d+)?)$/);req(m,"馬連は1行：相手馬番 オッズ");const no=+m[1],o=+m[2];req(no>=1&&no<=n&&no!==axis&&!map.has(no)&&Number.isFinite(o)&&o>=1,"馬連の馬番・重複・オッズ不正");map.set(no,o)}return map}
 function rank(v,arr){return [1+arr.filter(x=>x<v).length,arr.filter(x=>x<=v).length]}
 function classify(h){const strong=h.relative[1]<=3,weak=h.relative[0]>=5,high=h.m3Rank<=5,low=h.m3Rank>=Math.ceil(h.field*.65),gap=h.gap;
- if(strong&&high){if(h.pairOdds!=null&&h.pairOdds<5)return "配当注意";return "重点分析"}
+ if(strong&&high&&h.pairOdds!=null&&h.pairOdds<5)return "配当注意";
+ if(strong&&high&&gap>=0)return "重点分析";
  if(!strong&&gap>0&&high)return "穴馬精査";
  if(weak&&low&&gap<0)return "評価下位";
  return "評価保留";
