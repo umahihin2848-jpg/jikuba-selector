@@ -16,7 +16,7 @@ function status(){const t=root.RSAAnalysisTransitionState,s=snapshot(),x=root.RS
 }
 function tab(name){const b=$("a8Tab-"+name);if(!b||b.disabled||!visible(b))return false;b.click();const el=$("a8Panel-"+name);return visible(el)&&reveal(el);}
 function navigate(key){const msg=$("rsaDiagNotice");let ok=false;try{
- if(key==="race"){ok=research()?reveal($("hidb40Panel")):graded()?tab("axis"):false;if(!ok)ok=reveal($("raceCondCard"));}
+ if(key==="race"){const t=root.RSAAnalysisTransitionState;if(t?.status==="ready")ok=research()?reveal($("hidb40Panel")):graded()?tab("axis"):false;if(!ok)ok=reveal($("raceCondCard"));}
  if(key==="axis"){ok=research()?reveal($("hidb40Panel")):graded()?tab("axis"):false;}
  if(key==="partners"&&!blocked()&&status().state!=="skip"){ok=reveal($("hidbFramePanel"));if(!ok&&graded())ok=tab("partners");}
  if(key==="formation"&&graded()&&!blocked()&&status().state!=="skip")ok=tab("formation");
