@@ -1,0 +1,32 @@
+name: HIDB isolated release checks
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'research/hidb-phase38b-device-test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify node and run model-independent regression
+        run: |
+          node -e 'if (+process.versions.node.split(".")[0] < 20) process.exit(1)'
+          node waku-bc-converter/tests/hidb-forward-bridge-v1.test.cjs
+          node waku-bc-converter/tests/hidb-backup-v1.test.cjs
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.51.1
+          npx --no-install playwright install --with-deps ${{ matrix.engine }}
+      - name: Test real IndexedDB in temporary browser profile
+        run: node waku-bc-converter/tests/hidb-browser-release-v1.cjs ${{ matrix.engine }}
