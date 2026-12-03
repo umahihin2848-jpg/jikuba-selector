@@ -30,7 +30,7 @@ function summarize(store,name,id,target,meta){
  const market=hist.filter(r=>r[15]!==null),avg=a=>a.length?a.reduce((s,r)=>s+r[15],0)/a.length:null;
  const surface=meta.surface==="ダ"?"ダート":meta.surface,grade=({G1:"195",G2:"179",G3:"163",L:"115",OP:"131","3勝":"67"})[meta.grade]??null;
  const keys=[surface,surface+" "+band(+meta.distance),surface+" "+meta.venue,meta.going?surface+" "+meta.going:null,grade];
- const effects=keys.map((k,i)=>{const known=market.filter(r=>conditions(r)[i]!=null),a=known.filter(r=>conditions(r)[i]===k),b=known.filter(r=>conditions(r)[i]!==k),n=a.length,m=b.length,eff=n&&m?n*m/(n+m):0;return {key:k,n,m,mean:avg(a),effect:k!=null&&n>=5&&m>=5?(avg(a)-avg(b))*eff/(eff+5):null};});
+ const effects=keys.map((k,i)=>{const known=market.filter(r=>conditions(r)[i]!=null),a=known.filter(r=>conditions(r)[i]===k),b=known.filter(r=>conditions(r)[i]!==k),n=a.length,m=b.length,eff=n&&m?n*m/(n+m):0;const observed=k==null?[]:hist.filter(r=>conditions(r)[i]===k);return {key:k,n,m,mean:avg(a),effect:k!=null&&n>=5&&m>=5?(avg(a)-avg(b))*eff/(eff+5):null,observed:{starts:observed.length,wins:observed.filter(r=>r[6]===1).length,top3:observed.filter(r=>r[6]<=3).length,marketN:n,mean:k==null?null:avg(a)}};});
  return {n:hist.length,wins:hist.filter(r=>r[6]===1).length,top3:hist.filter(r=>r[6]<=3).length,marketN:market.length,residual:avg(market),effects,history:hist.slice(0,20)};
 }
 
