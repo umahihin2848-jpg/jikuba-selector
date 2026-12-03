@@ -2,9 +2,9 @@
 (function(root){"use strict";const D=root.document;if(!D)return;const $=id=>D.getElementById(id),value=id=>String($(id)?.value??"");
 const research=()=>["OP","L","3勝"].includes(value("grade"));
 const graded=()=>["G1","G2","G3"].includes(value("grade"));
-const blocked=()=>!graded()&&!research()||Number(value("fieldSize"))<12||Number(value("fieldSize"))>18;
+const blocked=()=>!graded()&&!research()||!["芝","ダート"].includes(value("surface"))||Number(value("fieldSize"))<12||Number(value("fieldSize"))>18;
 function visible(el){if(!el)return false;for(let x=el;x&&x.nodeType===1;x=x.parentElement){if(x.hidden||root.getComputedStyle(x).display==="none"||root.getComputedStyle(x).visibility==="hidden")return false;}return true;}
-function reveal(el){if(!el)return false;for(let x=el;x&&x.nodeType===1;x=x.parentElement)if(x.hidden||root.getComputedStyle(x).display==="none")return false;const opened=[];for(let x=el;x&&x.nodeType===1;x=x.parentElement)if(x.tagName==="DETAILS"&&!x.open){x.open=true;opened.push(x)}if(!visible(el)){for(const x of opened)x.open=false;return false;}el.scrollIntoView({block:"start",behavior:"instant"});return true;}
+function reveal(el){if(!el)return false;for(let x=el;x&&x.nodeType===1;x=x.parentElement)if(x.hidden||root.getComputedStyle(x).display==="none")return false;const opened=[];for(let x=el;x&&x.nodeType===1;x=x.parentElement)if(x.tagName==="DETAILS"&&!x.open){x.open=true;opened.push(x)}if(!visible(el)){for(const x of opened)x.open=false;return false;}el.scrollIntoView({block:"start",behavior:"auto"});return true;}
 function snapshot(){try{return research()?root.RSAHIDBNonGradedReadV1?.getSnapshot():graded()?root.RSAAxis8SnapshotV1?.getSnapshot():null}catch{return null}}
 function status(){const t=root.RSAAnalysisTransitionState,s=snapshot(),x=root.RSAAxis8PrimaryState;
  if(blocked())return {state:"scope",label:!value("grade")?"レース条件を入力":"対象条件を確認",detail:"平地・12〜18頭｜重賞外は研究"};
@@ -18,8 +18,8 @@ function tab(name){const b=$("a8Tab-"+name);if(!b||b.disabled||!visible(b))retur
 function navigate(key){const msg=$("rsaDiagNotice");let ok=false;try{
  if(key==="race"){ok=research()?reveal($("hidb40Panel")):graded()?tab("axis"):false;if(!ok)ok=reveal($("raceCondCard"));}
  if(key==="axis"){ok=research()?reveal($("hidb40Panel")):graded()?tab("axis"):false;}
- if(key==="partners"&&!blocked()){ok=reveal($("hidbFramePanel"));if(!ok&&graded())ok=tab("partners");}
- if(key==="formation"&&graded()&&!blocked())ok=tab("formation");
+ if(key==="partners"&&!blocked()&&status().state!=="skip"){ok=reveal($("hidbFramePanel"));if(!ok&&graded())ok=tab("partners");}
+ if(key==="formation"&&graded()&&!blocked()&&status().state!=="skip")ok=tab("formation");
  if(key==="review"){ok=research()?reveal($("hidb41Record")):reveal($("hidb24Receipt"));if(!ok&&graded())ok=tab("axis")&&reveal($("axis8Ledger"));}
  }catch{ok=false}
  if(msg)msg.textContent=ok?"":key==="formation"&&research()?"重賞外研究は専用の展開タブ対象外です。":"現在の条件ではこの詳細を表示できません。レース入力・既存の判定条件をご確認ください。";
