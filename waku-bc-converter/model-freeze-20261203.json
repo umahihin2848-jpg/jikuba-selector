@@ -1,0 +1,100 @@
+{
+  "baseline": "a4ab57e12c9dcf2a2797d32784234d37916d0085",
+  "policy": "UI changes must not alter listed models; deliberate model changes require independent review and a new version.",
+  "files": [
+    {
+      "path": "shape-core-v2.js",
+      "blob": "976d77037545cf04e3c90d2e3dd69f1cd8015db2"
+    },
+    {
+      "path": "jra-history-filter-v1.js",
+      "blob": "28ddf59456b4bdc5d66e1fcfc10609ee1eea1b8d"
+    },
+    {
+      "path": "mobile-analysis-controller-v1.js",
+      "blob": "30aa3a361cad21462a49d828f592360ffde4ac17"
+    },
+    {
+      "path": "mobile-ability-core-v1.js",
+      "blob": "baacd1a1267a9f8173bbffe268f59556b87cee52"
+    },
+    {
+      "path": "ability-c-grade-v1.js",
+      "blob": "7867ca9da777b2728b71525c4b2566bf0966b3c1"
+    },
+    {
+      "path": "rpci-firstturn-runtime-v2.js",
+      "blob": "d73db853b893f5b6a60a46764cca78d3eec49338"
+    },
+    {
+      "path": "validated-queue-model-v1.js",
+      "blob": "4f5fec1456a325a0e2b774830bd733754f7fc7b3"
+    },
+    {
+      "path": "remaining600-validated-v1.js",
+      "blob": "6bc20526df486319fce1f6efe9100783b5ac81ba"
+    },
+    {
+      "path": "finish600-simulator-v2.js",
+      "blob": "1f1178e3003b6162243ea7286a2d859325ff9d9a"
+    },
+    {
+      "path": "data/ability_model_v1.json",
+      "blob": "ce220011e2a95179a40e27cf2185ba6ddf358a17"
+    },
+    {
+      "path": "data/m3_top3_probability_v1.json",
+      "blob": "62e5b0b7ed9ca65271108a55646110609580e802"
+    },
+    {
+      "path": "data/rpci_browser_model_v1.json",
+      "blob": "a06db52eaf1e619c6f38a3650f350ff45bd52d13"
+    },
+    {
+      "path": "data/opponent_race_strength_v1_manifest.json",
+      "blob": "9ec96d4d5fdd9999bc52d905c93f11ce81fc09ae"
+    },
+    {
+      "path": "annual-scope-2027-v1.js",
+      "blob": "6620e4412840614464212bd550ad1c956c2aaa14"
+    },
+    {
+      "path": "race-cap-2027-v1.js",
+      "blob": "139818ce7a26b8a57745ec0a8435d3687a0733cc"
+    },
+    {
+      "path": "data/course_first_turn_distance_v1.json",
+      "blob": "c687513ff8df834c5fd4accf65fe7b9f7b9f167e"
+    },
+    {
+      "path": "data/rpci_browser_model_v2.json",
+      "blob": "3a5b3de93db7dde8ca7fbce2f6e0064c27eada8e"
+    },
+    {
+      "path": "data/validated_queue_model_v1.json",
+      "blob": "1f8a414d9b274c9dab7d2d9b7ad53ff95449767f"
+    },
+    {
+      "path": "data/scenario_component_validation_v2.json",
+      "blob": "f4752432d2af6a2de722efd8be623ac56d308a3b"
+    },
+    {
+      "path": "data/finish600_model_v1.json",
+      "blob": "7539949515b072ea69c87486385235e83fd8fd94"
+    },
+    {
+      "path": "m3-calibrated-shared-v1.js",
+      "blob": "ebefc9fd40f0cf63cf992181a7da832a0978091a"
+    }
+  ],
+  "prefixes": [
+    {
+      "path": "axis8-primary-v1.js",
+      "marker": "})();root.RSAAxis8Core=C;"
+    },
+    {
+      "path": "hidb-nongraded-research-v1.js",
+      "marker": "const D=root.document;if(!D)return;"
+    }
+  ]
+}

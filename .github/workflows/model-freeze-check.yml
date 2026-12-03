@@ -1,0 +1,19 @@
+name: Frozen model baseline
+on:
+  pull_request:
+    paths:
+      - 'waku-bc-converter/**'
+      - '.github/workflows/model-freeze-check.yml'
+permissions:
+  contents: read
+jobs:
+  frozen:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node waku-bc-converter/tests/model-freeze-20261203.cjs
