@@ -16,6 +16,7 @@ function status(){const t=root.RSAAnalysisTransitionState,s=snapshot(),x=root.RS
 }
 function tab(name){const b=$("a8Tab-"+name);if(!b||b.disabled||!visible(b))return false;b.click();const el=$("a8Panel-"+name);return visible(el)&&reveal(el);}
 function navigate(key){const msg=$("rsaDiagNotice");let ok=false;try{
+ if(key==="edit"){ok=reveal($("raceCondCard"));}
  if(key==="race"){const t=root.RSAAnalysisTransitionState;if(t?.status==="ready")ok=research()?reveal($("hidb40Panel")):graded()?tab("axis"):false;if(!ok)ok=reveal($("raceCondCard"));}
  if(key==="axis"){ok=research()?reveal($("hidb40Panel")):graded()?tab("axis"):false;}
  if(key==="partners"&&!blocked()&&status().state!=="skip"){ok=reveal($("hidbFramePanel"));if(!ok&&graded())ok=tab("partners");}
@@ -27,6 +28,6 @@ function navigate(key){const msg=$("rsaDiagNotice");let ok=false;try{
 }
 function refresh(){const panel=$("rsaDiagnosis");if(!panel)return;const s=status();$("rsaDiagStatus").textContent=s.label;$("rsaDiagDetail").textContent=s.detail;panel.dataset.state=s.state;const line=[value("venue"),value("surface")&&value("distance")?value("surface")+value("distance")+"m":"",value("fieldSize")?value("fieldSize")+"頭":"",value("grade")].filter(Boolean).join("｜");$("rsaDiagRace").textContent=value("raceName")||"レース診断";$("rsaDiagMeta").textContent=line||"条件未入力";const a=$("rsaDiagFormation");a.disabled=research()||blocked()||$("a8Tab-formation")?.disabled===true;const b=$("rsaDiagPartners");b.disabled=blocked()||s.state==="skip";}
 let queued=false;function schedule(){if(queued)return;queued=true;root.requestAnimationFrame(()=>{queued=false;refresh()});}
-function bind(){const panel=$("rsaDiagnosis");if(!panel)return;panel.addEventListener("click",e=>{const key=e.target.closest?.("[data-rsa-diag]")?.dataset.rsaDiag;if(key)navigate(key);});for(const ev of ["input","change"])D.addEventListener(ev,schedule,true);for(const ev of ["rsa-analysis-start","rsa-analysis-complete","rsa-analysis-error","axis8-comparison-changed","axis8-snapshot-changed","hidb-nongraded-snapshot-changed","pageshow"])root.addEventListener(ev,schedule);refresh();}
+function bind(){const panel=$("rsaDiagnosis");if(!panel)return;panel.addEventListener("click",e=>{const edit=e.target.closest?.("#rsaDiagEdit");if(edit){navigate("edit");return;}const key=e.target.closest?.("[data-rsa-diag]")?.dataset.rsaDiag;if(key)navigate(key);});for(const ev of ["input","change"])D.addEventListener(ev,schedule,true);for(const ev of ["rsa-analysis-start","rsa-analysis-complete","rsa-analysis-error","axis8-comparison-changed","axis8-snapshot-changed","hidb-nongraded-snapshot-changed","pageshow"])root.addEventListener(ev,schedule);refresh();}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",bind,{once:true});else bind();
 })(window);
