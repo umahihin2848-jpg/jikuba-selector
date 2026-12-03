@@ -49,10 +49,27 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  await p.locator("#hidbFramePanel > summary").click();
  await p.locator("#hidbFrameInput > details > summary").click();
  const input=await p.evaluate(()=>{const s=window.RSAHIDBNonGradedReadV1.getSnapshot(),f=window.RSAHIDBAxisFrameReviewV1.frames(s.horses.length),quotes=[];for(let a=1;a<=8;a++)for(let b=a;b<=8;b++)if(a!==b||f.filter(x=>x===a).length>=2)quotes.push(a+" "+b+" "+(3+quotes.length));return {axis:s.axis,frame:quotes.join("\n"),pair:s.horses.filter(h=>h.no!==s.axis).map(h=>h.no+" "+(4+h.no)).join("\n"),n:s.horses.length}});
+ await p.locator("#hidbFrameMode").selectOption("full");
  await p.locator("#hidbFrameOdds").fill(input.frame);await p.locator("#hidbFramePair").fill(input.pair);await p.locator("#hidbFrameConfirm").check();
  await p.waitForFunction(n=>document.querySelectorAll("#hidbFrameRows .hidbFieldHorse").length===n,input.n-1);
  assert.equal(await p.locator("#hidbFrameRows [data-hidb-field]").count(),input.n-1);
  assert.match(await p.locator("#hidbFrameRows").textContent(),/損益分岐的中率/);
+ const partnerNo=input.axis!==1?1:2,partner=p.locator('#hidbFrameRows [data-partner-no="'+partnerNo+'"]');
+ await partner.evaluate(el=>{el.closest("[data-partner-band]").open=true;});
+ await partner.locator("summary").first().click();
+ await partner.locator("[data-partner-profile] > summary").click();
+ await p.waitForFunction(no=>document.querySelector('#hidbFrameRows [data-partner-profile="'+no+'"] > div')?.hasChildNodes(),partnerNo);
+ if(partnerNo===1){assert.match(await partner.locator("[data-partner-profile]").innerText(),/市場期待差\s*\+20.0pt/);assert.match(await partner.locator(".hidbPartnerPast").innerText(),/\+20.0pt/);}
+ const fullRanks=await p.locator("#hidbFrameRows [data-partner-no] > summary > small").allTextContents();
+ await p.locator("#hidbFrameMode").selectOption("axis");assert.equal(await p.locator("#hidbFrameOdds").inputValue(),"");
+ assert.equal(await p.locator("#hidbFrameConfirm").isChecked(),false);
+ const af=await p.evaluate(a=>window.RSAHIDBAxisFrameReviewV1.frames(window.RSAHIDBNonGradedReadV1.getSnapshot().horses.length)[a-1],input.axis);
+ const partial=input.frame.split("\n").filter(l=>l.split(" ").slice(0,2).map(Number).includes(af)).join("\n");
+ await p.locator("#hidbFrameOdds").fill(partial);await p.locator("#hidbFrameConfirm").check();
+ await p.waitForFunction(n=>document.querySelectorAll("#hidbFrameRows [data-partner-no]").length===n,input.n-1);
+ const partialRanks=await p.locator("#hidbFrameRows [data-partner-no] > summary > small").allTextContents();
+ assert.deepEqual(partialRanks,fullRanks.map(v=>v.replace(/・全体 .*位$/,"")));
+ assert.match(await p.locator("#hidbFrameHint").innerText(),/全体人気は算出しません/);
  await p.locator("#hidbFramePair").press("End");await p.locator("#hidbFramePair").press("Backspace");
  await p.waitForFunction(()=>!document.getElementById("hidbFrameConfirm").checked&&document.querySelectorAll("#hidbFrameRows .hidbFieldHorse").length===0);
 
