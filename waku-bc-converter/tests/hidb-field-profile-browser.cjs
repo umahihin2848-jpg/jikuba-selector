@@ -6,7 +6,9 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  await p.goto(url);await p.waitForFunction(()=>window.RSAAddonHealth?.ready&&window.RSAHIDBFieldMarketGapV1,{},{timeout:30000});
  assert.equal(await p.locator("#raceCapPanel").evaluate(e=>e.open),false,"budget collapsed");
  assert.equal(await p.locator("#rsaDiagnosis [data-rsa-diag]").count(),5);
- for(const width of [320,390,430]){await p.setViewportSize({width,height:844});assert(await p.locator("#rsaDiagnosis").evaluate(el=>el.scrollWidth<=el.clientWidth+1),"diagnosis no horizontal overflow "+width);}
+ assert.equal(await p.locator("#rsaDiagnosis").evaluate(el=>el.parentElement===document.querySelector(".app")&&!el.closest("main")),true,"navigation outside legacy gates");
+ await p.locator("#rsaDiagnosis").waitFor({state:"visible"});
+ for(const width of [320,390,430]){await p.setViewportSize({width,height:844});assert(await p.locator("#rsaDiagnosis").evaluate(el=>el.clientWidth>0&&el.scrollWidth<=el.clientWidth+1),"diagnosis no horizontal overflow "+width);}
  await p.setViewportSize({width:390,height:844});
  await p.locator('[data-rsa-diag="race"]').click();
  assert.equal(await p.locator("#raceCondCard").isVisible(),true);
