@@ -5,6 +5,14 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  const c=manifest.cases.find(x=>x.id==="uzumasa"),r=c.race,p=await b.newPage({viewport:{width:390,height:844}}),url="http://127.0.0.1:8080/waku-bc-converter/v3.html";
  await p.goto(url);await p.waitForFunction(()=>window.RSAAddonHealth?.ready&&window.RSAHIDBFieldMarketGapV1,{},{timeout:30000});
  assert.equal(await p.locator("#raceCapPanel").evaluate(e=>e.open),false,"budget collapsed");
+ assert.equal(await p.locator("#rsaDiagnosis [data-rsa-diag]").count(),5);
+ assert.equal(await p.locator("#rsaDiagnosis").evaluate(el=>el.parentElement===document.querySelector(".app")&&!el.closest("main")),true,"navigation outside legacy gates");
+ await p.locator("#rsaDiagnosis").waitFor({state:"visible"});
+ for(const width of [320,390,430]){await p.setViewportSize({width,height:844});assert(await p.locator("#rsaDiagnosis").evaluate(el=>el.clientWidth>0&&el.scrollWidth<=el.clientWidth+1),"diagnosis no horizontal overflow "+width);}
+ await p.setViewportSize({width:390,height:844});
+ await p.locator('[data-rsa-diag="race"]').click();
+ assert.equal(await p.locator("#raceCondCard").isVisible(),true);
+
  await p.evaluate(({r,title})=>{for(const [id,v] of Object.entries({raceDate:r.date,venue:r.venue,raceName:title,grade:r.grade,surface:r.surface,distance:r.distance,fieldSize:r.field,going:r.going})){const e=document.getElementById(id);e.value=String(v);e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));}}, {r,title:c.title});
  await p.locator("#csvFile").setInputFiles({name:"fixture.csv",mimeType:"text/csv",buffer:zlib.gunzipSync(Buffer.from(fs.readFileSync(path.join(dir,c.fixture),"utf8").trim(),"base64"))});
  await p.waitForFunction(()=>/^\d+行$|^解析済/.test(document.getElementById("csvState")?.textContent||""),{},{timeout:15000});
@@ -46,7 +54,17 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  // Real CSV, synthetic complete frame/pair quotes. Research classification only.
  await p.locator("#hidb40Confirm").check();
  await p.waitForFunction(()=>window.RSAHIDBNonGradedReadV1?.getSnapshot()?.status==="candidate");
- await p.locator("#hidbFramePanel > summary").click();
+ await p.waitForFunction(()=>document.getElementById("rsaDiagStatus")?.textContent.startsWith("研究｜"));
+ const beforeNav=await p.evaluate(()=>window.RSAHIDBNonGradedReadV1.getSnapshot());
+ assert.equal(await p.locator("#rsaDiagFormation").isDisabled(),true);
+ await p.locator('[data-rsa-diag="axis"]').click();
+ assert(await p.locator("#hidb40Panel").isVisible());
+ await p.locator('[data-rsa-diag="review"]').click();
+ assert(await p.locator("#hidb41Record").evaluate(e=>e.open));
+ assert.deepEqual(await p.evaluate(()=>window.RSAHIDBNonGradedReadV1.getSnapshot()),beforeNav,"navigation does not alter prediction");
+
+ await p.locator('[data-rsa-diag="partners"]').click();
+ assert(await p.locator("#hidbFramePanel").evaluate(e=>e.open));
  await p.locator("#hidbFrameInput > details > summary").click();
  const input=await p.evaluate(()=>{const s=window.RSAHIDBNonGradedReadV1.getSnapshot(),f=window.RSAHIDBAxisFrameReviewV1.frames(s.horses.length),quotes=[];for(let a=1;a<=8;a++)for(let b=a;b<=8;b++)if(a!==b||f.filter(x=>x===a).length>=2)quotes.push(a+" "+b+" "+(3+quotes.length));return {axis:s.axis,frame:quotes.join("\n"),pair:s.horses.filter(h=>h.no!==s.axis).map(h=>h.no+" "+(4+h.no)).join("\n"),n:s.horses.length}});
  await p.locator("#hidbFrameMode").selectOption("full");

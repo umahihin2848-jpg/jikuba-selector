@@ -26,6 +26,7 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  assert.equal(await p.evaluate(()=>window.RSAAxis8SnapshotV1?.getSnapshot()??null),null);
  await p.locator("#oddsPaste").focus();await p.locator("#oddsPaste").press("ControlOrMeta+a");await p.locator("#oddsPaste").press("Backspace");await p.waitForFunction(()=>document.getElementById("oddsPaste").value===""&&!document.getElementById("hidb40Confirm").checked);assert.equal(await p.evaluate(()=>window.RSAHIDBNonGradedReadV1?.getSnapshot()??null),null);
  await p.locator("#grade").selectOption("G2");assert(!(await p.locator("#hidb40Panel").isVisible()));
+ await p.locator("#rsaDiagEdit").click();await p.locator("#grade").waitFor({state:"visible"});
  await p.locator("#grade").selectOption(r.grade);assert.equal(await p.locator("#hidb40Rows tr").count(),0);
  await p.locator("#fieldSize").fill("11");assert.equal(await p.locator("html").getAttribute("data-graded-scope"),"blocked");
  assert(await p.locator("#csvCard").isVisible());assert(!(await p.locator("#analyzeBtn").isVisible()));
