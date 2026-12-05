@@ -10,8 +10,11 @@ function status(){const t=root.RSAAnalysisTransitionState,s=snapshot(),x=root.RS
  if(blocked())return {state:"scope",label:!value("grade")?"レース条件を入力":"対象条件を確認",detail:"平地・12〜18頭｜重賞外は研究"};
  if(t?.status==="running")return {state:"waiting",label:"解析中",detail:"過去走・能力・展開を計算"};
  if(t?.status!=="ready")return {state:"waiting",label:"解析待ち",detail:"レース条件とTARGET CSVを確認"};
- if(s&&s.generation===t.generation){const tier=s.tier;return {state:tier==="C"?"skip":"ready",label:(research()?"研究｜":"")+tier+"判定",detail:tier==="C"?"見送り（参考）":"確定済み｜詳細は軸馬診断"};}
- if(graded()&&x?.ready&&x.tier==="C"&&$("axis8Result")?.querySelector('[data-tier="C"]'))return {state:"skip",label:"C｜見送り",detail:"詳細はレース診断"};
+ if(s&&s.generation===t.generation){const tier=s.tier;if(tier==="C"||s.status==="skip")return {state:"skip",label:(research()?"研究｜":"")+"C｜見送り",detail:research()?"正式な軸なし｜参考軸の分析のみ":"条件を満たす軸馬なし"};return {state:"ready",label:(research()?"研究｜":"")+tier+"判定",detail:"確定済み｜詳細は軸馬診断"};}
+ if(graded()&&x?.ready&&x.tier==="C"&&$("axis8Result")?.querySelector('[data-tier="C"]'))return {state:"skip",label:"C｜見送り",detail:"条件を満たす軸馬なし｜"+x.reason};
+ const unresolved=["軸候補未確定","上位順位の同点：構造判定保留","軸選定または人気6位境界が同オッズのため保留"];
+ const reason=research()?$("hidb40Output")?.textContent:(!x?.ready&&$("axis8Confirm")?.checked?x?.reason:null);
+ if(unresolved.includes(reason))return {state:"waiting",label:(research()?"研究｜":"")+"見送り（軸未確定）",detail:reason};
  return {state:"waiting",label:"解析済み・最終判定待ち",detail:"確定馬番・単勝オッズの照合を確認"};
 }
 function tab(name){const b=$("a8Tab-"+name);if(!b||b.disabled||!visible(b))return false;b.click();const el=$("a8Panel-"+name);return visible(el)&&reveal(el);}
