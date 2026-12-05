@@ -1,0 +1,25 @@
+name: Qualitative future validation guard
+on:
+  pull_request:
+    paths:
+      - 'research/qualitative-future-v1.*'
+      - 'research/qualitative-integration-v1.cjs'
+      - 'waku-bc-converter/qualitative-evaluation-v1.js'
+      - 'tests/qualitative-future-v1.test.cjs'
+      - '.github/workflows/qualitative-future-v1.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/qualitative-future-v1.*'
+      - 'research/qualitative-integration-v1.cjs'
+      - 'waku-bc-converter/qualitative-evaluation-v1.js'
+      - 'tests/qualitative-future-v1.test.cjs'
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/qualitative-future-v1.test.cjs tests/qualitative-integration-v1.test.cjs
