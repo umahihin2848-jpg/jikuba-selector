@@ -42,7 +42,7 @@ if(typeof module!=="undefined")module.exports=RSARaceCapCore;
  }
  const host=$("raceCapPanel");if(!host)return;
  $("raceCapRecord").addEventListener("click",record);$("raceCapRefresh").addEventListener("click",refresh);
- for(const ev of ["input","change"])d.addEventListener(ev,e=>{if(["raceDate","raceName","grade","surface"].includes(e.target?.id))draw()},true);
+ for(const ev of ["input","change"])d.addEventListener(ev,e=>{if(["raceDate","raceName","grade","surface","distance"].includes(e.target?.id))draw()},true);
  root.addEventListener("focus",refresh);root.addEventListener("pageshow",refresh);
  d.addEventListener("visibilitychange",()=>{if(d.visibilityState==="visible")refresh()});
  draw();refresh()
