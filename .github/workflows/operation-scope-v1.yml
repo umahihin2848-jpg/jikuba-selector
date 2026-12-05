@@ -1,0 +1,14 @@
+name: Operation scope and layout guard
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node waku-bc-converter/tests/operation-scope-v1.test.cjs

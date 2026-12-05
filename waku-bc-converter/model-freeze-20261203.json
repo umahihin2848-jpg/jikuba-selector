@@ -1,6 +1,6 @@
 {
   "baseline": "a4ab57e12c9dcf2a2797d32784234d37916d0085",
-  "policy": "UI changes must not alter listed models; deliberate model changes require independent review and a new version.",
+  "policy": "UI changes must not alter listed models; deliberate model changes require independent review and a new version. 2026-12-06: race-cap UI input listener additionally observes distance; 4000-yen core, DB and original annual registration unchanged.",
   "files": [
     {
       "path": "shape-core-v2.js",
@@ -60,7 +60,7 @@
     },
     {
       "path": "race-cap-2027-v1.js",
-      "blob": "139818ce7a26b8a57745ec0a8435d3687a0733cc"
+      "blob": "787a913bce3066474b69863b9e04253fd79cb923"
     },
     {
       "path": "data/course_first_turn_distance_v1.json",

@@ -10,6 +10,7 @@ function test(read){
  const root={document:D,addEventListener(e,fn){(wl[e]??=[]).push(fn)},RSAAnnualScope2027:{check:()=>({ok:false})}};
  // The month selector has no schedule list in this mock.
  get("annual2027Month");root.RSAAnnualScope2027=null;
+ new Function("window",read("operation-scope-v1.js"))(root);
  new Function("window","document",guard)(root,D);
  new Function("window",read("hidb-nongraded-research-v1.js"))(root);
  const emit=(map,e,arg)=>{for(const f of map[e]||[])f(arg)};
@@ -22,7 +23,7 @@ function test(read){
  ck(get("hidb40Rows").children.length===n,"all horses");ck(!get("hidb40Confirm").disabled,"confirm enabled");get("hidb40Confirm").checked=true;get("hidb40Confirm").events.change();ck(get("hidb40Output").textContent.includes("研究判定"),"research verdict");ck(!root.RSAAxis8PrimaryState,"no production state");
  change("oddsPaste",input.odds.replace("2.5","3.0"));ck(!get("hidb40Confirm").checked,"odds invalidation");ck(!get("hidb40Output").textContent.includes("研究判定"),"no stale verdict");
  change("grade","G2");ck(get("hidb40Panel").hidden&&D.documentElement.dataset.gradedScope==="open","graded isolated");change("grade","OP");ck(get("hidb40Rows").children.length===0&&get("hidb40Confirm").disabled,"no stale roster");
- change("fieldSize",11);ck(D.documentElement.dataset.gradedScope==="blocked"&&get("hidb40Panel").hidden,"11 blocked");change("fieldSize",14);change("grade","2勝");ck(D.documentElement.dataset.gradedScope==="blocked","2win blocked");
+ change("surface","ダート");change("distance",1800);ck(D.documentElement.dataset.gradedScope==="blocked"&&get("hidb40Panel").hidden,"dirt1800 blocked");change("distance",1700);ck(D.documentElement.dataset.gradedScope==="research"&&!get("hidb40Panel").hidden,"dirt1700 restored");change("fieldSize",11);ck(D.documentElement.dataset.gradedScope==="blocked"&&get("hidb40Panel").hidden,"11 blocked");change("fieldSize",14);change("grade","2勝");ck(D.documentElement.dataset.gradedScope==="blocked","2win blocked");
  let blocked=false;emit(wl,"click",{target:{closest:()=>({id:"analyzeBtn"})},preventDefault(){blocked=true},stopImmediatePropagation(){}});ck(blocked,"analysis blocked");blocked=false;emit(wl,"click",{target:{closest:()=>({id:"parseCsvBtn"})},preventDefault(){blocked=true},stopImmediatePropagation(){}});ck(!blocked,"CSV allowed");
  return count;
 }

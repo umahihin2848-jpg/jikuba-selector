@@ -10,6 +10,7 @@ function capture({raceId,time,checked,rosterChecked},at=new Date()){
  const start=date+"T"+time+":00+09:00";
  req(/^\d{4}-\d{2}-\d{2}$/.test(date)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(time)&&new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(at)===date&&at.getTime()<Date.parse(start),"当日・予定発走前のみ保存");
  req(root.RSAAnnualScope2027?.check(date,name,grade)?.ok===true,"年間登録条件を確認");
+ req(root.RSAOperationScopeV1?.check(surface,distance)?.ok!==false,"ダート1800m以上は運用対象外・距離を確認");
  const t=root.RSAAnalysisTransitionState,c=root.MobileAnalysisCoreState,f=root.Finish600State,a=root.M3PureAbilityState,x=root.RSAAxis8PrimaryState;
  req(t?.status==="ready"&&Number.isInteger(t.generation)&&t.generation>0&&c?.ready&&c.generation===t.generation&&f?.ready&&f.generation===t.generation&&a?.ready&&a.activeModel==="C","今回の解析・Ability C・M3を確認");
  const started=num(t.startedWall),fresh=s=>s?.ready&&started!==null&&num(s.at)!==null&&num(s.at)>=started&&(s.generation==null||s.generation===t.generation);
