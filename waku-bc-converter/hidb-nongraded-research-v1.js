@@ -73,7 +73,7 @@ const $=id=>D.getElementById(id),val=id=>String($(id)?.value??"");
 const fields=["raceDate","venue","raceName","grade","surface","distance","fieldSize","going"];
 const key=()=>JSON.stringify(fields.map(val));
 let start=0,gen=0,runKey="",file=null,confirmed=false,odds="",confirmedSignature="",invalid=true;
-function scope(){const n=Number(val("fieldSize"));return C.gradedScope(val("grade"),val("surface"),val("raceName"))&&Number.isInteger(n)&&n>=12&&n<=18;}
+function scope(){if(root.RSAOperationScopeV1?.check(val("surface"),val("distance"))?.ok===false)return false;const n=Number(val("fieldSize"));return C.gradedScope(val("grade"),val("surface"),val("raceName"))&&Number.isInteger(n)&&n>=12&&n<=18;}
 function clear(){confirmed=false;odds="";confirmedSignature="";if($("hidb40Confirm"))$("hidb40Confirm").checked=false;}
 function get(){
  const t=root.RSAAnalysisTransitionState,m=root.MobileAnalysisCoreState,a=root.M3PureAbilityState,f=root.Finish600State;
