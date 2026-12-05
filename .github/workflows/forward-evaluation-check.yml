@@ -1,0 +1,17 @@
+name: Forward evaluation research
+on:
+  pull_request:
+    paths:
+      - 'waku-bc-converter/**'
+      - '.github/workflows/forward-evaluation-check.yml'
+permissions:
+  contents: read
+jobs:
+  evaluation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node waku-bc-converter/tests/forward-evaluation-v1.test.cjs
