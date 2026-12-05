@@ -65,6 +65,10 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
 
  await p.locator('[data-rsa-diag="partners"]').click();
  assert(await p.locator("#hidbFramePanel").evaluate(e=>e.open));
+ await p.waitForFunction(n=>document.querySelectorAll("#hidbFrameRows .hidbFieldHorse").length===n,r.field-1);
+ assert.match(await p.locator("#hidbFrameRows").textContent(),/単勝照合済みの暫定一覧/);
+ assert.equal(await p.locator("#hidbFrameRows [data-partner-no]").count(),0,"no unconfirmed detailed cards");
+ assert.match(await p.locator("#hidbFrameStatus").textContent(),/馬連人気上限/);
  await p.locator("#hidbFrameInput > details > summary").click();
  const input=await p.evaluate(()=>{const s=window.RSAHIDBNonGradedReadV1.getSnapshot(),f=window.RSAHIDBAxisFrameReviewV1.frames(s.horses.length),quotes=[];for(let a=1;a<=8;a++)for(let b=a;b<=8;b++)if(a!==b||f.filter(x=>x===a).length>=2)quotes.push(a+" "+b+" "+(3+quotes.length));return {axis:s.axis,frame:quotes.join("\n"),pair:s.horses.filter(h=>h.no!==s.axis).map(h=>h.no+" "+(4+h.no)).join("\n"),n:s.horses.length}});
  await p.locator("#hidbFrameMode").selectOption("full");
@@ -89,7 +93,8 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  assert.deepEqual(partialRanks,fullRanks.map(v=>v.replace(/・全体 .*位$/,"")));
  assert.match(await p.locator("#hidbFrameHint").innerText(),/全体人気は算出しません/);
  await p.locator("#hidbFramePair").press("End");await p.locator("#hidbFramePair").press("Backspace");
- await p.waitForFunction(()=>!document.getElementById("hidbFrameConfirm").checked&&document.querySelectorAll("#hidbFrameRows .hidbFieldHorse").length===0);
+ await p.waitForFunction(n=>!document.getElementById("hidbFrameConfirm").checked&&document.querySelectorAll("#hidbFrameRows [data-partner-no]").length===0&&document.querySelectorAll("#hidbFrameRows .hidbFieldHorse").length===n&&document.getElementById("hidbFrameRows").textContent.includes("単勝照合済みの暫定一覧"),input.n-1);
+ assert.doesNotMatch(await p.locator("#hidbFrameRows").textContent(),/損益分岐的中率/,"edited quotes must not leave stale frame/pair details");
 
  await p.locator("#oddsPaste").focus();await p.locator("#oddsPaste").press("ControlOrMeta+a");await p.locator("#oddsPaste").press("Backspace");await p.waitForFunction(()=>document.getElementById("oddsPaste").value===""&&!document.getElementById("hidbFieldConfirm").checked);assert(!(await p.locator("#hidbFieldConfirm").isChecked()));assert((await p.locator("#hidbFieldRows > details > summary").allTextContents()).every(s=>!s.includes("差 ")));
  await p.locator("#fieldSize").fill("11");assert.equal(await p.locator("#hidbFieldRows > details").count(),0);
