@@ -68,6 +68,7 @@ const C=Object.freeze({records,outcomes,evaluate,stats,wilson});root.RSAQualitat
 const D=root.document;if(!D)return;
 const $=id=>D.getElementById(id),pct=v=>v==null?"—":(v*100).toFixed(1)+"%",num=v=>v==null?"—":v.toFixed(4);
 function bind(){
+ if(!$("qevRecords"))return;
  let latest=null;
  const say=x=>{$("qevStatus").textContent=x};
  function reset(){latest=null;$("qevOutput").replaceChildren();$("qevExport").disabled=true;}
