@@ -57,6 +57,7 @@ function bind(){if(!$("hidbFramePanel"))return;
  for(const ev of ["input","change","keyup","focusout"])D.addEventListener(ev,e=>{if(["hidbFrameMode","hidbFrameOdds","hidbFramePair","oddsPaste"].includes(e.target?.id)){if(["input","change"].includes(ev)||approved){if(e.target?.id==="hidbFrameMode"&&ev==="change"){$("hidbFrameOdds").value="";invalidate();}const s=current();if(!s||approved!==quoteKey(s))invalidate();render()}}},true);
  D.addEventListener("click",e=>{if(e.target?.closest?.("[data-hidb-frame-jump]")){$("mpuSetup")&&($("mpuSetup").open=true);$("hidbFramePanel").open=true;render();$("hidbFramePanel").scrollIntoView({block:"start"})}},true);
  for(const ev of ["axis8-snapshot-changed","hidb-nongraded-snapshot-changed","rsa-analysis-start","rsa-analysis-complete","hidb-field-comparison-ready","hidb-profile-view-changed","pageshow"])root.addEventListener(ev,render);
+ root.addEventListener("axis8-comparison-changed",()=>root.requestAnimationFrame(render));
  $("hidbFramePanel").addEventListener("toggle",render);render();
 }
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",bind,{once:true});else bind();
