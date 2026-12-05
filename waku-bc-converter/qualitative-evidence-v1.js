@@ -66,6 +66,7 @@ function create(){
  invalidate();const b=baseline(),cutoff=b.race.raceDate+"T"+val("qeTime")+":00+09:00",now=Date.now();
  if(!Number.isFinite(stamp(cutoff))||now>=stamp(cutoff))fail("未来の発走予定時刻（日本時間）を入力してください");
  const ev=evidence(val("qeEvidence"),now,stamp(cutoff),b.race);
+ const names=new Set(b.roster.map(h=>h.name.normalize("NFKC").trim()));if(ev.some(e=>e.collection&&e.collection.horse!=="全体"&&!names.has(e.collection.horse.normalize("NFKC").trim())))fail("根拠資料の対象馬名が今回の確定出走馬と不一致");
  if(load().some(r=>raceKey(r.race)===raceKey(b.race)))fail("このレースは記録済みです。上書きしません");
  draft={version:VERSION,request_id:root.crypto?.randomUUID?.()||now+"-"+Math.random().toString(36).slice(2),created_at:new Date(now).toISOString(),cutoff,race:b.race,roster:b.roster,evidence:ev,baseline:b.baseline,baseline_signature:JSON.stringify(b)};
  $("qePrompt").value=prompt(draft);say("依頼文を作成。基準モデルの順位・オッズ・確率は依頼文に含めていません。");
