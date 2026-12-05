@@ -72,7 +72,9 @@ function inspect(){
  checked=null;$("qeSave").disabled=true;$("qeAttest").checked=false;$("qeReview").textContent="";
  current();checked=validate(val("qeResponse"),draft);
  const list=checked.findings.map(f=>{const h=draft.roster.find(x=>x.no===f.no);return (h?h.no+"番 "+h.name:"レース全体")+"｜"+f.factor+"｜"+f.direction+"（根拠確信度："+f.confidence+"）\n"+f.reason+"\n資料 "+f.evidence_ids.join(", ");});
- $("qeReview").textContent=list.length?list.join("\n\n"):"根拠に基づく評価なし（全項目不明）";
+ const b=draft.baseline,axis=draft.roster.find(h=>h.no===b.reference_axis);
+ const summary=factors.map(factor=>{const f=checked.findings.find(v=>v.no===b.reference_axis&&v.factor===factor);return factor+"："+(f?f.direction+"（根拠確信度："+f.confidence+"）":"不明");});
+ $("qeReview").textContent=["基準モデルとの照合（評価確定後のみ）",b.tier+"判定｜"+(b.status==="skip"?"見送り・参考軸":"軸馬")+" "+axis.no+"番 "+axis.name,"較正3着内参考値："+(b.calibrated[2]*100).toFixed(1)+"%","軸に対する定性所見",...summary,"当日馬場の全体所見は別表示。確率・判定の変更なし。","全頭の根拠付き評価",list.length?list.join("\n\n"):"根拠に基づく評価なし（全項目不明）"].join("\n");
  say("検証済み："+checked.findings.length+"件。省略項目は不明扱い。内容と出典の真偽は手動確認が必要です。");
  $("qeSave").disabled=false;
 }
