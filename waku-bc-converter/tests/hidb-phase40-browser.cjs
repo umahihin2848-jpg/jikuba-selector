@@ -8,6 +8,15 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  await p.goto("http://127.0.0.1:8080/waku-bc-converter/v3.html");
  await p.waitForFunction(()=>window.RSAAddonHealth?.ready,{},{timeout:30000});
  await p.evaluate(({r,title})=>{for(const [id,v] of Object.entries({raceDate:r.date,venue:r.venue,raceName:title,grade:r.grade,surface:r.surface,distance:r.distance,fieldSize:r.field,going:r.going})){const e=document.getElementById(id);e.value=String(v);e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));}}, {r,title:c.title});
+ if(r.surface==="ダート"&&r.distance>=1800){
+ assert.equal(await p.locator("html").getAttribute("data-graded-scope"),"blocked");
+ await p.waitForFunction(()=>document.getElementById("rsaDiagStatus")?.textContent.includes("対象外"));
+ assert(!(await p.locator("#analyzeBtn").isVisible()));
+ assert(!(await p.locator("#hidb40Panel").isVisible()));
+ assert(await p.locator("#csvCard").isVisible());
+ assert.equal(await p.evaluate(()=>window.RSAHIDBNonGradedReadV1?.getSnapshot()??null),null);
+ console.log("PASS excluded",id);continue;
+ }
  assert.equal(await p.locator("html").getAttribute("data-graded-scope"),"research");
  try{await p.locator("#hidb40Panel").waitFor({state:"visible",timeout:5000});}catch(e){console.error("research panel visibility",await p.locator("#hidb40Panel").evaluate(el=>{const a=[];for(let x=el;x;x=x.parentElement)a.push({id:x.id,tag:x.tagName,hidden:x.hidden,display:getComputedStyle(x).display,visibility:getComputedStyle(x).visibility});return a}));throw e;}
  assert(!(await p.locator("#axis8Primary").isVisible()));
