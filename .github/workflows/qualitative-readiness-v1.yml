@@ -1,0 +1,22 @@
+name: Qualitative readiness guard
+on:
+  pull_request:
+    paths:
+      - 'waku-bc-converter/qualitative-readiness-v1.js'
+      - 'waku-bc-converter/qualitative-evaluation-v1.js'
+      - 'tests/qualitative-readiness-v1.test.cjs'
+      - '.github/workflows/qualitative-readiness-v1.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'waku-bc-converter/qualitative-readiness-v1.js'
+      - 'tests/qualitative-readiness-v1.test.cjs'
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/qualitative-readiness-v1.test.cjs

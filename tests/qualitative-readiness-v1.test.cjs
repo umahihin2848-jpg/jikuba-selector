@@ -1,0 +1,7 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),{test}=require("node:test"),w={};
+for(const p of ["qualitative-evaluation-v1.js","qualitative-readiness-v1.js"])new Function("window",fs.readFileSync(path.join(__dirname,"../waku-bc-converter",p),"utf8"))(w);
+const E=w.RSAQualitativeEvaluationV1,C=w.RSAQualitativeReadinessV1,now=Date.parse("2026-12-06T12:00+09:00"),after=Date.parse("2026-12-06T17:00+09:00"),race={raceDate:"2026-12-06",venue:"中京",raceName:"架空",grade:"G1",surface:"ダート",fieldSize:12},cutoff="2026-12-06T15:30:00+09:00";
+const p=C.register("[]",race,cutoff,now);
+test("pre-register before cutoff, duplicate and ineligible rejected",()=>{assert.equal(C.plans(p).length,1);assert.throws(()=>C.register(p,race,cutoff,now),/登録済/);assert.throws(()=>C.register("[]",race,cutoff,after),/発走前/);assert.throws(()=>C.register("[]",{...race,fieldSize:10},cutoff,now));assert.equal(C.report(p,"[]","",now,E).counts.future,1);assert.equal(C.report(p,"[]","",after,E).counts.missing,1)});
+test("backup is lossless for stored plan and validates before read-only unpack",()=>{const b=C.backup(p,"[]","",after,E),x=C.unpack(b,after,E);assert.deepEqual(JSON.parse(x.p),JSON.parse(p));assert.equal(x.r,"[]");assert.equal(x.o,"");assert.equal(x.summary.counts.missing,1);assert.throws(()=>C.unpack(JSON.stringify({...JSON.parse(b),results:"broken"}),after,E));assert.throws(()=>C.unpack("{}",after,E))});
