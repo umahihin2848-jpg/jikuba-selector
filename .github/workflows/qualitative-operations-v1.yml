@@ -1,0 +1,23 @@
+name: Qualitative operations guard
+on:
+  pull_request:
+    paths:
+      - 'waku-bc-converter/qualitative-*.js'
+      - 'waku-bc-converter/qualitative-evaluation-v1.html'
+      - 'waku-bc-converter/v3.html'
+      - 'tests/qualitative-operations-v1.test.cjs'
+      - '.github/workflows/qualitative-operations-v1.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'waku-bc-converter/qualitative-*.js'
+      - 'tests/qualitative-operations-v1.test.cjs'
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/qualitative-operations-v1.test.cjs tests/qualitative-evaluation-v1.test.cjs tests/qualitative-evidence-v1.test.cjs tests/qualitative-collector-v1.test.cjs

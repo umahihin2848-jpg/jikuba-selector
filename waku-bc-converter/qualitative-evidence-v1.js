@@ -86,7 +86,7 @@ function save(){
  const x=validate(val("qeResponse"),draft);if(JSON.stringify(x)!==JSON.stringify(checked))fail("評価が変更されました。再確認してください");
  const a=load();if(a.some(r=>raceKey(r.race)===raceKey(draft.race)))fail("このレースは記録済みです");
  const {baseline_signature,...r}=draft;const record={...r,recorded_at:new Date().toISOString(),source_attested:true,analysis:x,clock_trust:"client_unverified"};
- root.localStorage.setItem(KEY,JSON.stringify([...a,record]));invalidate();say("発走前研究記録を保存（"+(a.length+1)+"件）。確率・軸馬・購入判定は未変更。");
+ root.localStorage.setItem(KEY,JSON.stringify([...a,record]));root.dispatchEvent(new root.Event("rsa-qe-record-saved"));invalidate();say("発走前研究記録を保存（"+(a.length+1)+"件）。確率・軸馬・購入判定は未変更。");
 }
 function exportAll(){const a=load(),url=root.URL.createObjectURL(new Blob([JSON.stringify(a,null,2)],{type:"application/json"})),link=D.createElement("a");link.href=url;link.download="rsa-qualitative-evidence-v1.json";D.body.append(link);link.click();link.remove();root.setTimeout(()=>root.URL.revokeObjectURL(url),1000);say(a.length+"件をJSON出力しました。");}
 function bind(){if(!$("qePanel"))return;
