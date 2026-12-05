@@ -46,7 +46,7 @@ ok(mobile.includes('productionImpact:false'),'Mobile Ability index display must 
 ok(!mobile.includes('setInterval('),'Mobile Ability index display must not add polling loops');
 ok(html.includes('ability-field-structure-v1.js?v=20261120audit1'),'Ability structure script not wired into current v3');
 ok(!html.includes('opponent-ranking-display-v1.js'),'Legacy opponent diagnostic must remain out of the active four-tab UI');
-ok(html.includes('mobile-product-ui-v1.js?v=20261120audit1'),'Mobile Ability index cache key not wired into v3');
+ok(html.includes('mobile-product-ui-v1.js?v=20261130phase44a'),'Mobile Ability index cache key not wired into v3');
 ok(html.includes("window.RSA_BUILD='20261120audit1'"),'v3 build marker mismatch');
 ok(loader.includes("const BUILD='20261120audit1'"),'addon loader build marker mismatch');
 const totalN=Object.values(validation.same_grade_field_strength.baseline_2025_2026).reduce((s,x)=>s+x.n,0);
