@@ -92,7 +92,7 @@ function render(){
 function renderBody(){
  const panel=$("hidb40Panel");if(!panel)return;panel.hidden=!scope();if(panel.hidden)return;
  const out=$("hidb40Output"),list=$("hidb40Rows"),confirm=$("hidb40Confirm"),p=get();
- confirm.disabled=!p.ready||p.pre?.structure===null;out.dataset.tier="";list.replaceChildren();
+ confirm.disabled=!p.ready||p.pre?.structure===null;if(out.dataset)out.dataset.tier="";list.replaceChildren();
  if(!p.ready){clear();out.textContent=p.reason;return;}
  const pre=p.pre;
  for(const h of pre.rows.slice().sort((a,b)=>a.ar-b.ar)){const tr=D.createElement("tr");for(const v of [h.no,h.name,h.ar,h.mr]){const td=D.createElement("td");td.textContent=String(v);tr.append(td);}list.append(tr);}
@@ -101,7 +101,7 @@ function renderBody(){
  if(!confirmed){out.textContent="能力一致構造："+pre.structure+"｜馬番・馬名・全頭オッズを確認してください。";return;}
  const x=C.compute(p.input);
  if(!x.ready){out.textContent=x.reason;return;}
- out.dataset.tier=x.tier;out.textContent="研究判定 "+x.tier+"｜"+({S:"高信頼",A:"有力",B:"条件付き",C:"見送り"}[x.tier]||"保留")+"（参考）"+"｜"+x.axis.no+"番 "+x.axis.name+"｜構造 "+x.structure+"｜較正参考値 勝 "+(x.calibrated[0]*100).toFixed(1)+"%／連対 "+(x.calibrated[1]*100).toFixed(1)+"%／3着内 "+(x.calibrated[2]*100).toFixed(1)+"%";
+ if(out.dataset)out.dataset.tier=x.tier;out.textContent="研究判定 "+x.tier+"｜"+(x.status==="skip"?"見送り（参考）":"候補（参考）")+"｜"+x.axis.no+"番 "+x.axis.name+"｜構造 "+x.structure+"｜較正参考値 勝 "+(x.calibrated[0]*100).toFixed(1)+"%／連対 "+(x.calibrated[1]*100).toFixed(1)+"%／3着内 "+(x.calibrated[2]*100).toFixed(1)+"%";
 }
 // Fresh read only; no production state or storage writes.
 root.RSAHIDBNonGradedReadV1=Object.freeze({getSnapshot(){
