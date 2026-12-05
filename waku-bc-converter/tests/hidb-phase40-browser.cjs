@@ -13,6 +13,7 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  await p.waitForFunction(()=>document.getElementById("rsaDiagStatus")?.textContent.includes("対象外"));
  assert(!(await p.locator("#analyzeBtn").isVisible()));
  assert(!(await p.locator("#hidb40Panel").isVisible()));
+ await p.locator("#rsaDiagEdit").click();await p.locator("#csvCard").waitFor({state:"visible",timeout:5000});
  assert(await p.locator("#csvCard").isVisible());
  assert.equal(await p.evaluate(()=>window.RSAHIDBNonGradedReadV1?.getSnapshot()??null),null);
  console.log("PASS excluded",id);continue;
