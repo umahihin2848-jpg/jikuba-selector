@@ -238,7 +238,7 @@ C.displayRank=function(x){if(!x?.ready||!Number.isFinite(x.calibrated?.[2])||!Nu
   function ticketBlock(label,list){
    return '<section class="a8horse"><div class="a8detailLine"><strong>'+label+'</strong><span>'+ (list.length?'最終候補 '+list.length+'頭':'')+'</span></div>'+ (list.length?list.map(h=>{const horse=x.rows.find(r=>+r.no===h.opp);return '<div class="a8compactPartner"><b>'+esc(h.opp+"番 "+(horse?.name||""))+'</b><span>共同好走推定 '+pct(h.joint_p)+'</span></div>';}).join(""):'<h3>見送り</h3>')+'</section>';
   }
-  $("axis8Opp").innerHTML=frozen?.status==="evaluated"?'<h3>相手馬診断</h3><p class="a8muted">前向き検証用 v1 ／ 軸 '+esc(x.axis.no+"番 "+x.axis.name)+'</p>'+ticketBlock("馬連",frozen.policies.q.gate_adaptive_mean1)+ticketBlock("ワイド",frozen.policies.w.gate_fixed2)+'<small class="a8muted">単勝市場から推定。券種判定は別較正（連対 '+pct(frozen.axis.p2_research)+'・3着内 '+pct(frozen.axis.p3_research)+'）。購入推奨・期待値保証ではありません。時刻記録は別途必要です。</small>':'<p>判定保留：凍結モデルの計算・読込を確認してください。</p>';
+  $("axis8Opp").innerHTML=frozen?.status==="evaluated"?'<h3>相手馬診断</h3><p class="a8muted">相手選定 v1 ／ 軸 '+esc(x.axis.no+"番 "+x.axis.name)+'</p>'+ticketBlock("馬連",frozen.policies.q.gate_adaptive_mean1)+ticketBlock("ワイド",frozen.policies.w.gate_fixed2)+'<small class="a8muted">単勝市場から推定。券種判定は別較正（連対 '+pct(frozen.axis.p2_research)+'・3着内 '+pct(frozen.axis.p3_research)+'）。購入推奨・期待値保証ではありません。旧方式の参考記録とは別の候補です。</small>':'<p>判定保留：凍結モデルの計算・読込を確認してください。</p>';
   $("a8AxisDetails").innerHTML=horseCard(x.axis,horseInfo(x.axis,x.rows.length,formation),"軸馬の詳細",true,false);
   paintFormation(formation);
   const meta=Object.fromEntries(["raceDate","venue","raceName","grade","surface","distance","going","fieldSize"].map(id=>[id,String($(id)?.value||"")]));
