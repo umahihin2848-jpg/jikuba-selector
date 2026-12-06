@@ -256,7 +256,7 @@ const C=(function axis8Core(){
   const affinity=(label,value,note,kind)=>'<div class="a8fact a8affinity" data-kind="'+kind+'"><small>'+esc(label)+'</small><b>'+pc(value)+'</b>'+(Number.isFinite(value)?'<div class="a8affinityTrack"><i style="width:'+Math.max(0,Math.min(100,value*100)).toFixed(1)+'%"></i></div>':'')+'<small class="a8affinityNote">'+esc(note)+'</small></div>';
   const probs=conditional?'<div class="a8horseProbs">'+affinity("ワイド相性",h.w,"軸が3着以内のとき、この馬も3着以内","w")+affinity("馬連相性",h.q,"軸が2着以内のとき、この馬も2着以内","q")+'</div>':"";
   const title='<div class="a8horseHead"><span class="a8horseNo">'+esc(h.no)+'</span><div><small>'+esc(label)+'</small><strong>'+esc(h.name)+'</strong><small>'+esc(market)+'</small></div></div>';
-  const body='<div class="a8horseBody"><div class="a8subhead">能力・展開適性</div><div class="a8facts">'+fact("Ability",ord(d.ability))+fact("M3",ord(d.m3))+fact("M4本線",ord(d.m4))+'</div><div class="a8detailLine"><span>M4全展開の順位範囲</span><b>'+esc(d.m4Range?d.m4Range.join("〜")+"位":"—")+'</b></div>'+(d.m4Sc?'<div class="a8scenario">'+d.m4Sc.map((v,i)=>fact(paceLabels[i],ord(v))).join("")+'</div>':'')+'<div class="a8subhead">位置取り・展開リスク</div><div class="a8facts">'+fact("P10",pc(d.p10))+fact("初角予測",d.position==null?"—":d.position.toFixed(1)+"番手")+fact("予測進路",d.lane??"—")+'</div>'+cornerLine(d.position,d.corners)+'<div class="a8detailLine"><span>先行力（参考指標）</span><b>'+pc(d.front)+'</b></div>'+(d.front==null?"":'<div class="a8frontBar"><span style="width:'+(d.front*100).toFixed(1)+'%"></span></div>')+'<div class="a8detailLine"><span>追走力</span><b>'+esc(d.pursuit??"—")+'</b></div></div>';
+  const body='<div class="a8horseBody"><div class="a8subhead">能力・位置取り</div><div class="a8facts">'+fact("Ability C",ord(d.ability))+fact("M3",ord(d.m3))+fact("P10（後方確率）",pc(d.p10))+'</div><div class="a8detailLine"><span>初角予測</span><b>'+esc(d.position==null?"—":d.position.toFixed(1)+"番手")+'</b></div><small class="a8muted">P10は最初の有効通過順位が10番手以降になる推定確率で、3着以内率ではありません。</small></div>';
   return '<article class="a8horse'+(conditional&&h.selected?' a8horseLeading':'')+'">'+title+probs+(conditional?'<div class="a8rankLine">'+fact("Ability",ord(d.ability))+fact("M3",ord(d.m3))+fact("M4",ord(d.m4))+'</div>':"")+'<details data-a8-horse="'+esc(h.no)+'"'+(open?' open':'')+'><summary>能力・位置取りの詳細</summary>'+body+'<details class="a8researchHorse"><summary>研究用の能力・末脚比較</summary>'+patternCard(d.pattern,d.patternReason)+closingCard(d)+'</details><button type="button" class="hidbFieldJump" data-hidb-field="'+esc(h.no)+'">この馬のHIDBカルテ</button></details></article>';
  }
  function patternRanks(h){const rank=v=>Number.isInteger(v)?v+"位":"—";return '<div class="a8patternRanks">'+["V1","C","基準M3","改良M3"].map((label,i)=>'<div'+(h.ranks[i]!=null&&h.ranks[i]<=3?' class="a8patternTop"':'')+'><small>'+label+'</small><b>'+esc(rank(h.ranks[i]))+'</b></div>').join("")+'</div>';}
@@ -294,24 +294,16 @@ const C=(function axis8Core(){
  }
  function syncStages(){for(const k of ["1","3","4"]){const b=$("a8Stage"+k);if(b)b.setAttribute?.("aria-pressed",String(stage===k));}}
  function paintFormation(m){
- lastFormation=m;syncStages();
- const el=$("axis8FormationBody"),f=root.RSAForecastWorkflowCoreV1;
- if(!m.ready||!f?.turnForVenue){el.textContent=m.reason||"隊列モデルを読込中";return;}
- const turn=f.turnForVenue($("venue")?.value,$("surface")?.value,$("distance")?.value,"");
- if(!turn){el.textContent="競馬場・回り方向を確認してください";return;}
- const plot=stage==="1"?C.verticalFormation(m):C.lateFormation(m,stage),labels=["強前傾","前傾","標準","スロー"];
- const pace=m.pace?labels.map((label,i)=>'<span class="'+(m.pace[i]===Math.max(...m.pace)?"a8paceMain":"")+'"><small>'+label+'</small><b>'+pct(m.pace[i])+'</b></span>').join(""):"展開確率待ち";
- const risk=m.axis?f.riskFor(m.byNo[m.axis],m.roster.length,m.pressure):"";
+ lastFormation=m;stage="1";syncStages();
+ const el=$("axis8FormationBody");
+ if(!m.ready){el.textContent=m.reason||"隊列モデルを読込中";return;}
+ const plot=C.verticalFormation({...m,partners:[]});
  const list=m.roster.slice().sort((a,b)=>(m.byNo[a.no].expectedRank??Infinity)-(m.byNo[b.no].expectedRank??Infinity)||Number(a.no)-Number(b.no)).map(h=>{
- const q=m.byNo[h.no];return '<div class="a8row"><span>'+esc(h.no+"番 "+h.name)+'</span><small>'+esc(q.expectedRank==null?"位置未確定":q.expectedRank.toFixed(1)+"番手")+' ／ '+esc(q.expectedRank!=null&&q.laneIdx!=null?q.lane:"—")+' ／ 先行力 '+pct(q.frontness5)+' ／ 追走 '+esc(q.pursuitGrade||"—")+'</small></div>'+cornerLine(q.expectedRank,m.corners?.byNo?.[h.no]);}).join("");
- const notice=(!confirmed?"仮馬番・参考":!m.axis?"軸未確定・参考":m.referenceOnly?"C判定・参考":"")+(stage==="1"?" 初角予測｜上が先頭・左が内":" "+stage+"角予測｜上が先頭・内外不明");
- const map=stage!=="1"&&!m.corners?.ready?'<p>'+esc(m.corners?.reason||"3・4角予測待ち")+'</p>':stage!=="1"&&!plot.known.length?'<p>3・4角の過去走履歴が不足しています。</p>':plot.svg;
- const legend=m.axis?'<div class="a8legend"><span><i style="background:#7358c5"></i>軸</span><span><i style="background:#0c968b"></i>相手 '+m.partners.length+'頭</span><span><i style="background:#ebf3ed"></i>その他</span></div>':"";
- const unknown=(stage==="1"||m.corners?.ready)&&plot.unknown.length?'<p class="a8muted">位置未確定：'+plot.unknown.map(h=>esc(h.no+"番 "+h.name)).join("、")+'</p>':"";
- const range=stage==="4"&&m.corners?.ready?'<p class="a8muted">参考幅：過去検証の誤差80%点に基づく目安。個別馬の保証区間ではありません。'+(Number.isFinite(m.corners.validation?.mae4)?' 16頭換算平均誤差 約'+(15*m.corners.validation.mae4).toFixed(1)+'番手。':'')+'</p>':"";
- const axis=m.axis?'<div class="a8horse">'+cornerLine(m.axisRank,m.corners?.byNo?.[m.axis])+'</div><details><summary>軸の展開リスク</summary><p>P10 '+pct(m.p10)+' ／ 先行力 '+pct(m.frontness)+' ／ 追走 '+esc(m.pursuit||"—")+'</p><p>'+esc(risk)+'</p></details>':"";
- el.innerHTML='<div class="a8formationHead"><b>'+esc(turn==="left"?"左回り":turn==="right"?"右回り":"直線")+'・'+m.roster.length+'頭</b><span>先行圧 '+esc(m.pressure||"—")+'</span></div><div class="a8pace">'+pace+'</div><p class="a8muted">'+esc(notice)+'</p><div class="a8map">'+map+'</div>'+legend+unknown+range+axis+'<details><summary>全頭の位置取り推移・初角進路・先行力</summary>'+list+'</details><small class="a8muted">予測番手順の模式図。間隔は実距離ではありません。</small>';
-}
+ const q=m.byNo[h.no];return '<div class="a8row"><span>'+esc(h.no+"番 "+h.name)+'</span><small>'+esc(q.expectedRank==null?"位置未確定":q.expectedRank.toFixed(1)+"番手")+'</small></div>';}).join("");
+ const unknown=plot.unknown.length?'<p class="a8muted">位置未確定：'+plot.unknown.map(h=>esc(h.no+"番 "+h.name)).join("、")+'</p>':"";
+ const axis=m.axis?'<p>軸のP10（後方確率）：'+pct(m.p10)+'</p>':"";
+ el.innerHTML='<p class="a8muted">'+esc(!confirmed?"仮馬番・参考｜初角予測":"初角予測")+'</p><div class="a8map">'+plot.svg+'</div>'+unknown+axis+'<details><summary>全頭の予測番手</summary>'+list+'</details><small class="a8muted">位置取りの模式図。進路・間隔は実測ではありません。</small>';
+ }
  function schedule(){clearTimeout(timer);timer=setTimeout(()=>{timer=0;render();},100);}
  function invalidate(){for(const id of ["a8AxisDetailFold","a8ResearchFold"]){const el=$(id);if(el)el.open=false;}const pc=$("a8FourModelCompare");if(pc)pc.innerHTML="";const cc=$("a8ClosingCompare");if(cc)cc.innerHTML="";selectTab("axis");stage="1";lastFormation=null;syncStages();dirty=true;started=0;confirmed=false;pairText="";pairKey="";root.RSAAxis8PrimaryState={ready:false,status:"hold",reason:"入力変更・再解析待ち",at:Date.now(),ticketDecision:false};publishSnapshot(null);const el=$("axis8FormationBody");if(el)el.textContent="";schedule();}
  const inputs=["raceDate","venue","surface","distance","grade","going","fieldSize","raceName","csvFile"];
