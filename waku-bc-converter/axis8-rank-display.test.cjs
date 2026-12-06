@@ -27,10 +27,10 @@ const tie=C.compute(make([1,2],{1:2,2:2}));expect(!tie.ready,"equal odds must ho
 const idx=source.indexOf(" function axisVerdict(x){"),end=source.indexOf(" function ensure(){",idx);
 const render=new Function("C","esc",source.slice(idx,end)+"\nreturn axisVerdict;")(C,String);
 for(const [p,pop,tier,r] of [[.71,1,"S","S"],[.65,2,"A","A"],[.55,3,"B","B"],[.45,5,"C","C"],[.35,6,"C","D"],[.51,7,"C","D"]]){
- const html=render({ready:true,tier,axis:{no:"5",name:"HorseA",pop,ar:1,mr:2},calibrated:[.1,.2,p],structure:"A1+A2",reason:"test"});
- expect(html.includes(r+" ランク")&&((tier==="C")===html.includes("見送り"))&&((tier!=="C")===html.includes("◎")),"rank verdict "+r);
+ const html=render({ready:true,tier,axis:{no:"5",name:"HorseA",pop,ar:1,mr:2},calibrated:[.1,.2,p],structure:"A1+A2",reason:"secret"});
+ const plain=html.replace(/<[^>]+>/g,"");
+ expect(tier==="C"?plain==="見送り":plain.includes(r+" ランク")&&plain.includes("◎")&&plain.includes("市場由来3着内推定")&&!plain.includes("secret"),"compact verdict "+r);
 }
 const pre=render({ready:false,status:"hold",reason:"オッズ待ち",pre:{ready:true,structure:"A1+A2",candidates:[{no:"1",name:"HorseA"},{no:"2",name:"HorseB"}]}});
-expect(pre.includes("事前候補 2頭")&&!pre.includes("HorseA")&&!pre.includes("◎"),"unconfirmed axis");
-
+expect(pre.includes("判定保留")&&!pre.includes("HorseA")&&!pre.includes("◎"),"unconfirmed axis");
 console.log("axis8 rank display checks passed");
