@@ -89,7 +89,22 @@ function signature(p){return JSON.stringify([p.pre.rows,p.input.ability.rows.map
 function render(){
  try{renderBody();}finally{if(typeof root.dispatchEvent==="function"&&typeof root.CustomEvent==="function")root.dispatchEvent(new root.CustomEvent("hidb-nongraded-snapshot-changed"));}
 }
+// Research-only extension: same frozen partner policy, independent non-graded axis.
+function paintFrozenPartners(x){
+ const host=$("hidb63Partners");if(!host)return;host.replaceChildren();host.hidden=!x?.ready;if(host.hidden)return;
+ const add=(parent,tag,text,cls)=>{const node=D.createElement(tag);node.textContent=text;if(cls)node.className=cls;parent.append(node);return node;};
+ add(host,"h3","相手馬診断｜拡張研究");
+ if(x.status==="skip"){add(host,"p","見送り");return;}
+ let result=null;try{result=root.RSAFrozenPartner60V1?.predict({eligible:true,axis_no:+x.axis.no,axis_cal:x.calibrated[2],horses:x.rows.map(h=>({no:+h.no,odds:h.od}))});}catch{}
+ if(result?.status!=="evaluated"){add(host,"p","判定保留：確率計算を確認してください。");return;}
+ for(const [label,list] of [["馬連",result.policies.q.gate_adaptive_mean1],["ワイド",result.policies.w.gate_fixed2]]){
+  const section=add(host,"section","","a63ticket");add(section,"strong",label+"｜"+(list.length?"最終候補 "+list.length+"頭":"見送り"));
+  for(const p of list){const horse=x.rows.find(h=>+h.no===p.opp);const row=add(section,"div","","a63line");add(row,"b",p.opp+"番 "+(horse?.name||""));add(row,"small","共同好走推定 "+(100*p.joint_p).toFixed(1)+"%");}
+ }
+ add(host,"small","重賞と同じ絞り込み基準を参考適用。重賞外の精度・収益性は同等と実証されていません。下の枠連・全相手分析は旧方式の参考資料です。");
+}
 function renderBody(){
+ paintFrozenPartners(null);
  const panel=$("hidb40Panel");if(!panel)return;panel.hidden=!scope();if(panel.hidden)return;
  const out=$("hidb40Output"),list=$("hidb40Rows"),confirm=$("hidb40Confirm"),p=get();
  confirm.disabled=!p.ready||p.pre?.structure===null;if(out.dataset)out.dataset.tier="";list.replaceChildren();
@@ -101,6 +116,7 @@ function renderBody(){
  if(!confirmed){out.textContent="能力一致構造："+pre.structure+"｜馬番・馬名・全頭オッズを確認してください。";return;}
  const x=C.compute(p.input);
  if(!x.ready){out.textContent=x.reason;return;}
+ paintFrozenPartners(x);
  if(out.dataset)out.dataset.tier=x.tier;out.textContent="研究判定 "+x.tier+"｜"+(x.status==="skip"?"見送り（参考）":"候補（参考）")+"｜"+x.axis.no+"番 "+x.axis.name+"｜構造 "+x.structure+"｜較正参考値 勝 "+(x.calibrated[0]*100).toFixed(1)+"%／連対 "+(x.calibrated[1]*100).toFixed(1)+"%／3着内 "+(x.calibrated[2]*100).toFixed(1)+"%";
 }
 // Fresh read only; no production state or storage writes.
