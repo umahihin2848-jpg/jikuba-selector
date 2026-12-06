@@ -212,16 +212,6 @@ const C=(function axis8Core(){
   return JSON.parse(JSON.stringify(snapshot));
  }
  root.RSAAxis8SnapshotV1=Object.freeze({getSnapshot:currentSnapshot,diagnostics:()=>({renderCount,pendingTimer:Boolean(timer),ready:Boolean(currentSnapshot())})});
- // Independent fresh read for frozen forward log. Never use a stale published candidate.
- function forwardInput(){
-   const meta=Object.fromEntries(["raceDate","venue","raceName","grade","surface","distance","going","fieldSize"].map(id=>[id,String($(id)?.value||"")]));
-   const x=read(),raw=String($("oddsPaste")?.value||"");
-   if(!x.ready)return {ready:false,reason:x.reason,status:x.status,meta,raw};
-   const api=root.RSAFrozenPartner60V1;if(!api)return {ready:false,reason:"凍結モデル未読込",meta,raw};
-   const input={eligible:true,axis_no:+x.axis.no,axis_cal:x.calibrated[2],horses:x.rows.map(h=>({no:+h.no,odds:h.od}))};
-   try{return {ready:true,meta,raw,input,axisVersion:C.V,tier:x.tier,axisName:x.axis.name,forecast:api.predict(input)};}catch(e){return {ready:false,meta,raw,reason:"凍結モデル計算エラー"};}
- }
- root.RSAFrozenForwardInputV1=Object.freeze({read:forwardInput});
  function render(force=false){
   if(!ensure())return;$("axis8ConfirmLabel").hidden=dirty||!started||root.RSAAnalysisTransitionState?.status!=="ready";$("axis8Confirm").checked=confirmed;const x=read();latest=x;
   const key=x.ready?JSON.stringify([started,x.axis.no,x.rows.map(h=>[h.no,h.name,h.od])]):"";
