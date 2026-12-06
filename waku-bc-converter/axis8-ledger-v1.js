@@ -41,11 +41,11 @@
  function registeredSnapshot(){const s=root.RSAAxis8SnapshotV1?.getSnapshot();const m=s?.meta;return m&&root.RSAAnnualScope2027?.check(m.raceDate,m.raceName,m.grade)?.ok===true?s:null;}
  function say(t){const e=$("a8LedgerStatus");if(e)e.textContent=t;}
  function ensure(){if($("axis8Ledger"))return true;const host=$("a8RecordHost")||$("axis8Primary");if(!host)return false;
-  const el=D.createElement("details");el.id="axis8Ledger";el.open=false;el.innerHTML='<summary>予想記録・結果照合（新版）</summary><p>発走前の予測を固定。馬券や金額は記録しません。保存はこの端末のみ。発走前かは自己申告です。</p><div id="a8LedgerCurrent"></div><label>予想メモ<textarea id="a8LedgerNotes" maxlength="4000" rows="3"></textarea></label><label><input type="checkbox" id="a8LedgerAttest"> 発走前・確定馬番を確認済み</label><button type="button" id="a8LedgerFreeze">予測を固定</button><hr><label>保存したレース<select id="a8LedgerPick"></select></label><div id="a8LedgerRecord"></div><div id="a8LedgerOutcome" hidden><label>確定1・2・3着の馬番（順番）<input id="a8LedgerTop" placeholder="5 8 3"></label><label>初角の全馬通過順（任意、同着・並列・取消は入力しない）<textarea id="a8LedgerCorner" rows="2"></textarea></label><button type="button" id="a8LedgerSettle">結果を固定</button></div><button type="button" id="a8LedgerExport">全記録JSONを保存</button><p id="a8LedgerStatus" role="status" aria-live="polite"></p>';
+  const el=D.createElement("details");el.id="axis8Ledger";el.open=false;el.innerHTML='<summary>旧方式の参考記録・結果照合</summary><p>旧カバー率方式の研究記録です。現在の馬連・ワイド最終候補とは別の集計です。過去の記録を維持し、必要時だけ利用できます。保存は端末内、発走前かは自己申告です。</p><div id="a8LedgerCurrent"></div><label>予想メモ<textarea id="a8LedgerNotes" maxlength="4000" rows="3"></textarea></label><label><input type="checkbox" id="a8LedgerAttest"> 発走前・確定馬番を確認済み</label><button type="button" id="a8LedgerFreeze">旧方式の参考予測を固定</button><hr><label>保存したレース<select id="a8LedgerPick"></select></label><div id="a8LedgerRecord"></div><div id="a8LedgerOutcome" hidden><label>確定1・2・3着の馬番（順番）<input id="a8LedgerTop" placeholder="5 8 3"></label><label>初角の全馬通過順（任意、同着・並列・取消は入力しない）<textarea id="a8LedgerCorner" rows="2"></textarea></label><button type="button" id="a8LedgerSettle">結果を固定</button></div><button type="button" id="a8LedgerExport">全記録JSONを保存</button><p id="a8LedgerStatus" role="status" aria-live="polite"></p>';
   host.appendChild(el);
   el.addEventListener("change",e=>{if(e.target.id==="a8LedgerPick"){current=e.target.value;try{showRecord(true);}catch(err){say(String(err.message||err));}}if(e.target.id==="a8LedgerAttest")refresh();});
   el.addEventListener("click",e=>{const id=e.target.id;if(!["a8LedgerFreeze","a8LedgerSettle","a8LedgerExport"].includes(id)||locked)return;locked=true;try{
-   if(id==="a8LedgerFreeze"){const s=registeredSnapshot();if(!s)throw Error("現在の予測は未確定です");const a=records(),rec=C.freeze(s,a,$("a8LedgerNotes").value,new Date().toISOString(),$("a8LedgerAttest").checked);write([...a,rec]);current=rec.key;$("a8LedgerNotes").value="";$("a8LedgerAttest").checked=false;refresh();say("予測を固定しました");}
+   if(id==="a8LedgerFreeze"){const s=registeredSnapshot();if(!s)throw Error("現在の予測は未確定です");const a=records(),rec=C.freeze(s,a,$("a8LedgerNotes").value,new Date().toISOString(),$("a8LedgerAttest").checked);write([...a,rec]);current=rec.key;$("a8LedgerNotes").value="";$("a8LedgerAttest").checked=false;refresh();say("旧方式の参考予測を固定しました");}
    if(id==="a8LedgerSettle"){const a=records(),i=a.findIndex(r=>r.key===current);if(i<0)throw Error("保存レースを選択してください");a[i]=C.settle(a[i],$("a8LedgerTop").value,$("a8LedgerCorner").value,new Date().toISOString());write(a);showRecord(true);say("結果を固定しました");}
    if(id==="a8LedgerExport"){const url=root.URL.createObjectURL(new Blob([JSON.stringify({version:C.version,records:records()},null,2)],{type:"application/json"})),a=D.createElement("a");a.href=url;a.download="axis8-predictions.json";D.body.appendChild(a);a.click();a.remove();setTimeout(()=>root.URL.revokeObjectURL(url),1000);}
   }catch(err){say(String(err.message||err));}finally{locked=false;}});
@@ -53,7 +53,7 @@
  }
  function showRecord(reset=false){
   const a=records(),r=a.find(x=>x.key===current),s=r?.forecast,o=r?.outcome;
-  $("a8LedgerRecord").textContent=r?`${s.meta.raceDate} ${s.meta.venue} ${s.meta.raceName}｜${s.tier}・軸 ${s.axis.no} ${s.axis.name}｜3着内 ${pct(s.calibrated[2])}｜相手 ${s.partners.filter(h=>h.selected).length}頭｜${o?"結果 "+o.top3.join(" → ")+"・軸 "+(o.axisTop3?"好走":"圏外")+(o.axisTop3?"・相手捕捉 "+o.conditionalCaptured+"/2":"")+(o.cornerMAE===null?"":"・初角平均誤差 "+o.cornerMAE.toFixed(2)+"番手"):"結果未入力"}｜${s.source==="direct_cond"?"券種別オッズ":"単勝PL参考"}｜${r.notes||""}`:"保存レースなし";
+  $("a8LedgerRecord").textContent=r?`${s.meta.raceDate} ${s.meta.venue} ${s.meta.raceName}｜${s.tier}・軸 ${s.axis.no} ${s.axis.name}｜3着内 ${pct(s.calibrated[2])}｜旧方式の相手 ${s.partners.filter(h=>h.selected).length}頭｜${o?"結果 "+o.top3.join(" → ")+"・軸 "+(o.axisTop3?"好走":"圏外")+(o.axisTop3?"・旧方式の捕捉 "+o.conditionalCaptured+"/2":"")+(o.cornerMAE===null?"":"・初角平均誤差 "+o.cornerMAE.toFixed(2)+"番手"):"結果未入力"}｜${s.source==="direct_cond"?"券種別オッズ":"単勝PL参考"}｜${r.notes||""}`:"保存レースなし";
   $("a8LedgerOutcome").hidden=!r||!!o;if(reset){$("a8LedgerTop").value="";$("a8LedgerCorner").value="";}
  }
  function refresh(){
@@ -63,7 +63,7 @@
    if(sig!==inputSig){inputSig=sig;$("a8LedgerAttest").checked=false;}
    if(k&&noteRace!==k){if(noteRace)$("a8LedgerNotes").value="";noteRace=k;}
    const exists=k&&a.some(r=>r.key===k);
-   $("a8LedgerCurrent").textContent=s?`${s.tier}｜${s.axis.no} ${s.axis.name}｜${pct(s.calibrated[2])}｜相手 ${s.partners.filter(h=>h.selected).length}頭｜${s.formation?"隊列あり":"隊列未確定"}${exists?"｜固定済み":""}`:"新版の予測確定待ち（未反映の入力を確認）";
+   $("a8LedgerCurrent").textContent=s?`${s.tier}｜${s.axis.no} ${s.axis.name}｜${pct(s.calibrated[2])}｜旧方式の相手 ${s.partners.filter(h=>h.selected).length}頭｜${s.formation?"隊列あり":"隊列未確定"}${exists?"｜固定済み":""}`:"旧方式の参考予測待ち（未反映の入力を確認）";
    $("a8LedgerFreeze").disabled=!s||!!exists||!$("a8LedgerAttest").checked;
    const ls=JSON.stringify(a.map(r=>[r.key,r.fixedAt,r.outcome?.recordedAt]));
    if(ls!==listSig){listSig=ls;if(!a.some(r=>r.key===current))current=a.at(-1)?.key||"";$("a8LedgerPick").innerHTML=a.map(r=>'<option value="'+esc(r.key)+'">'+esc(r.forecast.meta.raceDate+" "+r.forecast.meta.raceName)+'</option>').join("");$("a8LedgerPick").value=current;showRecord(true);}

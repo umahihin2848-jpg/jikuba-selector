@@ -228,10 +228,28 @@ html body #raceCondCard>details>summary,html body #csvCard>details>summary,html 
 html[data-graded-scope="blocked"] #hidbFramePanel,html[data-graded-scope="blocked"] #hidbFieldPanel{display:none!important}
 html[data-operation-excluded="1"] #raceCapPanel{display:none!important}
 </style>
+<style id="axisFirstCleanView20261206">
+/* Presentation only: preserve existing model inputs, gate, snapshot and record code. */
+html body #a8ResearchFold,html body .a8researchHorse,html body #abilityDCompare,html body #abilityEResearch,
+html body #qePanel,html:not([data-graded-scope="research"]) body #hidbFieldPanel,html:not([data-graded-scope="research"]) body #hidbFramePanel,html:not([data-graded-scope="research"]) body .hidbFieldJump,
+html body #a8Stage3,html body #a8Stage4,html body #axis8Analysis{display:none!important}
+html body #axis8Primary .a8verdict[data-tier="S"],html body #axis8Primary .a8verdict[data-tier="A"],html body #axis8Primary .a8verdict[data-tier="B"],
+html body #rsaDiagnosis[data-tier="S"],html body #rsaDiagnosis[data-tier="A"],html body #rsaDiagnosis[data-tier="B"]{--a8accent:#a8c4d5;--a8tier-bg:#102638}
+
+/* Hide secondary diagnostics on a decided skip, retaining race editing. */
+html body #rsaDiagnosis[data-state="skip"] nav,
+html body #rsaDiagnosis[data-state="skip"] #rsaDiagDetail,
+html body #rsaDiagnosis[data-state="skip"] #rsaDiagNotice,
+html body #axis8Primary[data-a8-locked="1"] .a8tabs,
+html body #axis8Primary[data-a8-locked="1"] #axis8ConfirmLabel{display:none!important}
+html body #rsaDiagnosis[data-state="skip"] .rsaDiagVerdict{display:none!important}
+html body #axis8Primary .a8compactPartner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px;border-bottom:1px solid rgba(160,190,210,.22);flex-wrap:wrap}
+html body #axis8Primary .a8compactPartner span{font-size:12px;opacity:.85}
+</style>
 </head>
 <body data-build="20261120audit1">
 <div class="app"><header class="top"><div class="brand"><div><h1>Race Scenario Analyzer</h1><small>Ability × M3 × P10/隊列 × 市場</small><div class="q5build">JRA平地重賞専用｜対象レースを限定する</div></div><span class="badge">M3 Scenario Lab</span></div></header>
-<section id="rsaDiagnosis" aria-label="分析ナビゲーション"><header><small>RSA × HIDB</small><h2 id="rsaDiagRace">レース診断</h2><p id="rsaDiagMeta">条件未入力</p><button type="button" id="rsaDiagEdit">レース入力を変更</button></header><div class="rsaDiagVerdict" role="status"><strong id="rsaDiagStatus">レース条件を入力</strong><small id="rsaDiagDetail">平地12〜18頭｜ダート1800m以上は対象外</small></div><nav aria-label="5つの診断"><button type="button" data-rsa-diag="race"><b>1　レース診断</b><small>対象条件・判定理由</small></button><button type="button" data-rsa-diag="axis"><b>2　軸馬診断</b><small>軸・能力・信頼性</small></button><button type="button" data-rsa-diag="partners" id="rsaDiagPartners"><b>3　相手馬診断</b><small>枠連・全頭カルテ</small></button><button type="button" data-rsa-diag="formation" id="rsaDiagFormation"><b>4　展開診断</b><small>ペース・隊列</small></button><button type="button" data-rsa-diag="review"><b>5　予測検証</b><small>発走前記録・結果</small></button></nav><p id="rsaDiagNotice" role="status"></p></section><main class="view">
+<section id="rsaDiagnosis" aria-label="分析ナビゲーション"><header><small>RSA × HIDB</small><h2 id="rsaDiagRace">レース診断</h2><p id="rsaDiagMeta">条件未入力</p><button type="button" id="rsaDiagEdit">レース入力を変更</button></header><div class="rsaDiagVerdict" role="status"><strong id="rsaDiagStatus">レース条件を入力</strong><small id="rsaDiagDetail">平地12〜18頭｜ダート1800m以上は対象外</small></div><nav aria-label="5つの診断"><button type="button" data-rsa-diag="race"><b>1　レース診断</b><small>対象条件・判定理由</small></button><button type="button" data-rsa-diag="axis"><b>2　軸馬診断</b><small>軸候補・選定理由</small></button><button type="button" data-rsa-diag="partners" id="rsaDiagPartners"><b>3　相手馬診断</b><small>最終候補のみ</small></button><button type="button" data-rsa-diag="formation" id="rsaDiagFormation"><b>4　展開診断</b><small>初角の位置取り</small></button><button type="button" data-rsa-diag="review"><b>5　参考記録</b><small>既存の研究記録</small></button></nav><p id="rsaDiagNotice" role="status"></p></section><main class="view">
 <div class="q5flow"><div class="q5step"><b>1. 条件</b>レース条件</div><div class="q5step"><b>2. 過去走</b>TARGET CSV</div><div class="q5step"><b>3. 分析</b>軸・相手・隊列</div><div class="q5step"><b>4. 任意</b>単勝オッズ</div></div>
 <section class="card" id="raceCondCard"><div class="sectionTitle"><div><h2>1　レース条件</h2><div class="muted">発走前に確定している客観情報だけを使います。</div></div><span id="modelState" class="badge">モデル読込中</span></div><div class="grid2" style="margin-top:9px"><div class="field"><label>日付</label><input id="raceDate" type="date" required></div><div class="field"><label>競馬場</label><select id="venue"><option value="">選択</option><option>東京</option><option>中山</option><option>京都</option><option>阪神</option><option>中京</option><option>札幌</option><option>函館</option><option>福島</option><option>新潟</option><option>小倉</option></select></div><div class="field"><label>レース名</label><input id="raceName" placeholder="○○ステークス"></div><div class="field"><label>頭数</label><input id="fieldSize" type="number" min="12" max="18" inputmode="numeric" placeholder="16"></div></div><div class="grid2" style="margin-top:8px"><div class="field"><label>芝 / ダート</label><select id="surface"><option>芝</option><option>ダート</option></select></div><div class="field"><label>距離</label><input id="distance" type="number" inputmode="numeric" placeholder="1600"></div><div class="field"><label>格</label><select id="grade" required><option value="" selected>レース格を選択</option><option>G1</option><option>G2</option><option>G3</option><option value="L">L（研究）</option><option value="OP">OP（研究）</option><option value="3勝">3勝（研究）</option><option value="2勝">2勝（見送り）</option><option value="1勝">1勝（見送り）</option><option value="other">その他（見送り）</option></select></div><div class="field"><label>馬場状態</label><select id="going"><option>良</option><option>稍</option><option>重</option><option>不</option></select></div></div><div class="tiny" style="margin-top:7px">JRA平地12〜18頭。ダート1800m以上は運用対象外。重賞外は独立研究。CSVは常時選択可能。</div><details id="annual2027Schedule" style="margin-top:10px"><summary>2027年 年間登録原本｜117R</summary><p class="tiny">購入予定ではなく分析対象の上限です。日程・格付け変更は正式発表後に更新します。年間登録外の重賞は参考分析のみ。ダート1800m以上は入力条件で除外（登録原本の件数には含まれます）。予算を使い切る必要はありません。</p><label for="annual2027Month">月別一覧</label><select id="annual2027Month"></select><div id="annual2027Rows" class="tiny" style="line-height:1.8"></div></details><p id="gradedScopeNotice" class="notice" role="status" style="margin-top:10px">レース格を選択してください。</p><details id="raceCapPanel" aria-labelledby="raceCapTitle" style="margin-top:12px;padding:12px;border:1px solid #456477;border-radius:10px">
 <summary id="raceCapTitle" style="font-weight:700">購入上限管理｜1レース4,000円</summary>
@@ -321,7 +339,8 @@ html[data-graded-scope="research"] #raceCapPanel,html[data-graded-scope="researc
 <script src="prediction-reliability-shadow-v1.js?v=20261119weekend1"></script>
 <script src="closing-shadow-v1.js?v=20261126close1"></script>
 <script src="four-model-pattern-v1.js?v=20261126four1"></script>
-<script src="axis8-primary-v1.js?v=20261206scope1"></script>
+<script src="frozen-partner60-v1.js?v=20261206freeze1"></script>
+<script src="axis8-primary-v1.js?v=20261207legacy1"></script>
 <script src="hidb-nongraded-research-v1.js?v=20261206scope1"></script>
 <script src="hidb-nongraded-record-v1.js?v=20261130phase41a"></script>
 <script src="hidb-market-profile-v1.js?v=20261202visual1"></script>
@@ -334,9 +353,9 @@ html[data-graded-scope="research"] #raceCapPanel,html[data-graded-scope="researc
 <script src="ability-d-engine-v1.js?v=20261126d1"></script>
 <script src="ability-d-compare-v1.js?v=20261127clean1"></script>
 <script src="ability-e-research-v1.js?v=20261129e1"></script>
-<script src="axis8-ledger-v1.js?v=20261130scopefix1"></script>
+<script src="axis8-ledger-v1.js?v=20261207legacy1"></script>
 <script src="race-cap-2027-v1.js?v=20261206scope1"></script>
-<script src="diagnosis-navigation-v1.js?v=20261206scope1"></script>
+<script src="diagnosis-navigation-v1.js?v=20261206norecord1"></script>
 <script src="qualitative-collector-v1.js?v=20261205qec1"></script>
 <script src="qualitative-evidence-v1.js?v=20261205qe3"></script>
 <script src="qualitative-evaluation-v1.js?v=20261205qev2"></script>
