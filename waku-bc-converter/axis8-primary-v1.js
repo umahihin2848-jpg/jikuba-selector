@@ -30,6 +30,8 @@ const C=(function axis8Core(){
  }
  function cal(raw,g,N,k){const b=coeff[k],x=Math.max(1e-6,Math.min(1-1e-6,raw));return 1/(1+Math.exp(-(b[grades.indexOf(g)]+b[6]*Math.log(x/(1-x))+b[7]*N)));}
  function rank(p){return p>=.7?"S":p>=.6?"A":p>=.5?"B":"C";}
+ // Display-only subdivision. Preserve the established candidate/skip gate and ledger tier schema.
+ function displayRank(x){if(!x?.ready||!Number.isFinite(x.calibrated?.[2])||!Number.isInteger(x.axis?.pop))return null;return x.axis.pop>6||x.calibrated[2]<.4?"D":rank(x.calibrated[2]);}
  function gradedScope(grade,surface,name){return ["G1","G2","G3"].includes(grade)&&["芝","ダ","ダート"].includes(surface)&&!/障害|ジャンプ|J[・.\s-]*G(?:[123]|I{1,3})/i.test(norm(name));}
  function preliminary({grade,field,surface,name,ability,finish}){
   if(!gradedScope(grade,surface,name)||!Number.isInteger(field)||field<12||field>18)return bad("対象外：JRA平地重賞（G1・G2・G3）・12〜18頭のみ","out");
@@ -134,7 +136,7 @@ const C=(function axis8Core(){
  for(let i=0;i<known.length;i++){const h=known[i],y=77+i*29,axis=h.no===m.axis,partner=m.partners.includes(h.no),fill=axis?"#7358c5":partner?"#0c968b":"#ebf3ed",name=Array.from(h.name),short=name.length>13?name.slice(0,12).join("")+"…":h.name;svg+='<g><title>'+E(h.no+"番 "+h.name+"／"+h.rank.toFixed(1)+"番手")+'</title><text x="34" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#dcefe1">'+h.rank.toFixed(1)+'</text><circle cx="57" cy="'+y+'" r="11" fill="'+fill+'"/><text x="57" y="'+(y+4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+(axis||partner?"#fff":"#183b30")+'">'+E(h.no)+'</text><text x="82" y="'+(y+4)+'" font-size="12" fill="#e4f4e9">'+E(short)+'</text>'+(h.range?'<text x="330" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#b9d4c5">'+h.range.join("〜")+'</text>':'')+'</g>';}
  return {svg:svg+'<text x="53" y="'+(height-8)+'" font-size="11" fill="#dcefe1">後方</text></svg>',known,unknown};
 }
- return {V,gradedScope,preliminary,compute,pl,cal,rank,direct,coverage,formation,verticalFormation,horseDetail,cornerProjection,lateFormation};
+ return {V,gradedScope,preliminary,compute,pl,cal,rank,displayRank,direct,coverage,formation,verticalFormation,horseDetail,cornerProjection,lateFormation};
 })();root.RSAAxis8Core=C;
 (function ui(root,C){
  if(!root.document)return;
@@ -151,13 +153,14 @@ const C=(function axis8Core(){
  function axisVerdict(x){
   if(!x.ready){
    const pre=x.pre, candidates=pre?.ready&&pre.structure!==null?(pre.candidates.length?pre.candidates:pre.rows.filter(h=>h.ar===1)):[];
-   const compact=candidates.length?'<div class="a8preCandidates"><small>事前の軸候補（未確定）｜'+esc(pre.structure==="none"?"一致なし":pre.structure)+'</small>'+candidates.map(h=>'<div><strong>'+esc(h.no+"番 "+h.name)+'</strong><small>Ability '+esc(h.ar)+'位 ／ M3 '+esc(h.mr)+'位</small></div>').join("")+'</div>':"";
+   const compact=candidates.length?'<p class="a8verdictMeta">事前候補 '+esc(candidates.length)+'頭｜全頭のオッズ・馬番照合後に1頭を判定</p>':"";
    return '<div class="a8verdict"><div class="a8verdictTop"><b>'+esc(x.status==="out"?"対象外":"判定保留")+'</b></div><p class="a8verdictMeta">'+esc(x.reason)+'</p>'+compact+'</div>';
   }
-  if(x.tier==="C")return '<div class="a8verdict" data-tier="C"><div class="a8skipMark" aria-hidden="true">×</div><h3>見送り</h3><p>条件を満たす軸馬なし</p><p class="a8verdictReason">'+esc(x.reason)+'</p></div>';
+  const r=C.displayRank(x), pct=(100*x.calibrated[2]).toFixed(1)+"%";
+  if(x.tier==="C")return '<div class="a8verdict" data-tier="C"><div class="a8verdictTop"><b class="a8tierHeading">'+esc(r)+' ランク｜見送り</b></div><p>条件を満たす軸馬なし</p><p class="a8verdictReason">'+esc(x.reason)+'</p><p class="a8verdictMeta">選定候補の市場由来3着内推定 '+esc(pct)+'</p><small class="a8muted">ランクは推定値の区分。現行8構造の実測好走率ではありません。</small></div>';
   const str=x.structure==="none"?"一致なし":x.structure;
   const why=x.structure==="none"?"一致なし：Ability1位を採用":x.structure.includes("+")?"Ability・M3上位一致馬の中で最上位人気":"Ability・M3上位の単独一致馬を採用";
-  return '<div class="a8verdict" data-tier="'+esc(x.tier)+'"><div class="a8verdictTop"><b class="a8tierHeading">軸候補｜3着以内を重視</b></div><h3 class="a8heroHorse"><span aria-hidden="true">◎</span> '+esc(x.axis.no+"番 "+x.axis.name)+'</h3><p class="a8verdictMeta">'+esc(x.axis.pop+"番人気 ／ Ability C "+x.axis.ar+"位 ／ M3 "+x.axis.mr+"位")+'</p><p class="a8verdictReason">選定理由：'+esc(why)+'</p><small class="a8muted">既存の軸選定条件を通過した候補。市場1番人気を上回る精度は未確認です。</small></div>';
+  return '<div class="a8verdict" data-tier="'+esc(x.tier)+'"><div class="a8verdictTop"><b class="a8tierHeading">'+esc(r)+' ランク｜'+(r==="B"?"条件付き軸候補":"軸候補")+'</b></div><h3 class="a8heroHorse"><span aria-hidden="true">◎</span> '+esc(x.axis.no+"番 "+x.axis.name)+'</h3><p class="a8verdictMeta">'+esc(x.axis.pop+"番人気 ／ Ability C "+x.axis.ar+"位 ／ M3 "+x.axis.mr+"位")+'</p><p class="a8verdictMeta">市場由来3着内推定 '+esc(pct)+' ／ 構造 '+esc(str)+'</p><p class="a8verdictReason">選定理由：'+esc(why)+'</p><small class="a8muted">ランクは推定値の区分（実測好走率ではありません）。市場1番人気を上回る精度は未確認です。</small></div>';
  }
  function ensure(){
   let el=$("axis8Primary");if(el)return el;
