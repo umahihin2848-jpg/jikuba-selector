@@ -2,7 +2,8 @@ const {chromium,webkit}=require("playwright");
 const fs=require("node:fs"),path=require("node:path"),zlib=require("node:zlib"),assert=require("node:assert/strict");
 const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFileSync(path.join(dir,"regression-manifest-v1.json"),"utf8"));
 (async()=>{const engine=process.env.HIDB_BROWSER==="webkit"?webkit:chromium,b=await engine.launch({headless:true});try{
- const c=manifest.cases.find(x=>x.id==="uzumasa"),r=c.race,p=await b.newPage({viewport:{width:390,height:844}}),url="http://127.0.0.1:8080/waku-bc-converter/v3.html";
+ // Synthetic allowed-distance scenario using the stable original historical CSV and synthetic market fixture.
+ const c=manifest.cases.find(x=>x.id==="uzumasa"),r={...c.race,distance:1700},p=await b.newPage({viewport:{width:390,height:844}}),url="http://127.0.0.1:8080/waku-bc-converter/v3.html";
  await p.goto(url);await p.waitForFunction(()=>window.RSAAddonHealth?.ready&&window.RSAHIDBFieldMarketGapV1,{},{timeout:30000});
  assert.equal(await p.locator("#raceCapPanel").evaluate(e=>e.open),false,"budget collapsed");
  assert.equal(await p.locator("#rsaDiagnosis [data-rsa-diag]").count(),5);
@@ -22,7 +23,7 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  await p.waitForFunction(()=>window.RSAAnalysisTransitionState?.status==="ready",{},{timeout:30000});
  await p.waitForFunction(n=>document.querySelectorAll("#hidbFieldRows > details").length===n,r.field,{timeout:15000});
  if(await p.locator("#mpuSetup").count()&&!(await p.locator("#mpuSetup").evaluate(e=>e.open)))await p.locator("#mpuSetup > summary").click();
- await p.locator("#hidbFieldPanel > summary").click();
+ if(!(await p.locator("#hidbFieldPanel").evaluate(e=>e.open)))await p.locator("#hidbFieldPanel > summary").click();
  await p.waitForFunction(()=>document.getElementById("hidbFieldStatus")?.textContent.includes("独立M3好走率"));
  const pre=await p.locator("#hidbFieldRows > details > summary").allTextContents();
  assert(pre.every(s=>/M3 \d+\.\d%/.test(s)&&!s.includes("差 ")));
