@@ -26,7 +26,7 @@ function navigate(key){const msg=$("rsaDiagNotice");let ok=false;try{
  if(key==="axis"&&operation().ok){ok=research()?reveal($("hidb40Panel")):graded()?tab("axis"):false;}
  if(key==="partners"&&!blocked()&&(research()||status().state!=="skip")){ok=graded()?tab("partners"):reveal($("hidbFramePanel"));}
  if(key==="formation"&&graded()&&!blocked()&&status().state!=="skip")ok=tab("formation");
- if(key==="review"&&operation().ok){ok=research()?reveal($("hidb41Record")):reveal($("hidb24Receipt"));if(!ok&&graded())ok=tab("axis")&&reveal($("axis8Ledger"));}
+ if(key==="review"&&operation().ok){ok=research()?reveal($("hidb41Record")):graded()?reveal($("f60Log")):false;}
  }catch{ok=false}
  if(msg)msg.textContent=ok?"":key==="formation"&&research()?"重賞外研究は専用の展開タブ対象外です。":"現在の条件ではこの詳細を表示できません。レース入力・既存の判定条件をご確認ください。";
  return ok;
