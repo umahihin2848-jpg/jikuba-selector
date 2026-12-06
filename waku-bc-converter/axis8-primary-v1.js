@@ -142,7 +142,7 @@ const C=(function axis8Core(){
  if(!root.document)return;
  const D=root.document,$=id=>D.getElementById(id),esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),pct=x=>Number.isFinite(x)?(x*100).toFixed(1)+"%":"—";
  let activeTab="axis",stage="1",lastFormation=null,analysisLocked=false;
- const tabs=["axis","formation"];
+ const tabs=["axis","partners","formation"];
  function selectTab(tab){if(!tabs.includes(tab))return;if(analysisLocked&&tab!=="axis")tab="axis";activeTab=tab;for(const key of tabs){const btn=$("a8Tab-"+key),panel=$("a8Panel-"+key);if(btn){btn.setAttribute?.("aria-selected",String(key===tab));btn.tabIndex=key===tab?0:-1;btn.disabled=analysisLocked&&key!=="axis";}if(panel)panel.hidden=key!==tab||(analysisLocked&&key!=="axis");}}
  let dirty=true,started=0,timer=0,signature="",target=.75,metric="w",pairText="",pairKey="",latest=null,confirmed=false,snapshot=null,snapshotSig="",renderCount=0;
  function setAnalysisLock(locked){
@@ -151,16 +151,10 @@ const C=(function axis8Core(){
   if(locked){activeTab="axis";lastFormation=null;}selectTab(activeTab);
  }
  function axisVerdict(x){
-  if(!x.ready){
-   const pre=x.pre, candidates=pre?.ready&&pre.structure!==null?(pre.candidates.length?pre.candidates:pre.rows.filter(h=>h.ar===1)):[];
-   const compact=candidates.length?'<p class="a8verdictMeta">事前候補 '+esc(candidates.length)+'頭｜全頭のオッズ・馬番照合後に1頭を判定</p>':"";
-   return '<div class="a8verdict"><div class="a8verdictTop"><b>'+esc(x.status==="out"?"対象外":"判定保留")+'</b></div><p class="a8verdictMeta">'+esc(x.reason)+'</p>'+compact+'</div>';
-  }
-  const r=C.displayRank(x), pct=(100*x.calibrated[2]).toFixed(1)+"%";
-  if(x.tier==="C")return '<div class="a8verdict" data-tier="C"><div class="a8verdictTop"><b class="a8tierHeading">'+esc(r)+' ランク｜見送り</b></div><p>条件を満たす軸馬なし</p><p class="a8verdictReason">'+esc(x.reason)+'</p><p class="a8verdictMeta">選定候補の市場由来3着内推定 '+esc(pct)+'</p><small class="a8muted">ランクは推定値の区分。現行8構造の実測好走率ではありません。</small></div>';
-  const str=x.structure==="none"?"一致なし":x.structure;
-  const why=x.structure==="none"?"一致なし：Ability1位を採用":x.structure.includes("+")?"Ability・M3上位一致馬の中で最上位人気":"Ability・M3上位の単独一致馬を採用";
-  return '<div class="a8verdict" data-tier="'+esc(x.tier)+'"><div class="a8verdictTop"><b class="a8tierHeading">'+esc(r)+' ランク｜'+(r==="B"?"条件付き軸候補":"軸候補")+'</b></div><h3 class="a8heroHorse"><span aria-hidden="true">◎</span> '+esc(x.axis.no+"番 "+x.axis.name)+'</h3><p class="a8verdictMeta">'+esc(x.axis.pop+"番人気 ／ Ability C "+x.axis.ar+"位 ／ M3 "+x.axis.mr+"位")+'</p><p class="a8verdictMeta">市場由来3着内推定 '+esc(pct)+' ／ 構造 '+esc(str)+'</p><p class="a8verdictReason">選定理由：'+esc(why)+'</p><small class="a8muted">ランクは推定値の区分（実測好走率ではありません）。市場1番人気を上回る精度は未確認です。</small></div>';
+  if(!x.ready)return '<div class="a8verdict"><div class="a8verdictTop"><b>'+esc(x.status==="out"?"対象外":"判定保留")+'</b></div><p class="a8verdictMeta">'+esc(x.reason)+'</p></div>';
+  if(x.tier==="C")return '<div class="a8verdict" data-tier="C"><h3>見送り</h3></div>';
+  const r=C.displayRank(x),p=(100*x.calibrated[2]).toFixed(1)+"%";
+  return '<div class="a8verdict" data-tier="'+esc(x.tier)+'"><div class="a8verdictTop"><b class="a8tierHeading">'+esc(r)+' ランク</b></div><h3 class="a8heroHorse"><span aria-hidden="true">◎</span> '+esc(x.axis.no+"番 "+x.axis.name)+'</h3><p class="a8verdictMeta">'+esc(x.axis.pop+"番人気 ／ 市場由来3着内推定 "+p)+'</p><small class="a8muted">推定区分・実測好走率ではない</small></div>';
  }
  function ensure(){
   let el=$("axis8Primary");if(el)return el;
@@ -238,10 +232,8 @@ const C=(function axis8Core(){
   const label=d?"馬連・ワイドの実オッズから推定（券種別モデル）":"単勝オッズから推定（参考値・75%方式の検証とは異なる入力）";
   const formation=withCorners(C.formation(x,sel,root.ValidatedQueueState,root.PositionRiskState,root.MobileAnalysisCoreState,root.RSAAnalysisTransitionState,started),x.rows);
   paintPatterns(formation.patterns);paintClosing(x.rows,formation.closing);
-  const opened=new Map(Array.from($("axis8Opp").querySelectorAll?.("details[data-a8-horse]")||[]).map(el=>[el.getAttribute("data-a8-horse"),el.open]));
-  const refOpen=$("a8OtherHorses")?.open===true;
-  const oppCard=(h,i)=>horseCard(h,horseInfo(h,x.rows.length,formation),h.selected?"相手候補 "+(i+1):"参考馬",opened.has(h.no)?opened.get(h.no):false,true);
-  $("axis8Opp").innerHTML='<div class="a8summary"><b>相手候補 '+sel.length+'頭</b><strong>'+pct(sel.at(-1)?.coverage)+'</strong><small>'+(metric==="w"?"ワイド":"馬連")+'相手カバー率</small></div><p class="a8muted">'+esc(label)+(pairText&&!d?" ／ 入力不完全・不整合":"")+'</p>'+sel.map(oppCard).join("")+(rows.length>sel.length?'<details id="a8OtherHorses"'+(refOpen?' open':'')+'><summary>参考馬 '+(rows.length-sel.length)+'頭</summary>'+rows.slice(sel.length).map(oppCard).join("")+'</details>':'')+'<small>相手カバー率は、軸が好走した場合に相手候補が占める予測割合です。ワイドは残り2枠の期待カバー割合、馬連は残り1枠の予測割合です。馬券の的中率ではありません。</small>';
+  const partnerLine=h=>'<div class="a8compactPartner"><b>'+esc(h.no+"番 "+h.name)+'</b><span>'+esc(h.pop+"人気")+' ／ '+esc(pct(h[metric]))+'</span></div>';
+  $("axis8Opp").innerHTML='<div class="a8summary"><b>相手候補 '+sel.length+'頭（参考）</b><strong>'+pct(sel.at(-1)?.coverage)+'</strong><small>予測カバー割合・購入頭数ではありません</small></div><p class="a8muted">'+esc(label)+(pairText&&!d?" ／ 入力不完全・不整合":"")+'</p>'+sel.map(partnerLine).join("")+'<small>各馬の数値は軸好走時の条件付き推定。カバー割合は馬券的中率ではありません。市場由来の確率だけではプラス期待値は実証できません。</small>';
   $("a8AxisDetails").innerHTML=horseCard(x.axis,horseInfo(x.axis,x.rows.length,formation),"軸馬の詳細",true,false);
   paintFormation(formation);
   const meta=Object.fromEntries(["raceDate","venue","raceName","grade","surface","distance","going","fieldSize"].map(id=>[id,String($(id)?.value||"")]));
