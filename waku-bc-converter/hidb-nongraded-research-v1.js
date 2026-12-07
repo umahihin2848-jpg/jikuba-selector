@@ -138,16 +138,20 @@ function renderBody(){
  if(!p.ready){clear();out.textContent=p.reason;return;}
  const pre=p.pre;
  for(const h of pre.rows.slice().sort((a,b)=>a.ar-b.ar)){const tr=D.createElement("tr");for(const v of [h.no,h.name,h.ar,h.mr]){const td=D.createElement("td");td.textContent=String(v);tr.append(td);}list.append(tr);}
- if(pre.structure===null){clear();out.textContent=pre.reason;return;}
+ if(pre.structure===null){clear();out.textContent="見送り（事前）";return;}
  if(confirmed&&(odds!==val("oddsPaste")||confirmedSignature!==signature(p)))clear();
- if(!confirmed){out.textContent="能力一致構造："+pre.structure+"｜馬番・馬名・全頭オッズを確認してください。";return;}
- const x=C.compute(p.input);
- if(!x.ready){out.textContent=x.reason;return;}
+ const screen=root.RSAPreOddsScreenV1?.evaluate(pre);
+ const x=confirmed&&odds.trim()?C.compute(p.input):null;
+ if(!x?.ready){
+  if(screen?.state==="skip"){out.textContent="見送り（事前）";return;}
+  if(screen?.state==="candidate"){const h=screen.axis;out.textContent="軸候補（事前）｜"+h.name+"｜Ability "+h.ar+"位／M3 "+h.mr+"位｜単勝未照合";return;}
+  out.textContent=x?.reason||"馬番・馬名・全頭オッズを確認してください。";return;
+ }
  paintFrozenPartners(x);paintAxis(x);paintFormation(x);
  if(out.dataset)out.dataset.tier=x.tier;out.textContent=x.status==="skip"?"見送り":"研究判定 "+x.tier+"｜馬番照合済み";
 }
 // Fresh read only; no production state or storage writes.
-root.RSAHIDBNonGradedReadV1=Object.freeze({getSnapshot(){
+root.RSAHIDBNonGradedReadV1=Object.freeze({getPreview(){const p=get();return p.ready?root.RSAPreOddsScreenV1?.evaluate(p.pre)||null:null;},getSnapshot(){
  const p=get();if(!p.ready||!confirmed||odds!==val("oddsPaste")||!$("hidb40Confirm")?.checked||confirmedSignature!==signature(p))return null;
  const x=C.compute(p.input);if(!x.ready)return null;
  const m=root.MobileAnalysisCoreState.meta,a=p.input.ability,f=p.input.finish;

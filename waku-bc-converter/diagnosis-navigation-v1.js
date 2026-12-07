@@ -14,6 +14,9 @@ function status(){const t=root.RSAAnalysisTransitionState,s=snapshot(),x=root.RS
  if(t?.status!=="ready")return {state:"waiting",label:"解析待ち",detail:"レース条件とTARGET CSVを確認"};
  if(s&&s.generation===t.generation){const tier=s.tier;if(tier==="C"||s.status==="skip")return {state:"skip",tier:"C",label:"見送り",detail:""};return {state:"ready",tier:["S","A","B"].includes(tier)?tier:"",label:"軸候補",detail:research()||op.researchOnly?"拡張研究｜参考判定":""};}
  if(graded()&&x?.ready&&x.tier==="C"&&$("axis8Result")?.querySelector('[data-tier="C"]'))return {state:"skip",tier:"C",label:"見送り",detail:""};
+ const preview=research()?root.RSAHIDBNonGradedReadV1?.getPreview?.():x?.screen;
+ if(preview?.state==="skip")return {state:"skip",label:"見送り",detail:"事前判定"};
+ if(preview?.state==="candidate")return {state:"pre",label:"軸候補（事前）",detail:preview.axis.name+"｜単勝未照合"};
  const unresolved=["軸候補未確定","上位順位の同点：構造判定保留","軸選定または人気6位境界が同オッズのため保留"];
  const reason=research()?$("hidb40Output")?.textContent:(!x?.ready&&$("axis8Confirm")?.checked?x?.reason:null);
  if(unresolved.includes(reason))return {state:"waiting",label:(research()?"研究｜":"")+"見送り（軸未確定）",detail:reason};
@@ -26,12 +29,12 @@ function navigate(key){const msg=$("rsaDiagNotice");let ok=false;try{
  if(key==="axis"&&operation().ok){ok=research()?reveal($("hidb40Panel")):graded()?tab("axis"):false;}
  if(key==="partners"&&!blocked()&&status().state!=="skip"){ok=graded()?tab("partners"):reveal($("hidb63Partners"));}
  if(key==="formation"&&!blocked()&&status().state!=="skip")ok=research()?reveal($("hidb73Formation")):graded()?tab("formation"):false;
- if(key==="review"&&operation().ok){ok=research()?reveal($("hidb41Record")):reveal($("hidb24Receipt"));if(!ok&&graded())ok=tab("axis")&&reveal($("axis8Ledger"));}
+ if(key==="review"&&operation().ok&&status().state!=="skip"){ok=research()?reveal($("hidb41Record")):reveal($("hidb24Receipt"));if(!ok&&graded())ok=tab("axis")&&reveal($("axis8Ledger"));}
  }catch{ok=false}
  if(msg)msg.textContent=ok?"":"現在の条件ではこの詳細を表示できません。レース入力・既存の判定条件をご確認ください。";
  return ok;
 }
-function refresh(){const panel=$("rsaDiagnosis");if(!panel)return;const s=status();$("rsaDiagStatus").textContent=s.label;$("rsaDiagDetail").textContent=s.detail;panel.dataset.state=s.state;panel.dataset.tier=s.tier||"";const line=[value("venue"),value("surface")&&value("distance")?value("surface")+value("distance")+"m":"",value("fieldSize")?value("fieldSize")+"頭":"",value("grade")].filter(Boolean).join("｜");$("rsaDiagRace").textContent=value("raceName")||"レース診断";$("rsaDiagMeta").textContent=line||"条件未入力";const a=$("rsaDiagFormation");a.disabled=blocked()||s.state==="skip"||(research()?$("hidb73Formation")?.hidden!==false:$("a8Tab-formation")?.disabled===true);const b=$("rsaDiagPartners");b.disabled=blocked()||s.state==="skip"||(research()&&$("hidb63Partners")?.hidden!==false);}
+function refresh(){const panel=$("rsaDiagnosis");if(!panel)return;const s=status();$("rsaDiagStatus").textContent=s.label;$("rsaDiagDetail").textContent=s.detail;panel.dataset.state=s.state;D.documentElement.dataset.rsaScreen=s.state;panel.dataset.tier=s.tier||"";const line=[value("venue"),value("surface")&&value("distance")?value("surface")+value("distance")+"m":"",value("fieldSize")?value("fieldSize")+"頭":"",value("grade")].filter(Boolean).join("｜");$("rsaDiagRace").textContent=value("raceName")||"レース診断";$("rsaDiagMeta").textContent=line||"条件未入力";const a=$("rsaDiagFormation");a.disabled=blocked()||s.state==="skip"||(research()?$("hidb73Formation")?.hidden!==false:$("a8Tab-formation")?.disabled===true);const b=$("rsaDiagPartners");b.disabled=blocked()||s.state==="skip"||s.state==="pre"||(research()&&$("hidb63Partners")?.hidden!==false);const review=panel.querySelector('[data-rsa-diag="review"]');if(review)review.disabled=s.state==="skip";}
 let queued=false;function schedule(){if(queued)return;queued=true;root.requestAnimationFrame(()=>{queued=false;refresh()});}
 function bind(){const panel=$("rsaDiagnosis");if(!panel)return;panel.addEventListener("click",e=>{const edit=e.target.closest?.("#rsaDiagEdit");if(edit){navigate("edit");return;}const key=e.target.closest?.("[data-rsa-diag]")?.dataset.rsaDiag;if(key)navigate(key);});for(const ev of ["input","change"])D.addEventListener(ev,schedule,true);for(const ev of ["rsa-analysis-start","rsa-analysis-complete","rsa-analysis-error","axis8-comparison-changed","axis8-snapshot-changed","hidb-nongraded-snapshot-changed","pageshow"])root.addEventListener(ev,schedule);refresh();}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",bind,{once:true});else bind();
