@@ -10,7 +10,7 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  await p.evaluate(({r,title})=>{for(const [id,v] of Object.entries({raceDate:r.date,venue:r.venue,raceName:title,grade:r.grade,surface:r.surface,distance:r.distance,fieldSize:r.field,going:r.going})){const e=document.getElementById(id);e.value=String(v);e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));}}, {r,title:c.title});
  if(r.surface==="ダート"&&r.distance>=1800){
  assert.equal(await p.locator("html").getAttribute("data-operation-excluded"),"1");
- assert(await p.locator("#analyzeBtn").isVisible());
+ assert.equal(await p.evaluate(()=>window.RSAGradedScopeV1.allowed()),true);
  assert.equal(await p.evaluate(()=>window.RSAOperationScopeV1.check("ダート",1800).researchOnly),true);
  }
  assert.equal(await p.locator("html").getAttribute("data-graded-scope"),"research");
