@@ -103,8 +103,35 @@ function paintFrozenPartners(x){
  }
  add(host,"small","重賞と同じ絞り込み基準を参考適用。重賞外の精度・収益性は同等と実証されていません。下の枠連・全相手分析は旧方式の参考資料です。");
 }
+let stage="1",currentForm=null;
+function drawFormation(){
+ const host=$("hidb73FormationBody");if(!host)return;
+ const m=currentForm,api=root.RSAAxis8Core;
+ if(!m?.ready||!api){host.textContent=m?.reason||"今回の軸馬確定待ち";return;}
+ if(stage!=="1"&&!m.corners?.ready){host.textContent=m.corners?.reason||"3・4角の予測待ち";return;}
+ const plot=stage==="1"?api.verticalFormation(m):api.lateFormation(m,stage);
+ host.innerHTML=plot.svg;
+ if(plot.unknown.length){const p=D.createElement("p");p.textContent="位置取り不明："+plot.unknown.map(h=>h.no+"番 "+h.name).join("、");host.append(p);}
+}
+function paintFormation(x){
+ const host=$("hidb73Formation");if(!host)return;host.hidden=!x?.ready||x.status==="skip";currentForm=null;
+ if(host.hidden){drawFormation();return;}
+ const api=root.RSAAxis8Core;
+ if(api){currentForm=api.formation(x,[],root.ValidatedQueueState,root.PositionRiskState,root.MobileAnalysisCoreState,root.RSAAnalysisTransitionState,start);
+ if(currentForm.ready)currentForm={...currentForm,corners:api.cornerProjection(currentForm,root.RaceCorner34V1,{venue:val("venue"),surface:val("surface"),distance:Number(val("distance"))})};}
+ drawFormation();
+}
+function paintAxis(x){
+ const host=$("hidb73Axis");if(!host)return;host.replaceChildren();host.hidden=!x?.ready;if(host.hidden)return;
+ const add=(p,t,v,c)=>{const e=D.createElement(t);e.textContent=v;if(c)e.className=c;p.append(e);return e;};
+ if(x.status==="skip"){add(host,"h3","見送り");return;}
+ add(host,"strong",x.tier+" ランク","a73rank");add(host,"h3",x.axis.no+"番 "+x.axis.name,"a73horse");add(host,"small",x.axis.pop+"番人気");
+ const facts=add(host,"div","","a73facts");
+ ["勝率","連対率","3着内率"].forEach((name,i)=>{const item=add(facts,"div","");add(item,"small",name);add(item,"b",(100*x.calibrated[i]).toFixed(1)+"%");});
+ add(host,"small","重賞外｜Ability v1 × M3。較正参考値。");
+}
 function renderBody(){
- paintFrozenPartners(null);
+ paintFrozenPartners(null);paintAxis(null);paintFormation(null);
  const panel=$("hidb40Panel");if(!panel)return;panel.hidden=!scope();if(panel.hidden)return;
  const out=$("hidb40Output"),list=$("hidb40Rows"),confirm=$("hidb40Confirm"),p=get();
  confirm.disabled=!p.ready||p.pre?.structure===null;if(out.dataset)out.dataset.tier="";list.replaceChildren();
@@ -116,8 +143,8 @@ function renderBody(){
  if(!confirmed){out.textContent="能力一致構造："+pre.structure+"｜馬番・馬名・全頭オッズを確認してください。";return;}
  const x=C.compute(p.input);
  if(!x.ready){out.textContent=x.reason;return;}
- paintFrozenPartners(x);
- if(out.dataset)out.dataset.tier=x.tier;out.textContent="研究判定 "+x.tier+"｜"+(x.status==="skip"?"見送り（参考）":"候補（参考）")+"｜"+x.axis.no+"番 "+x.axis.name+"｜構造 "+x.structure+"｜較正参考値 勝 "+(x.calibrated[0]*100).toFixed(1)+"%／連対 "+(x.calibrated[1]*100).toFixed(1)+"%／3着内 "+(x.calibrated[2]*100).toFixed(1)+"%";
+ paintFrozenPartners(x);paintAxis(x);paintFormation(x);
+ if(out.dataset)out.dataset.tier=x.tier;out.textContent=x.status==="skip"?"見送り":"研究判定 "+x.tier+"｜馬番照合済み";
 }
 // Fresh read only; no production state or storage writes.
 root.RSAHIDBNonGradedReadV1=Object.freeze({getSnapshot(){
@@ -127,13 +154,14 @@ root.RSAHIDBNonGradedReadV1=Object.freeze({getSnapshot(){
  const horses=x.rows.map(h=>{const ar=a.rows.find(v=>String(v.no)===h.no),fr=f.rows.find(v=>String(v.no)===h.no);return {no:Number(h.no),name:h.name,v1_rank:h.ar,m3_rank:h.mr,odds:h.od,v1_score:ar?.logit,m3_score:fr?.score};}).sort((a,b)=>a.no-b.no);
  return JSON.parse(JSON.stringify({version:C.V,generation:gen,race:{date:m.date,venue:m.venue,name:m.raceName,grade:m.grade,surface:m.surface,distance:m.distance,field_size:m.fieldSize},going:m.going,status:x.status,tier:x.tier,axis:Number(x.axis.no),structure:x.structure,calibrated:x.calibrated,horses}));
 }});
-function invalidate(){invalid=true;clear();render();}
+function invalidate(){stage="1";invalid=true;clear();render();}
 function bind(){
+ for(const k of ["1","3","4"])$("hidb73Stage"+k)?.addEventListener("click",()=>{stage=k;for(const v of ["1","3","4"])$("hidb73Stage"+v)?.setAttribute?.("aria-pressed",String(v===k));drawFormation();});
  $("hidb40Confirm")?.addEventListener("change",()=>{const p=get();confirmed=!!$("hidb40Confirm").checked&&p.ready&&p.pre.structure!==null;odds=val("oddsPaste");confirmedSignature=confirmed?signature(p):"";render();});
  for(const ev of ["input","change","keyup","focusout"])D.addEventListener(ev,e=>{if(["input","change"].includes(ev)&&(fields.includes(e.target?.id)||e.target?.id==="csvFile"))invalidate();else if(e.target?.id==="oddsPaste"&&(["input","change"].includes(ev)||(confirmed&&odds!==val("oddsPaste")))){clear();render();}},true);
  D.addEventListener("click",e=>{if(["parseCsvBtn"].includes(e.target?.id))invalidate();if(["applyOddsBtn","clearOddsBtn"].includes(e.target?.id)){clear();render();}},true);
- root.addEventListener("rsa-analysis-start",()=>{const t=root.RSAAnalysisTransitionState;start=Number(t?.startedWall)||0;gen=t?.generation;runKey=key();file=$("csvFile")?.files?.[0];invalid=false;clear();render();});
- for(const ev of ["rsa-analysis-complete","finish600-ready","m3-pure-ability-ready","pageshow"])root.addEventListener(ev,render);
+ root.addEventListener("rsa-analysis-start",()=>{const t=root.RSAAnalysisTransitionState;stage="1";start=Number(t?.startedWall)||0;gen=t?.generation;runKey=key();file=$("csvFile")?.files?.[0];invalid=false;clear();render();});
+ for(const ev of ["rsa-analysis-complete","finish600-ready","m3-pure-ability-ready","validated-queue-ready","pageshow"])root.addEventListener(ev,render);
  render();
 }
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",bind,{once:true});else bind();
