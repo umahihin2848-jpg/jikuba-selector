@@ -136,6 +136,14 @@ const C=(function axis8Core(){
 }
  return {V,gradedScope,preliminary,compute,pl,cal,rank,direct,coverage,formation,verticalFormation,horseDetail,cornerProjection,lateFormation};
 })();root.RSAAxis8Core=C;
+// Shared display-only screen. Does not change final compute or market calibration.
+root.RSAPreOddsScreenV1=Object.freeze({evaluate(pre){
+ if(!pre?.ready)return {state:"waiting"};
+ if(pre.structure===null||!pre.candidates?.length)return {state:"skip"};
+ const axis=pre.candidates.slice().sort((a,b)=>a.ar-b.ar||a.mr-b.mr)[0];
+ return {state:"candidate",axis:{no:axis.no,name:axis.name,ar:axis.ar,mr:axis.mr}};
+}});
+
 // Presentation-only helper, outside the frozen calculation core.
 C.displayRank=function(x){if(!x?.ready||!Number.isFinite(x.calibrated?.[2])||!Number.isInteger(x.axis?.pop))return null;return x.axis.pop>6||x.calibrated[2]<.4?"D":C.rank(x.calibrated[2]);};
 (function ui(root,C){
@@ -151,6 +159,8 @@ C.displayRank=function(x){if(!x?.ready||!Number.isFinite(x.calibrated?.[2])||!Nu
   if(locked){activeTab="axis";lastFormation=null;}selectTab(activeTab);
  }
  function axisVerdict(x){
+  if(!x.ready&&x.screen?.state==="skip")return '<div class="a8verdict" data-pre-skip="1"><h3>見送り</h3><small class="a8muted">オッズ前の事前判定</small></div>';
+  if(!x.ready&&x.screen?.state==="candidate"){const h=x.screen.axis;return '<div class="a8verdict"><b>軸候補（事前）</b><h3 class="a8heroHorse">◎ '+esc(h.name)+'</h3><p class="a8verdictMeta">Ability '+h.ar+'位 ／ M3 '+h.mr+'位</p><small class="a8muted">仮馬番・単勝未照合。最終判定はオッズ確認後。</small></div>';}
   if(!x.ready)return '<div class="a8verdict"><div class="a8verdictTop"><b>'+esc(x.status==="out"?"対象外":"判定保留")+'</b></div><p class="a8verdictMeta">'+esc(x.reason)+'</p></div>';
   if(x.tier==="C")return '<div class="a8verdict" data-tier="C"><h3>見送り</h3></div>';
   const r=C.displayRank(x);
@@ -182,8 +192,9 @@ C.displayRank=function(x){if(!x?.ready||!Number.isFinite(x.calibrated?.[2])||!Nu
   const state=readInput();if(!state.input)return state;
   const pre=C.preliminary(state.input);
   if(!pre.ready)return pre;
-  if(!confirmed)return {ready:false,status:"hold",reason:"確定馬番を照合すると最終判定できます",pre};
-  return {...C.compute(state.input),pre};
+  const screen=root.RSAPreOddsScreenV1.evaluate(pre);
+  if(!confirmed||!String(state.input.odds||"").trim())return {ready:false,status:"hold",reason:"確定馬番を照合すると最終判定できます",pre,screen};
+  const final=C.compute(state.input);return {...final,pre,screen:final.ready?null:screen};
  }
  // Read-only research bridge. Does not change axis, tier, or partner logic.
  function getAbilityComparison(){
@@ -192,7 +203,7 @@ C.displayRank=function(x){if(!x?.ready||!Number.isFinite(x.calibrated?.[2])||!Nu
   const generation=root.RSAAnalysisTransitionState?.generation;
   const form=C.formation({ready:true,rows:pre.rows,axis:null},[],root.ValidatedQueueState,root.PositionRiskState,root.MobileAnalysisCoreState,root.RSAAnalysisTransitionState,started);
   // parseOdds is internal to C; obtain the validated market rows only through compute.
-  const x=confirmed?C.compute(state.input):null;if(x?.ready&&x.tier==="C")return {ready:false,reason:"見送り：能力比較を非表示"};const m=x?.ready?C.pl(x.rows):null;
+  const x=confirmed?C.compute(state.input):null;if((!x?.ready&&root.RSAPreOddsScreenV1.evaluate(pre).state==="skip")||(x?.ready&&x.tier==="C"))return {ready:false,reason:"見送り：能力比較を非表示"};const m=x?.ready?C.pl(x.rows):null;
   const byNo=m?Object.fromEntries(x.rows.map((h,i)=>[h.no,m.three[i]])):{};
   const meta=Object.fromEntries(["raceDate","venue","raceName","grade","surface","distance","going","fieldSize"].map(id=>[id,String($(id)?.value||"")]));
   return {ready:true,confirmed,generation,started,meta,activeModel:state.input.ability.activeModel,axisNo:x?.ready?x.axis.no:null,marketReady:!!m,rows:pre.rows.map(h=>{const d=C.horseDetail(h,pre.rows.length,state.input.finish,root.PositionRiskState,form,generation,started);return {no:h.no,name:h.name,ar:h.ar,mr:h.mr,m4:d.m4,m4Range:d.m4Range,market3:byNo[h.no]??null};})};
@@ -217,14 +228,14 @@ C.displayRank=function(x){if(!x?.ready||!Number.isFinite(x.calibrated?.[2])||!Nu
   const key=x.ready?JSON.stringify([started,x.axis.no,x.rows.map(h=>[h.no,h.name,h.od])]):"";
   if(key!==pairKey){pairKey=key;pairText="";$("axis8Pairs").value="";}
   const sig=JSON.stringify([x,confirmed,target,metric,pairText,root.Finish600State?.at,root.PositionRiskState?.at,root.ValidatedQueueState?.at,root.MobileAnalysisCoreState?.at,root.RSAAnalysisTransitionState?.generation,Boolean(root.RSAForecastWorkflowCoreV1),root.RaceCorner34V1?.modelStatus?.(),root.RSAClosingShadowV1?.status?.(),root.M3PureAbilityState?.at]);if(!force&&signature===sig&&(!x.ready||x.tier==="C"||snapshot))return;signature=sig;renderCount++;root.RSAAxis8PrimaryState={...x,at:Date.now(),ticketDecision:false};root.dispatchEvent(new root.CustomEvent("axis8-comparison-changed"));
-  const skipped=x.ready&&x.tier==="C";setAnalysisLock(skipped||x.status==="out");$("a8PartnerWait").hidden=x.ready;$("a8FormationWait").hidden=x.ready||!!x.pre?.ready;$("axis8Controls").hidden=!x.ready||skipped;$("axis8Pre").hidden=true;$("a8AxisDetailFold").hidden=skipped||x.status==="out"||(!x.ready&&!x.pre?.ready);$("a8ResearchFold").hidden=skipped||x.status==="out"||(!x.ready&&!x.pre?.ready);$("axis8Analysis").hidden=skipped||(!x.ready&&!x.pre?.ready);$("axis8Result").innerHTML=axisVerdict(x);
+  const skipped=(x.ready&&x.tier==="C")||x.screen?.state==="skip";setAnalysisLock(skipped||x.status==="out");$("a8PartnerWait").hidden=x.ready;$("a8FormationWait").hidden=x.ready||!!x.pre?.ready;$("axis8Controls").hidden=!x.ready||skipped;$("axis8Pre").hidden=true;$("a8AxisDetailFold").hidden=skipped||x.status==="out"||(!x.ready&&!x.pre?.ready);$("a8ResearchFold").hidden=skipped||x.status==="out"||(!x.ready&&!x.pre?.ready);$("axis8Analysis").hidden=skipped||(!x.ready&&!x.pre?.ready);$("axis8Result").innerHTML=axisVerdict(x);
   if(skipped||x.status==="out"){for(const id of ["axis8Opp","axis8Pre","a8AxisDetails","a8ClosingCompare","a8FourModelCompare","axis8Field","axis8FormationBody"])$(id).textContent="";publishSnapshot(null);return;}
   if(!x.ready){
    $("axis8Opp").textContent="";$("a8AxisDetails").textContent="";$("a8ClosingCompare").innerHTML="";$("a8FourModelCompare").innerHTML="";publishSnapshot(null);
    if(!x.pre?.ready){lastFormation=null;$("axis8Pre").textContent="";$("axis8Field").textContent="";$("axis8FormationBody").textContent="";return;}
-   const pre=x.pre,possibles=pre.structure===null?[]:pre.candidates.length?pre.candidates:pre.rows.filter(h=>h.ar===1);
+   const pre=x.pre,possibles=x.screen?.axis?pre.rows.filter(h=>h.no===x.screen.axis.no):[];
    $("axis8Pre").textContent="";
-   const form=withCorners(C.formation({ready:true,rows:pre.rows,axis:null},[],root.ValidatedQueueState,root.PositionRiskState,root.MobileAnalysisCoreState,root.RSAAnalysisTransitionState,started),pre.rows);
+   const form=withCorners(C.formation({ready:true,rows:pre.rows,axis:x.screen?.axis||null},[],root.ValidatedQueueState,root.PositionRiskState,root.MobileAnalysisCoreState,root.RSAAnalysisTransitionState,started),pre.rows);
    paintPatterns(form.patterns);paintClosing(pre.rows,form.closing);paintFormation(form);paintField(pre.rows,form);$("a8AxisDetails").innerHTML=possibles.map(h=>horseCard(h,horseInfo(h,pre.rows.length,form),"事前の軸候補",true,false)).join("");return;
   }
   $("axis8Pre").textContent="";
