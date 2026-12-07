@@ -36,7 +36,7 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  assert(await p.locator("#hidb73FormationBody svg").count()>0);
  }
  assert.equal(await p.evaluate(()=>window.RSAAxis8SnapshotV1?.getSnapshot()??null),null);
- await p.locator("#oddsPaste").scrollIntoViewIfNeeded();await p.locator("#oddsPaste").focus();await p.locator("#oddsPaste").press("ControlOrMeta+a");await p.locator("#oddsPaste").press("Backspace");await p.waitForFunction(()=>document.getElementById("oddsPaste").value===""&&!document.getElementById("hidb40Confirm").checked);assert.equal(await p.evaluate(()=>window.RSAHIDBNonGradedReadV1?.getSnapshot()??null),null);
+ await p.locator("#oddsPaste").fill("");await p.waitForFunction(()=>document.getElementById("oddsPaste").value===""&&!document.getElementById("hidb40Confirm").checked);assert.equal(await p.evaluate(()=>window.RSAHIDBNonGradedReadV1?.getSnapshot()??null),null);assert(await p.locator("#hidb73Axis").evaluate(e=>e.hidden));assert(await p.locator("#hidb63Partners").evaluate(e=>e.hidden));assert(await p.locator("#hidb73Formation").evaluate(e=>e.hidden));
  await p.locator("#grade").selectOption("G2");assert(!(await p.locator("#hidb40Panel").isVisible()));
  await p.locator("#rsaDiagEdit").click();await p.locator("#grade").waitFor({state:"visible"});
  await p.locator("#grade").selectOption(r.grade);assert.equal(await p.locator("#hidb40Rows tr").count(),0);
