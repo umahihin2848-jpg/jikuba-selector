@@ -1,6 +1,6 @@
 {
   "baseline": "a4ab57e12c9dcf2a2797d32784234d37916d0085",
-  "policy": "UI changes must not alter listed models; deliberate model changes require independent review and a new version. 2026-12-06: race-cap UI input listener additionally observes distance; 4000-yen core, DB and original annual registration unchanged.",
+  "policy": "UI changes must not alter listed models; deliberate model changes require independent review and a new version. 2026-12-06: race-cap UI input listener additionally observes distance; 4000-yen core, DB and original annual registration unchanged. 2026-12-07: distance expansion is research-only; race-cap selected() retains former formal boundary; cap core unchanged.",
   "files": [
     {
       "path": "shape-core-v2.js",
@@ -60,7 +60,7 @@
     },
     {
       "path": "race-cap-2027-v1.js",
-      "blob": "787a913bce3066474b69863b9e04253fd79cb923"
+      "blob": "b8cc4b378a28239726b6c60484d6bbe8b335710e"
     },
     {
       "path": "data/course_first_turn_distance_v1.json",
@@ -85,6 +85,10 @@
     {
       "path": "m3-calibrated-shared-v1.js",
       "blob": "ebefc9fd40f0cf63cf992181a7da832a0978091a"
+    },
+    {
+      "path": "frozen-partner60-v1.js",
+      "blob": "65025e8db65334c79a2862182adb2c90c9758b9a"
     }
   ],
   "prefixes": [

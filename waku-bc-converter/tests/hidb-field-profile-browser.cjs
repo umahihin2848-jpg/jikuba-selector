@@ -55,9 +55,10 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
  // Real CSV, synthetic complete frame/pair quotes. Research classification only.
  await p.locator("#hidb40Confirm").check();
  await p.waitForFunction(()=>window.RSAHIDBNonGradedReadV1?.getSnapshot()?.status==="candidate");
- await p.waitForFunction(()=>document.getElementById("rsaDiagStatus")?.textContent.startsWith("研究｜"));
+ await p.waitForFunction(()=>document.getElementById("rsaDiagnosis")?.dataset.state==="ready"&&document.getElementById("rsaDiagDetail")?.textContent.includes("拡張研究"));
  const beforeNav=await p.evaluate(()=>window.RSAHIDBNonGradedReadV1.getSnapshot());
- assert.equal(await p.locator("#rsaDiagFormation").isDisabled(),true);
+ assert.equal(await p.locator("#rsaDiagFormation").isDisabled(),false);
+  await p.locator("#rsaDiagFormation").click();assert(await p.locator("#hidb73FormationBody").isVisible());assert(await p.locator("#hidb73FormationBody svg").count()>0);
  await p.locator('[data-rsa-diag="axis"]').click();
  assert(await p.locator("#hidb40Panel").isVisible());
  await p.locator('[data-rsa-diag="review"]').click();
@@ -66,6 +67,8 @@ const dir=path.join(__dirname,"..","regression"),manifest=JSON.parse(fs.readFile
 
  await p.locator('[data-rsa-diag="partners"]').click();
  assert(await p.locator("#hidbFramePanel").evaluate(e=>e.open));
+  assert(await p.locator("#hidb63Partners").isVisible());
+  assert.equal(await p.locator("#hidb63Partners .a63ticket").count(),2);
  await p.waitForFunction(n=>document.querySelectorAll("#hidbFrameRows .hidbFieldHorse").length===n,r.field-1);
  assert.match(await p.locator("#hidbFrameRows").textContent(),/単勝照合済みの暫定一覧/);
  assert.equal(await p.locator("#hidbFrameRows [data-partner-no]").count(),0,"no unconfirmed detailed cards");

@@ -12,7 +12,7 @@ function status(){const t=root.RSAAnalysisTransitionState,s=snapshot(),x=root.RS
  if(blocked())return {state:"scope",label:!value("grade")?"レース条件を入力":"対象条件を確認",detail:"平地・12〜18頭｜重賞外は研究"};
  if(t?.status==="running")return {state:"waiting",label:"解析中",detail:"過去走・能力・展開を計算"};
  if(t?.status!=="ready")return {state:"waiting",label:"解析待ち",detail:"レース条件とTARGET CSVを確認"};
- if(s&&s.generation===t.generation){const tier=s.tier;if(tier==="C"||s.status==="skip")return {state:"skip",tier:"C",label:(research()?"研究｜":"")+"見送り",detail:research()?"正式な軸なし｜参考軸の分析のみ":"条件を満たす軸馬なし"};return {state:"ready",tier:["S","A","B"].includes(tier)?tier:"",label:research()?"研究｜正式軸なし":"軸候補",detail:research()?"重賞外の正式軸は未検証":""};}
+ if(s&&s.generation===t.generation){const tier=s.tier;if(tier==="C"||s.status==="skip")return {state:"skip",tier:"C",label:"見送り",detail:""};return {state:"ready",tier:["S","A","B"].includes(tier)?tier:"",label:"軸候補",detail:research()||op.researchOnly?"拡張研究｜参考判定":""};}
  if(graded()&&x?.ready&&x.tier==="C"&&$("axis8Result")?.querySelector('[data-tier="C"]'))return {state:"skip",tier:"C",label:"見送り",detail:""};
  const unresolved=["軸候補未確定","上位順位の同点：構造判定保留","軸選定または人気6位境界が同オッズのため保留"];
  const reason=research()?$("hidb40Output")?.textContent:(!x?.ready&&$("axis8Confirm")?.checked?x?.reason:null);
@@ -24,14 +24,14 @@ function navigate(key){const msg=$("rsaDiagNotice");let ok=false;try{
  if(key==="edit"){ok=reveal($("raceCondCard"));}
  if(key==="race"){const t=root.RSAAnalysisTransitionState;if(t?.status==="ready")ok=research()?reveal($("hidb40Panel")):graded()?tab("axis"):false;if(!ok)ok=reveal($("raceCondCard"));}
  if(key==="axis"&&operation().ok){ok=research()?reveal($("hidb40Panel")):graded()?tab("axis"):false;}
- if(key==="partners"&&!blocked()&&(research()||status().state!=="skip")){ok=graded()?tab("partners"):reveal($("hidbFramePanel"));}
- if(key==="formation"&&graded()&&!blocked()&&status().state!=="skip")ok=tab("formation");
+ if(key==="partners"&&!blocked()&&status().state!=="skip"){ok=graded()?tab("partners"):reveal($("hidb63Partners"));}
+ if(key==="formation"&&!blocked()&&status().state!=="skip")ok=research()?reveal($("hidb73Formation")):graded()?tab("formation"):false;
  if(key==="review"&&operation().ok){ok=research()?reveal($("hidb41Record")):reveal($("hidb24Receipt"));if(!ok&&graded())ok=tab("axis")&&reveal($("axis8Ledger"));}
  }catch{ok=false}
- if(msg)msg.textContent=ok?"":key==="formation"&&research()?"重賞外研究は専用の展開タブ対象外です。":"現在の条件ではこの詳細を表示できません。レース入力・既存の判定条件をご確認ください。";
+ if(msg)msg.textContent=ok?"":"現在の条件ではこの詳細を表示できません。レース入力・既存の判定条件をご確認ください。";
  return ok;
 }
-function refresh(){const panel=$("rsaDiagnosis");if(!panel)return;const s=status();$("rsaDiagStatus").textContent=s.label;$("rsaDiagDetail").textContent=s.detail;panel.dataset.state=s.state;panel.dataset.tier=s.tier||"";const line=[value("venue"),value("surface")&&value("distance")?value("surface")+value("distance")+"m":"",value("fieldSize")?value("fieldSize")+"頭":"",value("grade")].filter(Boolean).join("｜");$("rsaDiagRace").textContent=value("raceName")||"レース診断";$("rsaDiagMeta").textContent=line||"条件未入力";const a=$("rsaDiagFormation");a.disabled=research()||blocked()||$("a8Tab-formation")?.disabled===true;const b=$("rsaDiagPartners");b.disabled=blocked()||(!research()&&s.state==="skip");}
+function refresh(){const panel=$("rsaDiagnosis");if(!panel)return;const s=status();$("rsaDiagStatus").textContent=s.label;$("rsaDiagDetail").textContent=s.detail;panel.dataset.state=s.state;panel.dataset.tier=s.tier||"";const line=[value("venue"),value("surface")&&value("distance")?value("surface")+value("distance")+"m":"",value("fieldSize")?value("fieldSize")+"頭":"",value("grade")].filter(Boolean).join("｜");$("rsaDiagRace").textContent=value("raceName")||"レース診断";$("rsaDiagMeta").textContent=line||"条件未入力";const a=$("rsaDiagFormation");a.disabled=blocked()||s.state==="skip"||(research()?$("hidb73Formation")?.hidden!==false:$("a8Tab-formation")?.disabled===true);const b=$("rsaDiagPartners");b.disabled=blocked()||s.state==="skip"||(research()&&$("hidb63Partners")?.hidden!==false);}
 let queued=false;function schedule(){if(queued)return;queued=true;root.requestAnimationFrame(()=>{queued=false;refresh()});}
 function bind(){const panel=$("rsaDiagnosis");if(!panel)return;panel.addEventListener("click",e=>{const edit=e.target.closest?.("#rsaDiagEdit");if(edit){navigate("edit");return;}const key=e.target.closest?.("[data-rsa-diag]")?.dataset.rsaDiag;if(key)navigate(key);});for(const ev of ["input","change"])D.addEventListener(ev,schedule,true);for(const ev of ["rsa-analysis-start","rsa-analysis-complete","rsa-analysis-error","axis8-comparison-changed","axis8-snapshot-changed","hidb-nongraded-snapshot-changed","pageshow"])root.addEventListener(ev,schedule);refresh();}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",bind,{once:true});else bind();

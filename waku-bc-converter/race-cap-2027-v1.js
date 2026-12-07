@@ -20,7 +20,7 @@ if(typeof module!=="undefined")module.exports=RSARaceCapCore;
  if(!schedule)return;
  const rows=schedule.rows;
  let state=null,busy=false,problem="",notice="",lastKey="";
- function selected(){const r=schedule.check($("raceDate")?.value,$("raceName")?.value,$("grade")?.value);return r.ok&&root.RSAGradedScopeV1?.allowed()?r.race:null}
+ function selected(){const r=schedule.check($("raceDate")?.value,$("raceName")?.value,$("grade")?.value);return r.ok&&root.RSAGradedScopeV1?.allowed()&&!root.RSAOperationScopeV1?.check($("surface")?.value,$("distance")?.value)?.researchOnly?r.race:null}
  function open(){return new Promise((resolve,reject)=>{let q;try{q=root.indexedDB.open("rsa-race-cap-2027",1)}catch(e){reject(e);return}let blocked=false;q.onupgradeneeded=()=>q.result.createObjectStore("budget");q.onblocked=()=>{blocked=true;reject(Error("別タブが予算記録を使用中です。"))};q.onerror=()=>reject(q.error||Error("予算記録を開けません。"));q.onsuccess=()=>{const db=q.result;if(blocked){db.close();return}db.onversionchange=()=>db.close();resolve(db)}})}
  async function transact(r,raw){const db=await open();try{return await new Promise((resolve,reject)=>{const tx=db.transaction("budget",r?"readwrite":"readonly"),st=tx.objectStore("budget");let value,err;tx.oncomplete=()=>resolve(value);tx.onabort=()=>reject(err||tx.error||Error("予算記録が中断されました。"));tx.onerror=()=>{};const q=st.get("2027");q.onsuccess=()=>{try{value=C.validate(q.result===undefined?C.empty():q.result,rows);if(r){value=C.add(value,rows,r,raw);st.put(value,"2027")}}catch(e){err=e;tx.abort()}}})}finally{db.close()}}
  function draw(){
