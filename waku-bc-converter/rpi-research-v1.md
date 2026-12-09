@@ -1,0 +1,9 @@
+# RPI PL research v1
+Independent descriptive research card only. No axis/partner/skip/budget/record changes.
+- Training: 2,658 matched JRA flat races (2016–2023), 3-win and higher, 12–18 runners.
+- Reused comparison: 1,000 races 2024–2026-10-04; 476 total exclusions (439 incomplete, 32 invalid/tied finish, 5 odds/frame/pop mismatch). Final odds only. Not a new holdout. 
+- Rank order ascending by win odds; normalize inverse odds. Enumerate distinct ordered top-three outcomes by Plackett–Luce. Target (sum of finishing popularity ranks − 6)/(3(N−3)). Compute expected target with PL, then frozen standardized ridge(alpha=10) on expected target and field size. Twelve training quantile boundaries (right-inclusive search) map 13 to most concentrated.
+- This uses models.pl and pl_alternative.cuts, not full-model cuts. Model choice was exploratory after viewing comparison results. RMSE 0.1424, R² 0.0885. Five bands are descriptive, not calibrated race-level probabilities. Historical fixed ticket rules are not forecasts; no policy selection. Odds ties handled symmetrically; missing, duplicate or invalid roster input fails closed. 
+- Fixed reference group counts 245/128/228/164/235. No axis or ROI optimization. No data capture or persistence. Changes to input invalidate result; explicit calculation or existing odds-apply click.
+- Historical estimates may be unstable and affected by multiple comparisons. RPI 11–13 fixed favorite/second-favorite quinella ROI 113.5%, 95% day-block interval 84.5–143.7%; profitability unproven. RPI 1–3 trifecta only 3 hits, 58.1% of payout from one event. Do not infer future returns.
+- Numerical fixtures from saved retrospective race_results.csv for RPI 1, 7, 13; boundary and invalid inputs checked in development. Run node waku-bc-converter/rpi-research-v1.test.cjs. Browser/iPhone tests and future time-stamped holdout still required before release.
