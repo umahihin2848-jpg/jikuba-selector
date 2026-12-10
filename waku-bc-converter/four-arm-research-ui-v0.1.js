@@ -1,7 +1,7 @@
 /* Independent research UI. Trusted same-origin code only, no user script evaluation. */
 (async function(root){"use strict";
 const D=root.document,$=id=>D.getElementById(id),say=s=>{$("faStatus").textContent=s},H=root.RSAFourArmCaptureV01;
-let F,C,replay,records=[],draft=null,ready=null,busy=false;
+let F,C,replay,records=[],draft=null,ready=null,busy=false,importToken=0;
 function readArchive(){return JSON.parse(root.localStorage.getItem(H.STORE)||JSON.stringify(H.empty()));}
 function invalidate(){draft=null;ready=null;$("faPrompt").value="";$("faAnswer").value="";$("faConfirm").checked=false;$("faPreview").textContent="";$("faCopy").disabled=true;$("faCheck").disabled=true;$("faMissing").disabled=true;$("faSave").disabled=true;}
 function clearReady(){ready=null;$("faPreview").textContent="";$("faSave").disabled=true;}
@@ -11,15 +11,15 @@ function count(){const a=readArchive();$("faCount").textContent="端末内 "+a.e
 try{
  const paths=["forward-evaluation-v1.cjs","../research/four-arm-record-v0.1.cjs","axis8-primary-v1.js","hidb-nongraded-research-v1.js","annual-scope-2027-v1.js"];
  const src=Object.fromEntries(await Promise.all(paths.map(async p=>{const url=new URL(p,root.location.href);if(url.origin!==root.location.origin)throw Error("same-origin required");const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error("研究コード読込失敗: "+p);return [p,await r.text()]})));
- function load(p){const m={exports:{}};new Function("module","require",src[p])(m,undefined);return m.exports;}
+ function load(p){const m={exports:{}};new Function("module","require",src[p])(m,{main:null});return m.exports;}
  F=load(paths[0]);C=load(paths[1]);replay=F.loadReplay(p=>src[p]);count();$("faImport").disabled=false;say("研究コード読込完了。HIDB JSONを選択してください。");
 }catch(e){say("研究コードを読めません。"+e.message);return;}
 $("faImport").addEventListener("change",async e=>{
- invalidate();records=[];$("faRace").replaceChildren();$("faPrepare").disabled=true;
- try{const f=e.target.files[0];if(!f)return;if(f.size>25000000)throw Error("25MB以下のJSON");const x=JSON.parse(await f.text());F.evaluate(x,[],replay);if(x.schema!=="hidb-forward-v1"||!x.records.length||x.records.length>117)throw Error("重賞HIDB全記録が必要");
+ const token=++importToken;invalidate();records=[];$("faRace").replaceChildren();$("faPrepare").disabled=true;
+ try{const f=e.target.files[0];if(!f)return;if(f.size>25000000)throw Error("25MB以下のJSON");const x=JSON.parse(await f.text());if(token!==importToken)return;F.evaluate(x,[],replay);if(x.schema!=="hidb-forward-v1"||!x.records.length||x.records.length>117)throw Error("重賞HIDB全記録が必要");
  records=x.records;$("faRace").replaceChildren();for(const [i,p] of records.entries()){const o=D.createElement("option");o.value=String(i);o.textContent=p.race.date+" "+p.race.name+"｜"+p.race.field_size+"頭";$("faRace").append(o);}
  $("faPrepare").disabled=false;say(records.length+"件読込。軸・順位はAI依頼文に含めません。");
- }catch(err){say(err.message);}
+ }catch(err){if(token===importToken)say(err.message);}
 });
 for(const id of ["faRace","faOddsAt","faOddsSource","faScheduleSource","faMaterials","faInputConfirm"])$(id).addEventListener("input",invalidate);
 $("faPrepare").addEventListener("click",()=>run(()=>{
