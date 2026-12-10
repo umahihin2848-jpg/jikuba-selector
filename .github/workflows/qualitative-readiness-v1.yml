@@ -5,12 +5,20 @@ on:
       - 'waku-bc-converter/qualitative-readiness-v1.js'
       - 'waku-bc-converter/qualitative-evaluation-v1.js'
       - 'tests/qualitative-readiness-v1.test.cjs'
+      - 'tests/annual-coverage-v1.test.cjs'
+      - 'waku-bc-converter/annual-coverage-v1.js'
+      - 'waku-bc-converter/annual-coverage-v1.html'
+      - 'waku-bc-converter/annual-scope-2027-v1.js'
       - '.github/workflows/qualitative-readiness-v1.yml'
   push:
     branches: [main]
     paths:
       - 'waku-bc-converter/qualitative-readiness-v1.js'
       - 'tests/qualitative-readiness-v1.test.cjs'
+      - 'tests/annual-coverage-v1.test.cjs'
+      - 'waku-bc-converter/annual-coverage-v1.js'
+      - 'waku-bc-converter/annual-coverage-v1.html'
+      - 'waku-bc-converter/annual-scope-2027-v1.js'
 jobs:
   validation:
     runs-on: ubuntu-latest
@@ -20,3 +28,4 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/qualitative-readiness-v1.test.cjs
+      - run: node tests/annual-coverage-v1.test.cjs
