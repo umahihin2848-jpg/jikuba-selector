@@ -22,6 +22,12 @@ $("faImport").addEventListener("change",async e=>{
  }catch(err){if(token===importToken)say(err.message);}
 });
 for(const id of ["faRace","faOddsAt","faOddsSource","faScheduleSource","faMaterials","faInputConfirm"])$(id).addEventListener("input",invalidate);
+$("faMatAdd").addEventListener("click",()=>run(()=>{
+ const source=$("faMatSource").value.trim(),fact=$("faMatFact").value.trim(),available_at=H.jstInput($("faMatAvailable").value),collected_at=H.jstInput($("faMatCollected").value);
+ if(!source||!fact||Date.parse(available_at)>Date.parse(collected_at)||Date.parse(collected_at)>Date.now())throw Error("資料内容・時刻を確認");
+ const list=JSON.parse($("faMaterials").value||"[]");if(!Array.isArray(list)||list.length>=100)throw Error("資料一覧は100件まで");
+ invalidate();$("faInputConfirm").checked=false;$("faMaterials").value=JSON.stringify([...list,{source,available_at,collected_at,fact}],null,2);$("faMatFact").value="";say("資料を追加しました。締切との整合性は依頼文作成時に確認します。");
+}));
 $("faPrepare").addEventListener("click",()=>run(()=>{
  invalidate();const p=records[Number($("faRace").value)];if(!p)throw Error("対象記録を選択");
  if(!root.crypto?.randomUUID)throw Error("安全な接続で開いてください");
