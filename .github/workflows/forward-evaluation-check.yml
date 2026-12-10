@@ -5,6 +5,7 @@ on:
       - 'waku-bc-converter/**'
       - 'research/four-arm-record-v0.1.cjs'
       - 'tests/four-arm-record-v0.1.test.cjs'
+      - 'tests/four-arm-capture-v0.1.test.cjs'
       - '.github/workflows/forward-evaluation-check.yml'
 permissions:
   contents: read
@@ -19,3 +20,5 @@ jobs:
       - run: node waku-bc-converter/tests/forward-evaluation-v1.test.cjs
 
       - run: node tests/four-arm-record-v0.1.test.cjs
+
+      - run: node tests/four-arm-capture-v0.1.test.cjs
