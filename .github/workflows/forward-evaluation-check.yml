@@ -1,0 +1,24 @@
+name: Forward evaluation research
+on:
+  pull_request:
+    paths:
+      - 'waku-bc-converter/**'
+      - 'research/four-arm-record-v0.1.cjs'
+      - 'tests/four-arm-record-v0.1.test.cjs'
+      - 'tests/four-arm-capture-v0.1.test.cjs'
+      - '.github/workflows/forward-evaluation-check.yml'
+permissions:
+  contents: read
+jobs:
+  evaluation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node waku-bc-converter/tests/forward-evaluation-v1.test.cjs
+
+      - run: node tests/four-arm-record-v0.1.test.cjs
+
+      - run: node tests/four-arm-capture-v0.1.test.cjs
