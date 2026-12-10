@@ -22,14 +22,15 @@ function register(doc,input,A,now){
 }
 const venues={"01":"札幌","02":"函館","03":"福島","04":"新潟","05":"東京","06":"中山","07":"中京","08":"京都","09":"阪神","10":"小倉"};
 function report(pred,doc,A,now){
- const annual=registry(A),ds=dispositions(doc,A,now),dm=new Map(ds.map(p=>[key(p),p])),pm=new Map(),unmatched=[],issues=[],ids=new Set(),duplicateKeys=new Set();
+ const annual=registry(A),ds=dispositions(doc,A,now),dm=new Map(ds.map(p=>[key(p),p])),pm=new Map(),unmatched=[],issues=[],ids=new Map(),duplicateKeys=new Set();
  req(Number.isFinite(now)&&pred?.schema==="hidb-forward-v1"&&Array.isArray(pred.records)&&pred.records.length<=117,"重賞HIDB書き出しJSONが必要");
  for(const p of pred.records){
  const r=p?.race,a=A.lookup(r?.date,r?.name),id=r?.race_id,k=a?key(a):null;
  if(!a){unmatched.push({id:id??null,date:r?.date??null,name:r?.name??null});continue;}
  if(pm.has(k)||duplicateKeys.has(k)){duplicateKeys.add(k);pm.delete(k);issues.push({key:k,id,reason:"年間レース重複"});continue;}
+ if(ids.has(id)&&ids.get(id)!==k){duplicateKeys.add(ids.get(id));pm.delete(ids.get(id));issues.push({key:ids.get(id),id,reason:"レースID重複"});}
  if(typeof id!=="string"||!/^\d{16}$/.test(id)||ids.has(id)||id.slice(0,8)!==r.date.replace(/-/g,"")||venues[id.slice(8,10)]!==r.venue||+id.slice(-2)<1||+id.slice(-2)>12){duplicateKeys.add(k);issues.push({key:k,id,reason:"レースID不正・重複"});continue;}
- ids.add(id);
+ ids.set(id,k);
  const n=r.field_size,h=p.horses;
  const valid=p.schema===pred.schema&&p.kind==="prediction"&&p.version==="axis8-primary-20261125-v1"&&A.check(r.date,r.name,r.grade).ok===true&&["芝","ダート","ダ"].includes(r.surface)&&Number.isInteger(r.distance)&&r.distance>0&&!(r.surface!=="芝"&&r.distance>=1800)&&Number.isInteger(n)&&n>=12&&n<=18&&Array.isArray(h)&&h.length===n&&h.every((x,i)=>x.no===i+1&&norm(x.name)&&Number.isFinite(x.odds)&&x.odds>=1)&&new Set(h.map(x=>norm(x.name))).size===n&&utc(p.captured_at)&&jst(p.scheduled_at,r.date)&&day(Date.parse(p.captured_at))===r.date&&Date.parse(p.captured_at)<Date.parse(p.scheduled_at)&&Date.parse(p.captured_at)<=now&&p.id==="hidb-"+id+"-"+p.captured_at&&p.schedule_checked===true&&p.roster_checked===true&&p.runtime?.number_mapping_confirmed===true&&Number.isInteger(p.axis)&&p.axis>=1&&p.axis<=n&&["S","A","B","C"].includes(p.tier)&&p.status===(p.tier==="C"?"skip":"candidate");
  if(!valid){duplicateKeys.add(k);issues.push({key:k,id,reason:"保存形式・対象・時刻・名簿の要確認"});continue;}pm.set(k,p);
@@ -57,8 +58,8 @@ let pred={schema:"hidb-forward-v1",records:[]},imported=false;
 const load=()=>JSON.parse(root.localStorage.getItem(STORE)||JSON.stringify(empty()));
 const labels={candidate:"軸候補・保存記録あり",final_skip:"確定C見送り・保存記録あり",pre_skip:"事前見送り（自己申告）",hold:"判定保留（自己申告）",scope_out:"対象外（自己申告）",registry_pending:"格付け保留",future:"今後",today_unconfirmed:"当日・未確認",missing:"読込記録なし",review:"要確認"};
 const status=m=>{$("acStatus").textContent=m};
-function render(){const result=report(pred,load(),A,Date.now());$("acSummary").textContent="年間登録 "+result.registry_total+"件｜"+(imported?"HIDB読込済":"HIDB未読込（記録なしとは断定しない）")+"｜経過日対象 "+result.elapsed_calendar_days_races+"件｜保存記録あり "+result.elapsed_saved_prediction_records+"件";$("acCounts").textContent=Object.entries(result.counts).map(([k,n])=>labels[k]+" "+n+"件").join("｜");$("acIssues").textContent=result.issues.length+"件の要確認入力、登録外 "+result.unmatched.length+"件";
- const out=$("acList");out.replaceChildren();for(const r of result.rows){const li=D.createElement("li");li.textContent=r.date+" "+r.name+" "+r.grade+"｜"+labels[r.state]+(r.disposition?"｜"+r.disposition.reason:"");out.appendChild(li);}
+function render(){const result=report(pred,load(),A,Date.now());$("acSummary").textContent="年間登録 "+result.registry_total+"件｜"+(imported?"HIDB読込済":"HIDB未読込（記録なしとは断定しない）")+"｜経過日対象 "+result.elapsed_calendar_days_races+"件｜保存記録あり "+result.elapsed_saved_prediction_records+"件";$("acCounts").textContent=Object.entries(result.counts).map(([k,n])=>(!imported&&k==="missing"?"HIDB未読込":labels[k])+" "+n+"件").join("｜");$("acIssues").textContent=result.issues.length+"件の要確認入力、登録外 "+result.unmatched.length+"件";
+ const out=$("acList");out.replaceChildren();for(const r of result.rows){const li=D.createElement("li");li.textContent=r.date+" "+r.name+" "+r.grade+"｜"+(!imported&&r.state==="missing"?"HIDB未読込":labels[r.state])+(r.disposition?"｜"+r.disposition.reason:"");out.appendChild(li);}
 }
 function bind(){
  registry(A);const s=$("acRace");for(const r of A.rows){const op=D.createElement("option");op.value=key(r);op.textContent=r.date+" "+r.name+" "+r.grade;s.appendChild(op);}
