@@ -386,11 +386,19 @@ html[data-axis-top3-mode="new"] body #rsaDiagnosis[data-state="skip"] .rsaDiagVe
 html[data-axis-top3-mode="new"] body #rsaDiagnosis[data-state="skip"] #rsaDiagDetail{display:block!important}
 html[data-axis-top3-mode="new"] body #rsaDiagnosis .rsaDiagVerdict{background:#102638!important;border:1px solid #456477!important}
 html[data-axis-top3-mode="new"] body #rsaDiagnosis #rsaDiagStatus{color:#eef5fa!important;font-size:20px!important}
-html body #axisTop3Panel #axisTop3AxisBody[hidden],html body #axisTop3Panel #axisTop3Partners[hidden]{display:none!important}
-html body #axisTop3Panel #axisTop3Tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0 8px}
+html body #axisTop3Panel #axisTop3AxisBody[hidden],html body #axisTop3Panel #axisTop3Partners[hidden],html body #axisTop3Panel #axisTop3Formation[hidden]{display:none!important}
+html body #axisTop3Panel #axisTop3Tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 8px}
 html body #axisTop3Panel #axisTop3Tabs button{display:block!important;min-height:46px;width:100%;padding:8px 6px;font-size:15px;font-weight:700;background:#19364a;border:1px solid #456477;border-radius:9px;color:#b4c8d6;box-shadow:none}
 html body #axisTop3Panel #axisTop3Tabs button[aria-selected="true"]{background:#185c49;color:#eef5fa;border-color:#7bc7a5}
 html body #axisTop3Panel .at3shared{border-bottom:1px solid #456477;padding-bottom:4px}
+html body #axisTop3Panel .at3map svg{display:block;width:100%;height:auto;max-width:520px;margin:8px auto}
+html body #axisTop3Panel .at3stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+html body #axisTop3Panel .at3stages button{min-height:40px;background:#19364a;border:1px solid #456477;color:#b4c8d6}
+html body #axisTop3Panel .at3stages button[aria-pressed="true"]{background:#185c49;color:#eef5fa;border-color:#7bc7a5}
+html body #axisTop3Panel[data-compact-skip="1"] > :not(#axisTop3AxisBody),html body #axisTop3Panel[data-compact-skip="1"] #axisTop3AxisBody > :not(#axisTop3Output),html[data-axis-top3-skip="1"] body #axisTop3Mode,html[data-axis-top3-skip="1"] body #rsaDiagDetail,html[data-axis-top3-skip="1"] body #rsaDiagnosis nav,html[data-axis-top3-skip="1"] body #rsaAnalysisFeedback,html[data-axis-top3-skip="1"] body #rsaPurchaseAudit{display:none!important}
+html body #axisTop3Panel[data-compact-skip="1"]{padding:26px 12px;text-align:center}
+html body #axisTop3Panel[data-compact-skip="1"] .at3verdict{font-size:30px;margin:0;color:#e3b68f}
+
 html body #axisTop3Partners{margin-top:16px;padding-top:12px;border-top:1px solid #456477;scroll-margin-top:16px}
 html body #axisTop3Partners h3{font-size:18px;margin:0 0 6px}
 html body #axisTop3Partners .at3ticket{border:1px solid #456477;background:#19364a;border-radius:10px;padding:10px;margin:9px 0}
@@ -398,5 +406,5 @@ html body #axisTop3Partners .at3partnerline{display:flex;justify-content:space-b
 html body #axisTop3Partners .at3partnerline:last-child{border-bottom:0}
 html body #axisTop3Partners .at3partnerline span{font-size:12px;color:#b4c8d6}
 </style>
-<script src="axis-top3-policy-v1.js?v=20261212fixed4"></script>
+<script src="axis-top3-policy-v1.js?v=20261212fixed5"></script>
 </body></html>
