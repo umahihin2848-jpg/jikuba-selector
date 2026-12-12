@@ -362,4 +362,28 @@ html[data-graded-scope="research"] #raceCapPanel,html[data-graded-scope="researc
 <script src="rpi-research-v1.js?v=20261209rpi1"></script>
 <style>html body #axis8Primary #juvenileG1Reference[hidden]{display:none!important}#juvenileG1Reference p{font-size:13px;margin:5px 0;color:#c2d5df}#juvenileG1Reference small{color:#ffd079}</style>
 <script src="juvenile-g1-reference-v1.js?v=20261212ref1"></script>
+<style id="axis-top3-policy-style">
+html body #axisTop3Panel[hidden]{display:none!important}
+html body #axisTop3Panel{margin:10px auto;padding:14px;max-width:920px;box-sizing:border-box;width:calc(100% - 24px);border:1px solid #456477;background:#102638;border-radius:15px;color:#eef5fa;overflow-wrap:anywhere}
+html body #axisTop3Panel h2{font-size:17px;margin:0 0 6px}
+html body #axisTop3Panel small{display:block;font-size:12px;line-height:1.55;color:#b4c8d6;margin:6px 0}
+html body #axisTop3Panel p{font-size:14px;line-height:1.5;margin:6px 0}
+html body #axisTop3Panel .at3verdict{font-size:25px;line-height:1.25;margin:14px 0 4px}
+html body #axisTop3Panel .at3verdict[data-status="skip"]{color:#e3b68f}
+html body #axisTop3Panel .at3verdict[data-status="pre"]{color:#ffd68b}
+html body #axisTop3Panel .at3verdict[data-status="candidate"]{color:#9ae3bd}
+html body #axisTop3Panel .at3horse{font-size:22px;margin:12px 0 4px}
+html body #axisTop3Panel .at3checks{margin:8px 0;border-top:1px solid #456477}
+html body #axisTop3Panel .at3line{display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,1.7fr) auto;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #456477;font-size:13px}
+html body #axisTop3Panel .at3pass{color:#9ae3bd}html body #axisTop3Panel .at3fail{color:#ffb3ad}
+html body #axisTop3Panel label{display:flex;align-items:center;gap:7px;font-size:12px;line-height:1.5;margin:9px 0}
+html body #axisTop3Panel input[type="checkbox"]{width:auto;min-width:18px;height:18px;flex:none}
+html body #axisTop3Mode{display:block;margin:8px auto 14px;width:calc(100% - 24px);max-width:920px;min-height:42px;font-size:13px;background:#263e50;color:#eaf2f7}
+html[data-axis-top3-mode="new"] body #axis8Primary,html[data-axis-top3-mode="new"] body #hidb40Panel,html[data-axis-top3-mode="new"] body #hidbFramePanel,html[data-axis-top3-mode="new"] body #hidbFieldPanel,html[data-axis-top3-mode="new"] body #result,html[data-axis-top3-mode="new"] body #hidb24Receipt,html[data-axis-top3-mode="new"] body #saveBtn,html[data-axis-top3-mode="new"] body #copyBtn,html[data-axis-top3-mode="new"] body #rsaDiagnosis [data-rsa-diag="partners"],html[data-axis-top3-mode="new"] body #rsaDiagnosis [data-rsa-diag="formation"],html[data-axis-top3-mode="new"] body #rsaDiagnosis [data-rsa-diag="review"]{display:none!important}
+html[data-axis-top3-mode="new"] body #rsaDiagnosis[data-state="skip"] .rsaDiagVerdict{display:block!important}
+html[data-axis-top3-mode="new"] body #rsaDiagnosis[data-state="skip"] #rsaDiagDetail{display:block!important}
+html[data-axis-top3-mode="new"] body #rsaDiagnosis .rsaDiagVerdict{background:#102638!important;border:1px solid #456477!important}
+html[data-axis-top3-mode="new"] body #rsaDiagnosis #rsaDiagStatus{color:#eef5fa!important;font-size:20px!important}
+</style>
+<script src="axis-top3-policy-v1.js?v=20261212fixed1"></script>
 </body></html>
