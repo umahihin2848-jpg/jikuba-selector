@@ -277,7 +277,8 @@ html[data-graded-scope="blocked"] #oddsCard,html[data-graded-scope="blocked"] #a
 #hidb40Panel[hidden]{display:none!important}
 html[data-graded-scope="research"] body main.view > :not(#raceCondCard):not(#csvCard):not(#oddsCard):not(#analyzeBtn):not(#mpuSetup):not(#rsaAnalysisFeedback):not(#hidb40Panel):not(#rsaDiagnosis):not(#axisTop3Panel):not(#axisTop3Mode){display:none!important}
 html[data-graded-scope="research"] body main.view > #rsaDiagnosis{display:block!important}
-html[data-graded-scope="research"] #csvCard #hidb40Panel:not([hidden]){display:block!important;visibility:visible!important}
+html[data-graded-scope="research"]:not([data-axis-top3-mode="new"]) #csvCard #hidb40Panel:not([hidden]){display:block!important;visibility:visible!important}
+html[data-axis-top3-mode="new"] #csvCard #hidb40Panel{display:none!important}
 #hidb42Lookup[hidden]{display:none!important}
 html[data-graded-scope="research"] #raceCapPanel,html[data-graded-scope="research"] #annual2027Schedule{display:none!important}
 #hidb40Rows td,#hidb40Panel th{padding:5px;text-align:left;font-size:12px}
