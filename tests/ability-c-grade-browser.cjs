@@ -27,12 +27,14 @@ async function run(browser,{grade,bytes,field=12,venue='東京',distance=1800,da
  if(want)assert.equal(st.ability.activeModel,want,JSON.stringify(st.ability.abilityC));if(realCase)assert(st.ability.activeModel==='C'||st.ability.abilityC?.reason,'real fixture route must be explicit');if(st.ability.activeModel==='C')assert(st.ability.abilityC.coverage>0&&st.ability.abilityC.eloMatched>0);
  // Exercise the new default screen with actual CSV/actual model outputs.
  // A deliberately incomplete age column in the synthetic fixture may require attestation.
- await page.waitForFunction(()=>window.RSAAxisTop3State?.build==='20261212r9'&&!/読込待ち|照合待ち|解析中/.test(window.RSAAxisTop3State?.reason||''),null,{timeout:15000});
+ await page.waitForFunction(()=>window.RSAAxisTop3State?.build==='20261212r10'&&!/読込待ち|照合待ち|解析中/.test(window.RSAAxisTop3State?.reason||''),null,{timeout:15000});
  const adult=page.locator('#axisTop3Adult');
  if(await adult.isVisible())await adult.check();
  await page.waitForFunction(()=>{const x=window.RSAAxisTop3State;return x?.generation===window.RSAAnalysisTransitionState?.generation&&!/年齢情報不足|読込待ち|照合待ち|解析中/.test(x.reason||'')},null,{timeout:15000});
  const policy=await page.evaluate(()=>({state:window.RSAAxisTop3State,build:document.querySelector('#axisTop3Panel')?.dataset.build,compact:document.querySelector('#axisTop3Panel')?.dataset.compactSkip,visible:document.querySelector('#axisTop3Output')?.innerText,odds:document.querySelector('#oddsPaste')?.value}));
- assert.equal(policy.build,'20261212r9');assert.equal(policy.odds,'');assert(await page.locator('#axisTop3Panel').isVisible(),'new diagnosis hidden');
+ assert.equal(policy.build,'20261212r10');assert.equal(policy.odds,'');
+ try {await page.locator('#axisTop3Panel').waitFor({state:'visible',timeout:12000});}
+ catch(e){console.error('AXIS_VISIBILITY',JSON.stringify(await page.evaluate(()=>{let e=document.querySelector('#axisTop3Panel'),a=[];for(;e;e=e.parentElement){const s=getComputedStyle(e),r=e.getBoundingClientRect();a.push({tag:e.tagName,id:e.id,cls:e.className,display:s.display,visibility:s.visibility,rect:[r.width,r.height],hidden:e.hidden,style:e.getAttribute('style')});}return{ancestry:a,state:window.RSAAxisTop3State,html:document.documentElement.className,dataset:{...document.documentElement.dataset}};})));throw e;}
  assert(!/入力を確認|レース条件が解析時と異なります|今回のCSV・解析結果の照合待ち|今回のAbility・M3の計算結果の照合待ち/.test(policy.state.reason),'new axis input/snapshot mismatch '+JSON.stringify(policy));
  if(policy.state.status==='pre'){
   assert(policy.state.axis?.name);assert(policy.visible.includes(policy.state.axis.name));
