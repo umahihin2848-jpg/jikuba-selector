@@ -31,10 +31,10 @@ async function run(browser,{grade,bytes,field=12,venue='東京',distance=1800,da
  const adult=page.locator('#axisTop3Adult');
  if(await adult.isVisible())await adult.check();
  await page.waitForFunction(()=>{const x=window.RSAAxisTop3State;return x?.generation===window.RSAAnalysisTransitionState?.generation&&!/年齢情報不足|読込待ち|照合待ち|解析中/.test(x.reason||'')},null,{timeout:15000});
- const policy=await page.evaluate(()=>({state:window.RSAAxisTop3State,build:document.querySelector('#axisTop3Panel')?.dataset.build,compact:document.querySelector('#axisTop3Panel')?.dataset.compactSkip,visible:document.querySelector('#axisTop3Output')?.innerText,odds:document.querySelector('#oddsPaste')?.value}));
- assert.equal(policy.build,'20261212r10');assert.equal(policy.odds,'');
  try {await page.locator('#axisTop3Panel').waitFor({state:'visible',timeout:12000});}
  catch(e){console.error('AXIS_VISIBILITY',JSON.stringify(await page.evaluate(()=>{let e=document.querySelector('#axisTop3Panel'),a=[];for(;e;e=e.parentElement){const s=getComputedStyle(e),r=e.getBoundingClientRect();a.push({tag:e.tagName,id:e.id,cls:e.className,display:s.display,visibility:s.visibility,rect:[r.width,r.height],hidden:e.hidden,style:e.getAttribute('style')});}return{ancestry:a,state:window.RSAAxisTop3State,html:document.documentElement.className,dataset:{...document.documentElement.dataset}};})));throw e;}
+ const policy=await page.evaluate(()=>({state:window.RSAAxisTop3State,build:document.querySelector('#axisTop3Panel')?.dataset.build,compact:document.querySelector('#axisTop3Panel')?.dataset.compactSkip,visible:document.querySelector('#axisTop3Output')?.innerText,odds:document.querySelector('#oddsPaste')?.value}));
+ assert.equal(policy.build,'20261212r10');assert.equal(policy.odds,'');
  assert(!/入力を確認|レース条件が解析時と異なります|今回のCSV・解析結果の照合待ち|今回のAbility・M3の計算結果の照合待ち/.test(policy.state.reason),'new axis input/snapshot mismatch '+JSON.stringify(policy));
  if(policy.state.status==='pre'){
   assert(policy.state.axis?.name);assert(policy.visible.includes(policy.state.axis.name));
