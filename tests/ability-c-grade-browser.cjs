@@ -6,9 +6,9 @@ const {chromium, webkit} = require('playwright');
 const kind=process.argv[2]||'chromium';
 const browserType=kind==='webkit'?webkit:chromium;
 const url='http://127.0.0.1:4173/waku-bc-converter/v3.html?abilityCQA=1';
-const H=['何走目','何走前','日付','開催','場所','R','レース名','クラス名','頭数','出走頭数','馬番','着順','確定着順','人気','斤量','芝・ダート','距離','コース区分','馬場状態','タイム','タイムS','着差','通過1','通過2','通過3','通過4','決手','脚質',' Ave-3F','上り3F','上り3F順位','上3F地点差',' PCI','PCI3','レースPCI','レースID(新・馬番無16桁)','異常コード','馬名','競走種別コード'];
+const H=['何走目','何走前','日付','開催','場所','R','レース名','クラス名','頭数','出走頭数','馬番','着順','確定着順','人気','斤量','芝・ダート','距離','コース区分','馬場状態','タイム','タイムS','着差','通過1','通過2','通過3','通過4','決手','脚質',' Ave-3F','上り3F','上り3F順位','上3F地点差',' PCI','PCI3','レースPCI','レースID(新・馬番無16桁)','異常コード','馬名','競走種別コード','年齢'];
 const races=[['2026.10. 4','4東4','東京','Ｇ２',1800,'2026100405040211',105.5],['2026. 6. 7','3東2','東京','Ｇ１',1600,'2026060705030211',92.1],['2026. 4. 5','2阪4','阪神','Ｇ１',2000,'2026040509020411',118]];
-function fixture(missing=false){const h=H.filter(x=>!missing||x!=='斤量');const rows=[h];for(let i=0;i<12;i++){for(let j=0;j<3;j++){const [date,meeting,venue,grade,dist,rid,t0]=races[j],t=t0+i*.12,sec=Math.floor(t%60),ts=Math.floor(t/60)+'.'+String(sec).padStart(2,'0')+'.'+Math.round((t-Math.floor(t))*10)%10,fin=i+1;const vals=[3-j,j+1,date,meeting,venue,11,'QA過去走',grade,12,12,fin,fin,fin,fin,57,'芝',dist,'A','良','',ts,(i*.12).toFixed(1),'','',fin,fin,i<3?'先行':'差し',i<3?'先行':'差し',36,34+i*.12,fin,i*.12,50,50,51,rid,0,'QA馬'+fin,14];rows.push(h.map(k=>vals[H.indexOf(k)]));}}return Buffer.from(rows.map(x=>x.join(',')).join('\r\n'),'utf8')}
+function fixture(missing=false){const h=H.filter(x=>!missing||x!=='斤量');const rows=[h];for(let i=0;i<12;i++){for(let j=0;j<3;j++){const [date,meeting,venue,grade,dist,rid,t0]=races[j],t=t0+i*.12,sec=Math.floor(t%60),ts=Math.floor(t/60)+'.'+String(sec).padStart(2,'0')+'.'+Math.round((t-Math.floor(t))*10)%10,fin=i+1;const vals=[3-j,j+1,date,meeting,venue,11,'QA過去走',grade,12,12,fin,fin,fin,fin,57,'芝',dist,'A','良','',ts,(i*.12).toFixed(1),'','',fin,fin,i<3?'先行':'差し',i<3?'先行':'差し',36,34+i*.12,fin,i*.12,50,50,51,rid,0,'QA馬'+fin,14,4];rows.push(h.map(k=>vals[H.indexOf(k)]));}}return Buffer.from(rows.map(x=>x.join(',')).join('\r\n'),'utf8')}
 const real=()=>zlib.gunzipSync(Buffer.from([1,2,3,4].map(i=>fs.readFileSync('waku-bc-converter/regression/fixtures/full_swan.part'+i,'utf8').trim()).join(''),'base64'));
 async function run(browser,{grade,bytes,field=12,venue='東京',distance=1800,date='2026-11-12',want,realCase=false}){
  const context=await browser.newContext({viewport:{width:390,height:844},locale:'ja-JP',isMobile:true,hasTouch:true});
@@ -16,9 +16,10 @@ async function run(browser,{grade,bytes,field=12,venue='東京',distance=1800,da
  try{
  await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});await page.waitForFunction(()=>window.RSAAddonHealth?.ready&&window.MobileAnalysisControllerV1?.ready&&!document.querySelector('#analyzeBtn')?.disabled,{},{timeout:40000});
  const health=await page.evaluate(()=>window.RSAAddonHealth);assert.deepEqual(health.failures,[],'addon load failure');
- await page.evaluate(meta=>{for(const [k,v] of Object.entries(meta)){const e=document.getElementById(k);if(!e)throw Error('missing '+k);e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}}, {raceDate:date,venue,raceName:'Ability C QA '+grade,fieldSize:field,surface:'芝',distance,grade,going:'良'});
+ await page.evaluate(meta=>{for(const [k,v] of Object.entries(meta)){const e=document.getElementById(k);if(!e)throw Error('missing '+k);e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}}, {raceDate:date,venue,raceName:grade==='OP'?'':'Ability C QA '+grade,fieldSize:field,surface:'芝',distance,grade,going:'良'});
  await page.locator('#csvFile').setInputFiles({name:'target-test.csv',mimeType:'text/csv',buffer:bytes});
- await page.evaluate(()=>{document.getElementById('parseCsvBtn')?.click();document.getElementById('analyzeBtn')?.click()});
+ // CSV selection itself starts the controller; no manual analysis click.
+ await page.waitForFunction(()=>['running','ready','error'].includes(window.RSAAnalysisTransitionState?.status),null,{timeout:20000});
  await page.waitForFunction(()=>['ready','error'].includes(window.RSAAnalysisTransitionState?.status),null,{timeout:40000});
  const st=await page.evaluate(()=>({transition:window.RSAAnalysisTransitionState,ability:window.M3PureAbilityState,finish:window.Finish600State?.rows,queue:window.ValidatedQueueState?.ready,position:window.PositionRiskState?.ready,decision:window.DecisionShellV2State}));
  assert.equal(st.transition.status,'ready',JSON.stringify(st.transition));assert.equal(st.ability.rows.length,field);assert.equal(st.finish.length,field);assert(st.queue&&st.position);
@@ -26,18 +27,18 @@ async function run(browser,{grade,bytes,field=12,venue='東京',distance=1800,da
  if(want)assert.equal(st.ability.activeModel,want,JSON.stringify(st.ability.abilityC));if(realCase)assert(st.ability.activeModel==='C'||st.ability.abilityC?.reason,'real fixture route must be explicit');if(st.ability.activeModel==='C')assert(st.ability.abilityC.coverage>0&&st.ability.abilityC.eloMatched>0);
  // Exercise the new default screen with actual CSV/actual model outputs.
  // A deliberately incomplete age column in the synthetic fixture may require attestation.
- await page.waitForFunction(()=>window.RSAAxisTop3State?.build==='20261212r8'&&!/読込待ち|照合待ち|解析中/.test(window.RSAAxisTop3State?.reason||''),null,{timeout:15000});
+ await page.waitForFunction(()=>window.RSAAxisTop3State?.build==='20261212r9'&&!/読込待ち|照合待ち|解析中/.test(window.RSAAxisTop3State?.reason||''),null,{timeout:15000});
  const adult=page.locator('#axisTop3Adult');
  if(await adult.isVisible())await adult.check();
- await page.waitForFunction(()=>['pre','skip','hold'].includes(window.RSAAxisTop3State?.status),null,{timeout:15000});
+ await page.waitForFunction(()=>{const x=window.RSAAxisTop3State;return x?.generation===window.RSAAnalysisTransitionState?.generation&&!/年齢情報不足|読込待ち|照合待ち|解析中/.test(x.reason||'')},null,{timeout:15000});
  const policy=await page.evaluate(()=>({state:window.RSAAxisTop3State,build:document.querySelector('#axisTop3Panel')?.dataset.build,compact:document.querySelector('#axisTop3Panel')?.dataset.compactSkip,visible:document.querySelector('#axisTop3Output')?.innerText,odds:document.querySelector('#oddsPaste')?.value}));
- assert.equal(policy.build,'20261212r8');assert.equal(policy.odds,'');
+ assert.equal(policy.build,'20261212r9');assert.equal(policy.odds,'');assert(await page.locator('#axisTop3Panel').isVisible(),'new diagnosis hidden');
  assert(!/入力を確認|レース条件が解析時と異なります|今回のCSV・解析結果の照合待ち|今回のAbility・M3の計算結果の照合待ち/.test(policy.state.reason),'new axis input/snapshot mismatch '+JSON.stringify(policy));
  if(policy.state.status==='pre'){
   assert(policy.state.axis?.name);assert(policy.visible.includes(policy.state.axis.name));
   for(const k of ['partners','formation','axis']){await page.locator('#axisTop3Tab-'+k).click();const target={axis:'#axisTop3AxisBody',partners:'#axisTop3Partners',formation:'#axisTop3Formation'}[k];assert(await page.locator(target).isVisible());}
  }else if(policy.compact==='1'){assert.equal(policy.visible.trim(),'見送り');}
- else assert(policy.state.status==='hold'&&/年齢|履歴列不足|過去レースID|矛盾|同点/.test(policy.state.reason),'unexpected hold '+JSON.stringify(policy));
+ else assert.fail('unexpected hold '+JSON.stringify(policy));
  console.log('NEW_AXIS_BROWSER '+JSON.stringify({kind,grade,status:policy.state.status,reason:policy.state.reason,compact:policy.compact,axis:policy.state.axis?.name,build:policy.build}));
  // Market input and the three ticket types exercise the actual live decision pipeline.
  await page.evaluate(n=>{const e=document.getElementById('oddsPaste');e.value=Array.from({length:n},(_,i)=>(i+1)+' '+(i+2)).join('\n');e.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('applyOddsBtn')?.click();},field);
