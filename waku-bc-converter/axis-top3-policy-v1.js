@@ -119,10 +119,10 @@ root.RSAAxisTop3PolicyV1=API;if(typeof module!=="undefined"&&module.exports)modu
 const D=root.document;if(!D)return;
 const $=id=>D.getElementById(id),v=id=>String($(id)?.value??""),meta=()=>({date:v("raceDate"),venue:v("venue"),raceName:v("raceName"),grade:v("grade"),surface:v("surface"),distance:v("distance"),fieldSize:v("fieldSize"),going:v("going")});
 const inputs=new Set(["raceDate","venue","raceName","grade","surface","distance","fieldSize","going","csvFile"]);
-let captured=null,token=0,model=null,modelError="",pending=false,last=null,history=null,legacy=false;
+let captured=null,token=0,model=null,modelError="",pending=false,last=null,history=null,legacy=false,activeTab="axis";
 const key=m=>JSON.stringify(m);
 function node(tag,txt,cls){const x=D.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x;}
-function clear(){token++;captured=null;history=null;if($("axisTop3Confirm"))$("axisTop3Confirm").checked=false;if($("axisTop3Adult"))$("axisTop3Adult").checked=false;publish(hold("入力変更｜再解析してください"));schedule()}
+function clear(){selectTab("axis");token++;captured=null;history=null;if($("axisTop3Confirm"))$("axisTop3Confirm").checked=false;if($("axisTop3Adult"))$("axisTop3Adult").checked=false;publish(hold("入力変更｜再解析してください"));schedule()}
 function read(){const m=meta(),sc=scope(m);if(sc.status!=="ok")return {...sc,version:VERSION};
  const t=root.RSAAnalysisTransitionState,c=root.MobileAnalysisCoreState,a=root.M3PureAbilityState,f=root.Finish600State;
  if(!captured||captured.file!==$("csvFile")?.files?.[0]||captured.key!==key(m)||t?.status!=="ready"||captured.g!==t.generation||!c?.ready||c.generation!==t.generation||f?.generation!==t.generation||!a?.ready||!f?.ready||!(a.at>=t.startedWall&&f.at>=t.startedWall))return hold(t?.status==="running"?"解析中":"CSVを選択して解析してください");
@@ -132,6 +132,15 @@ function read(){const m=meta(),sc=scope(m);if(sc.status!=="ok")return {...sc,ver
 }
 const labels={hold:"判定保留",skip:"見送り",pre:"軸候補（事前）",candidate:"軸候補確定"};
 function publish(x){last=x;root.RSAAxisTop3State={...x,at:Date.now(),generation:captured?.g??null,referenceOnly:true};}
+function selectTab(key){
+ if(!["axis","partners"].includes(key))return;
+ activeTab=key;
+ for(const k of ["axis","partners"]){
+  const b=$("axisTop3Tab-"+k),p=$(k==="axis"?"axisTop3AxisBody":"axisTop3Partners"),selected=k===key;
+  if(b){b.setAttribute("aria-selected",String(selected));b.tabIndex=selected?0:-1;}
+  if(p)p.hidden=!selected;
+ }
+}
 function paintPartners(x){
  const host=$("axisTop3Partners");if(!host)return;
  const z=partners({verdict:x,meta:meta(),rows:root.M3PureAbilityState?.rows,odds:v("oddsPaste"),confirmed:!!$("axisTop3Confirm")?.checked,core:root.RSAAxis8Core,predictor:root.RSAFrozenPartner60V1});
@@ -156,7 +165,7 @@ function paint(){pending=false;if(!$("axisTop3Panel"))return;D.documentElement.d
   else out.append(node("p","Ability "+x.axis.ar+"位｜M3 "+x.axis.mr+"位"));
  }
  if(x.status==="pre")out.append(node("small","オッズ入力後に6番人気以内を確認します。市場の較正確率による制限はありません。"));
- paintPartners(x);
+ paintPartners(x);selectTab(activeTab);
  if(!legacy){const status=$("rsaDiagStatus"),detail=$("rsaDiagDetail");if(status)status.textContent=labels[x.status]||"判定保留";if(detail)detail.textContent=(x.axis?x.axis.name+"｜":"")+x.reason;}
 }
 function schedule(){if(pending)return;pending=true;root.requestAnimationFrame(paint);}
@@ -169,14 +178,23 @@ function bind(){
  const host=$("analyzeBtn");if(!host)return;const panel=$("axisTop3Panel")||node("section",undefined,"at3panel");panel.id="axisTop3Panel";panel.replaceChildren();const title=node("h2","軸馬診断｜新・固定条件");const out=node("div");out.id="axisTop3Output";out.setAttribute("aria-live","polite");
  const confirm=node("label");const cb=node("input");cb.type="checkbox";cb.id="axisTop3Confirm";confirm.append(cb,D.createTextNode(" CSVと確定馬番の一致を全頭確認済み"));
  const age=node("label");const ac=node("input");ac.type="checkbox";ac.id="axisTop3Adult";age.append(ac,D.createTextNode(" 3歳以上のレース（CSVの年齢不足時のみ使用）"));
- const partnerHost=node("section");partnerHost.id="axisTop3Partners";partnerHost.setAttribute("aria-live","polite");
- panel.append(title,node("small","研究固定ルール｜3着内率50%以上を目指す。確率保証ではありません。"),out,confirm,age,node("small","PDIは検証用代理式。P10は同じ固定係数をJRAの正常な過去走・重複除外で再計算。正式記録は旧方式とは別です。"),partnerHost);
+ const partnerHost=node("section");partnerHost.id="axisTop3Partners";partnerHost.setAttribute("aria-live","polite");partnerHost.setAttribute("role","tabpanel");partnerHost.setAttribute("aria-labelledby","axisTop3Tab-partners");
+ const axisBody=node("section");axisBody.id="axisTop3AxisBody";axisBody.setAttribute("role","tabpanel");axisBody.setAttribute("aria-labelledby","axisTop3Tab-axis");axisBody.append(out,node("small","PDIは検証用代理式。P10は同じ固定係数をJRAの正常な過去走・重複除外で再計算。正式記録は旧方式とは別です。"));
+ const tabs=node("div",undefined,"at3tabs");tabs.id="axisTop3Tabs";tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","軸馬・相手馬診断");
+ for(const [k,label,target] of [["axis","軸馬","axisTop3AxisBody"],["partners","相手馬","axisTop3Partners"]]){
+  const b=node("button",label);b.type="button";b.id="axisTop3Tab-"+k;b.setAttribute("role","tab");b.setAttribute("aria-controls",target);
+  b.addEventListener("click",()=>selectTab(k));
+  b.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const next=e.key==="Home"?"axis":e.key==="End"?"partners":k==="axis"?"partners":"axis";selectTab(next);$("axisTop3Tab-"+next)?.focus();});
+  tabs.append(b);
+ }
+ const shared=node("div",undefined,"at3shared");shared.append(confirm,age);
+ panel.append(title,node("small","研究固定ルール｜3着内率50%以上を目指す。確率保証ではありません。"),tabs,shared,axisBody,partnerHost);selectTab(activeTab);
  const anchor=$("rsaAnalysisFeedback")||host;anchor.insertAdjacentElement("afterend",panel);
  const mode=$("axisTop3Mode")||node("button","旧Axis8・相手馬・展開・記録を比較表示");mode.textContent="旧Axis8・相手馬・展開・記録を比較表示";mode.type="button";mode.id="axisTop3Mode";panel.insertAdjacentElement("afterend",mode);
  mode.addEventListener("click",()=>{legacy=!legacy;mode.textContent=legacy?"新・固定条件に戻る":"旧Axis8・相手馬・展開・記録を比較表示";D.documentElement.dataset.axisTop3Mode=legacy?"legacy":"new";schedule();root.dispatchEvent(new root.CustomEvent("axis8-comparison-changed"));});
  for(const ev of ["input","change"])D.addEventListener(ev,e=>{const id=e.target?.id;if(inputs.has(id))clear();else if(["oddsPaste","axisTop3Confirm","axisTop3Adult"].includes(id))schedule()},true);
  D.addEventListener("click",e=>{const id=e.target?.id;if(id==="clearCsvBtn")clear();if(["applyOddsBtn","clearOddsBtn"].includes(id))schedule();
-  const btn=e.target?.closest?.("[data-rsa-diag]");if(!legacy&&btn){e.preventDefault();e.stopImmediatePropagation();const k=btn.dataset.rsaDiag;if(k==="axis"||k==="race")panel.scrollIntoView({block:"start"});else if(k==="partners")$("axisTop3Partners")?.scrollIntoView({block:"start"});else{const msg=$("rsaDiagNotice");if(msg)msg.textContent="展開・記録は旧方式比較で確認してください（新軸と別判定）。";}}},true);
+  const btn=e.target?.closest?.("[data-rsa-diag]");if(!legacy&&btn){e.preventDefault();e.stopImmediatePropagation();const k=btn.dataset.rsaDiag;if(k==="axis"||k==="race"){selectTab("axis");panel.scrollIntoView({block:"start"});}else if(k==="partners"){selectTab("partners");panel.scrollIntoView({block:"start"});}else{const msg=$("rsaDiagNotice");if(msg)msg.textContent="展開・記録は旧方式比較で確認してください（新軸と別判定）。";}}},true);
  root.addEventListener("rsa-analysis-start",clear);root.addEventListener("rsa-analysis-error",clear);root.addEventListener("rsa-analysis-complete",capture);
  for(const ev of ["m3-pure-ability-ready","finish600-ready","validated-queue-ready","position-risk-ready","axis8-comparison-changed","axis8-snapshot-changed","hidb-nongraded-snapshot-changed","pageshow"])root.addEventListener(ev,schedule);
  root.fetch("data/position_risk_runtime_v2.json",{cache:"force-cache"}).then(r=>{if(!r.ok)throw Error("HTTP");return r.json()}).then(m=>{model=m;schedule()}).catch(()=>{modelError="P10係数を読み込めません。再読込してください";schedule()});
