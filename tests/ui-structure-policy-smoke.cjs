@@ -20,6 +20,10 @@ const UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605
   await page.locator('#csvCard').waitFor({state:'visible',timeout:10000});
   await page.locator('#csvFile').waitFor({state:'visible',timeout:10000});
   assert.strictEqual(await page.locator('#csvCard').isVisible(),true,'initial CSV access');
+  await page.locator('#axisTop3Panel').waitFor({state:'visible',timeout:15000});
+  assert.deepEqual((await page.locator('#axisTop3Tabs [role=tab]').allTextContents()).map(x=>x.trim()),['軸馬','相手馬','展開隊列']);
+  await page.locator('#axisTop3Mode').click();
+  await page.waitForFunction(()=>document.documentElement.dataset.axisTop3Mode==='legacy');
   await page.locator('#fieldSize').fill('16');
   await page.locator('#grade').selectOption('G2');
   await page.waitForSelector('#axis8Primary',{state:'visible',timeout:15000});

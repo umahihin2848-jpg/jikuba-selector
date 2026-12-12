@@ -24,6 +24,21 @@ async function run(browser,{grade,bytes,field=12,venue='東京',distance=1800,da
  assert.equal(st.transition.status,'ready',JSON.stringify(st.transition));assert.equal(st.ability.rows.length,field);assert.equal(st.finish.length,field);assert(st.queue&&st.position);
  assert.equal(new Set(st.ability.rows.map(r=>r.abilityRank)).size,field);assert(st.ability.rows.every(r=>Number.isFinite(r.logit)&&Number.isFinite(r.index)&&Number.isFinite(r.top3)));assert(Math.abs(st.ability.rows.reduce((s,r)=>s+r.top3,0)-3)<1e-7);
  if(want)assert.equal(st.ability.activeModel,want,JSON.stringify(st.ability.abilityC));if(realCase)assert(st.ability.activeModel==='C'||st.ability.abilityC?.reason,'real fixture route must be explicit');if(st.ability.activeModel==='C')assert(st.ability.abilityC.coverage>0&&st.ability.abilityC.eloMatched>0);
+ // Exercise the new default screen with actual CSV/actual model outputs.
+ // A deliberately incomplete age column in the synthetic fixture may require attestation.
+ await page.waitForFunction(()=>window.RSAAxisTop3State?.build==='20261212r8'&&!/読込待ち|照合待ち|解析中/.test(window.RSAAxisTop3State?.reason||''),null,{timeout:15000});
+ const adult=page.locator('#axisTop3Adult');
+ if(await adult.isVisible())await adult.check();
+ await page.waitForFunction(()=>['pre','skip','hold'].includes(window.RSAAxisTop3State?.status),null,{timeout:15000});
+ const policy=await page.evaluate(()=>({state:window.RSAAxisTop3State,build:document.querySelector('#axisTop3Panel')?.dataset.build,compact:document.querySelector('#axisTop3Panel')?.dataset.compactSkip,visible:document.querySelector('#axisTop3Output')?.innerText,odds:document.querySelector('#oddsPaste')?.value}));
+ assert.equal(policy.build,'20261212r8');assert.equal(policy.odds,'');
+ assert(!/入力を確認|レース条件が解析時と異なります|今回のCSV・解析結果の照合待ち|今回のAbility・M3の計算結果の照合待ち/.test(policy.state.reason),'new axis input/snapshot mismatch '+JSON.stringify(policy));
+ if(policy.state.status==='pre'){
+  assert(policy.state.axis?.name);assert(policy.visible.includes(policy.state.axis.name));
+  for(const k of ['partners','formation','axis']){await page.locator('#axisTop3Tab-'+k).click();const target={axis:'#axisTop3AxisBody',partners:'#axisTop3Partners',formation:'#axisTop3Formation'}[k];assert(await page.locator(target).isVisible());}
+ }else if(policy.compact==='1'){assert.equal(policy.visible.trim(),'見送り');}
+ else assert(policy.state.status==='hold'&&/年齢|履歴列不足|過去レースID|矛盾|同点/.test(policy.state.reason),'unexpected hold '+JSON.stringify(policy));
+ console.log('NEW_AXIS_BROWSER '+JSON.stringify({kind,grade,status:policy.state.status,reason:policy.state.reason,compact:policy.compact,axis:policy.state.axis?.name,build:policy.build}));
  // Market input and the three ticket types exercise the actual live decision pipeline.
  await page.evaluate(n=>{const e=document.getElementById('oddsPaste');e.value=Array.from({length:n},(_,i)=>(i+1)+' '+(i+2)).join('\n');e.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('applyOddsBtn')?.click();},field);
  await page.waitForFunction(()=>window.DecisionShellV2State?.market?.complete&&window.ProductionDecisionPipelineV1State?.stages?.price?.marketComplete,null,{timeout:15000});
