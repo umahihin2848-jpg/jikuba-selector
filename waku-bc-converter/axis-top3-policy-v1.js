@@ -14,8 +14,19 @@ const head=x=>norm(x).replace(/[\s_]/g,"").toUpperCase();
 const isJRA=v=>venues.has(norm(v))||/^\d*[札函福新東中名京阪小]\d*[A-C]?$/.test(norm(v));
 const hold=(reason,axis=null)=>({status:"hold",reason,axis,version:VERSION});
 const juvenile=name=>/阪神ジュベナイルフィリーズ|阪神JF|朝日杯フューチュリティ|朝日杯FS|ホープフルS|ホープフルステークス|2歳/.test(norm(name).replace(/[\s・]/g,""));
+function canonicalMeta(m={}){
+ return {date:norm(m.date),venue:norm(m.venue),raceName:norm(m.raceName),grade:norm(m.grade).toUpperCase(),surface:surface(m.surface),distance:num(m.distance),fieldSize:num(m.fieldSize),going:norm(m.going)};
+}
 function scope(m){
- if(!m||!m.grade||!m.raceName||!m.venue||!finite(day(m.date))||!finite(num(m.distance))||!finite(num(m.fieldSize)))return {status:"hold",reason:"レース条件を入力してください"};
+ m=canonicalMeta(m||{});
+ const missing=[];
+ if(!finite(day(m.date)))missing.push(["raceDate","日付"]);
+ if(!m.venue)missing.push(["venue","競馬場"]);
+ if(!m.grade)missing.push(["grade","格（G1・G2・G3・OP・L・3勝）"]);
+ if(!m.surface)missing.push(["surface","芝・ダート"]);
+ if(!Number.isInteger(m.distance)||m.distance<=0)missing.push(["distance","距離"]);
+ if(!Number.isInteger(m.fieldSize)||m.fieldSize<=0)missing.push(["fieldSize","頭数"]);
+ if(missing.length)return {status:"hold",reason:"入力を確認："+missing.map(x=>x[1]).join("・"),missing:missing.map(x=>x[0])};
  const n=num(m.fieldSize);
  if(!venues.has(m.venue)||!Number.isInteger(n)||n<12||n>18||!surface(m.surface)||!Number.isInteger(num(m.distance))||num(m.distance)<=600||/障害|ジャンプ|J[・.\s-]*G(?:[123]|I{1,3})/i.test(norm(m.raceName))||(!graded.has(m.grade)&&!non.has(m.grade)))return {status:"skip",reason:"対象外：JRA平地・3勝以上・12〜18頭"};
  if(juvenile(m.raceName))return {status:"skip",reason:"2歳戦は固定条件の検証対象外（旧方式の参考分析を利用できます）"};
@@ -60,6 +71,7 @@ function parseOdds(text,rows){const raw=norm(text);if(!raw)return {status:"empty
  return {status:"ready",list};
 }
 function evaluate({meta,ability,finish,history,model,odds="",confirmed=false,adultConfirmed=false}){
+ meta=canonicalMeta(meta);
  const sc=scope(meta);if(sc.status!=="ok")return {...sc,version:VERSION};
  if(!ability?.ready||!finish?.ready||!Array.isArray(ability.rows)||!Array.isArray(finish.rows))return hold("Ability・M3の計算待ち");
  const expected=sc.kind==="graded"?"C":"v1";
@@ -114,19 +126,25 @@ function partners({verdict,meta,rows,odds,confirmed,core,predictor}){
   return result("evaluated","既存の馬連・ワイド選定式を新軸に適用（参考）",{axis:verdict.axis,axisCal:c[2],q:convert(p.policies.q.gate_adaptive_mean1),w:convert(p.policies.w.gate_fixed2),p2:p.axis.p2_research,p3:p.axis.p3_research,version:p.version});
  }catch(e){return result("hold","相手馬の計算エラー："+String(e?.message||e))}
 }
-const API=Object.freeze({VERSION,scope,parseHistory,pdi,p10Base,risk,parseOdds,evaluate,partners});
+const API=Object.freeze({VERSION,canonicalMeta,scope,parseHistory,pdi,p10Base,risk,parseOdds,evaluate,partners});
 root.RSAAxisTop3PolicyV1=API;if(typeof module!=="undefined"&&module.exports)module.exports=API;
 const D=root.document;if(!D)return;
-const $=id=>D.getElementById(id),v=id=>String($(id)?.value??""),meta=()=>({date:v("raceDate"),venue:v("venue"),raceName:v("raceName"),grade:v("grade"),surface:v("surface"),distance:v("distance"),fieldSize:v("fieldSize"),going:v("going")});
+const $=id=>D.getElementById(id),v=id=>String($(id)?.value??""),meta=()=>canonicalMeta({date:v("raceDate"),venue:v("venue"),raceName:v("raceName"),grade:v("grade"),surface:v("surface"),distance:v("distance"),fieldSize:v("fieldSize"),going:v("going")});
 const inputs=new Set(["raceDate","venue","raceName","grade","surface","distance","fieldSize","going","csvFile"]);
-let captured=null,token=0,model=null,modelError="",pending=false,last=null,history=null,legacy=false,activeTab="axis",stage="1",runInput=null,autoTimer=null,autoRevision=0;
-const key=m=>JSON.stringify(m);
+let captured=null,token=0,model=null,modelError="",pending=false,last=null,history=null,legacy=false,activeTab="axis",stage="1",runInput=null,autoTimer=null,autoRevision=0,capturePending=false;
+const key=m=>JSON.stringify(canonicalMeta(m));
+const sameMeta=(a,b)=>key(a)===key(b);
 function node(tag,txt,cls){const x=D.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x;}
-function clear(){stage="1";selectTab("axis");token++;captured=null;history=null;if($("axisTop3Confirm"))$("axisTop3Confirm").checked=false;if($("axisTop3Adult"))$("axisTop3Adult").checked=false;publish(hold("入力変更｜再解析してください"));schedule()}
+function clear(){stage="1";selectTab("axis");token++;capturePending=false;captured=null;history=null;if($("axisTop3Confirm"))$("axisTop3Confirm").checked=false;if($("axisTop3Adult"))$("axisTop3Adult").checked=false;publish(hold("入力変更｜再解析してください"));schedule()}
 function read(){const m=meta(),sc=scope(m);if(sc.status!=="ok")return {...sc,version:VERSION};
  const t=root.RSAAnalysisTransitionState,c=root.MobileAnalysisCoreState,a=root.M3PureAbilityState,f=root.Finish600State;
- if(!captured||captured.file!==$("csvFile")?.files?.[0]||captured.key!==key(m)||t?.status!=="ready"||captured.g!==t.generation||!c?.ready||c.generation!==t.generation||f?.generation!==t.generation||!a?.ready||!f?.ready||!(a.at>=t.startedWall&&f.at>=t.startedWall))return hold(t?.status==="running"?"解析中":"CSVを選択して解析してください");
- for(const k of ["date","venue","raceName","grade","surface","distance","fieldSize","going"])if(String(c.meta?.[k]??"")!==String(m[k]??""))return hold("レース条件不一致：再解析してください");
+ if(t?.status==="running")return hold("解析中");
+ if(t?.status==="error")return hold("解析エラー："+String(t.message||"CSVとレース条件を確認してください"));
+ if(t?.status!=="ready"||!c?.ready)return hold("CSVを選択して解析してください");
+ if(!sameMeta(c.meta,m))return {...hold("レース条件が解析時と異なります。再解析してください"),retry:true};
+ if(!captured||captured.file!==$("csvFile")?.files?.[0]||captured.key!==key(m)||captured.g!==t.generation)return {...hold("今回のCSV・解析結果の照合待ち"),retry:!capturePending};
+ if(c.generation!==t.generation||f?.generation!==t.generation||!a?.ready||!f?.ready||!(a.at>=t.startedWall&&f.at>=t.startedWall))return {...hold("今回のAbility・M3の計算結果の照合待ち"),retry:true};
+ if(!history&&!capturePending)return {...hold("位置取り履歴の読込待ち"),retry:true};
  if(modelError)return hold(modelError);
  return evaluate({meta:m,ability:a,finish:f,history,model,odds:v("oddsPaste"),confirmed:!!$("axisTop3Confirm")?.checked,adultConfirmed:!!$("axisTop3Adult")?.checked});
 }
@@ -189,6 +207,8 @@ function compactSkip(x){
 }
 function paint(){pending=false;if(!$("axisTop3Panel"))return;D.documentElement.dataset.axisTop3Mode=legacy?"legacy":"new";const panel=$("axisTop3Panel"),out=$("axisTop3Output"),anchor=$("rsaAnalysisFeedback")||$("analyzeBtn");if(anchor&&anchor.nextElementSibling!==panel){anchor.insertAdjacentElement("afterend",panel);panel.insertAdjacentElement("afterend",$("axisTop3Mode"));}let x;try{x=read()}catch(e){x=hold("軸判定の計算エラー："+String(e?.message||e));}publish(x);panel.hidden=legacy;out.replaceChildren();const skip=compactSkip(x);panel.dataset.compactSkip=skip?"1":"0";D.documentElement.dataset.axisTop3Skip=!legacy&&skip?"1":"0";
  const h=node("h3",skip?"見送り":labels[x.status]||"判定保留","at3verdict");h.dataset.status=skip?"skip":x.status;out.append(h);if(!skip)out.append(node("p",x.reason||""));
+ if(!skip&&x.missing?.length){const b=node("button","不足項目を入力");b.type="button";b.addEventListener("click",()=>{const setup=$("mpuSetup");if(setup)setup.open=true;const target=$(x.missing[0]);target?.scrollIntoView?.({block:"center"});target?.focus?.();});out.append(b);}
+ if(!skip&&x.retry){const b=node("button","再解析");b.type="button";b.addEventListener("click",()=>{cancelAuto();$("analyzeBtn")?.click();});out.append(b);}
  if(!skip&&x.reference){out.append(node("p","参考（正式軸ではありません）： "+x.reference.no+"番 "+x.reference.name+"｜Ability "+x.reference.ability+" 1位・M3 "+x.reference.mr+"位"));}
  if(!skip&&x.axis){out.append(node("h3",x.axis.no+"番 "+x.axis.name,"at3horse"));if(!$("axisTop3Confirm").checked)out.append(node("small","馬番はCSV出力順の仮番号。確定馬番との照合が必要です。"));
   if(x.checks){const list=node("div",undefined,"at3checks");for(const ch of x.checks){const line=node("div",undefined,"at3line");line.append(node("b",ch.label),node("span",ch.value),node("strong",ch.pass===null?"保留":ch.pass?"✓":"×",ch.pass===true?"at3pass":ch.pass===false?"at3fail":""));list.append(line);}out.append(list);}
@@ -199,23 +219,27 @@ function paint(){pending=false;if(!$("axisTop3Panel"))return;D.documentElement.d
  if(!legacy){const status=$("rsaDiagStatus"),detail=$("rsaDiagDetail");if(status)status.textContent=skip?"見送り":labels[x.status]||"判定保留";if(detail)detail.textContent=skip?"":(x.axis?x.axis.name+"｜":"")+x.reason;}
 }
 function schedule(){if(pending)return;pending=true;root.requestAnimationFrame(paint);}
-async function capture(){const t=root.RSAAnalysisTransitionState,file=$("csvFile")?.files?.[0],m=meta(),id=++token;captured=null;history=null;if(!file||t?.status!=="ready"||!runInput||runInput.file!==file||runInput.key!==key(m)||runInput.g!==t.generation){schedule();return;}
- captured={g:t.generation,key:key(m),file};schedule();
+async function capture(){const t=root.RSAAnalysisTransitionState,c=root.MobileAnalysisCoreState,file=$("csvFile")?.files?.[0],m=meta(),id=++token;captured=null;history=null;capturePending=false;
+ if(!file||t?.status!=="ready"||!c?.ready||c.generation!==t.generation||!sameMeta(c.meta,m)||!runInput||runInput.file!==file||runInput.key!==key(m)||runInput.g!==t.generation){schedule();return;}
+ captured={g:t.generation,key:key(m),file};capturePending=true;schedule();
  try{const C=root.ShapeCore,buf=root.RSATargetCsvCache?.arrayBuffer?await root.RSATargetCsvCache.arrayBuffer(file):await file.arrayBuffer();const z=C.rowsToObjects(C.parseCSV(C.decode(buf)));if(id!==token||file!==$("csvFile")?.files?.[0]||key(m)!==key(meta()))return;history=parseHistory(z.rows,z.headers,m);}
- catch(e){if(id===token)history={ok:false,reason:"位置取り履歴を読めません"};}finally{if(id===token)schedule()}
+ catch(e){if(id===token)history={ok:false,reason:"位置取り履歴を読めません"};}finally{if(id===token){capturePending=false;schedule()}}
 }
 function cancelAuto(){autoRevision++;if(autoTimer!==null){root.clearTimeout(autoTimer);autoTimer=null;}}
 function requestAuto(){
  cancelAuto();const rev=autoRevision,file=$("csvFile")?.files?.[0],m=meta();
- if(!file||scope(m).status!=="ok")return;
+ if(!file)return;
  const start=(attempt=0)=>{
-  autoTimer=null;if(rev!==autoRevision||file!==$("csvFile")?.files?.[0]||key(m)!==key(meta()))return;
+  autoTimer=null;if(rev!==autoRevision||file!==$("csvFile")?.files?.[0])return;
+  const current=meta(),sc=scope(current);
+  if(sc.status!=="ok"){if(sc.status==="hold"&&sc.missing?.length===1&&sc.missing[0]==="fieldSize"&&attempt<20)autoTimer=root.setTimeout(()=>start(attempt+1),250);return;}
+  if(key(m)!==key(current)&&!(scope(m).missing?.length===1&&scope(m).missing[0]==="fieldSize"))return;
   const t=root.RSAAnalysisTransitionState;
   if(t?.status==="running"||!root.MobileAnalysisControllerV1?.ready){
    if(attempt<120)autoTimer=root.setTimeout(()=>start(attempt+1),250);return;
   }
   // Use the existing button/controller path; no separate model or synthetic verdict.
-  const btn=$("analyzeBtn");if(btn&&!btn.disabled)btn.click();
+  const btn=$("analyzeBtn");if(btn&&!btn.disabled)btn.click();else if(attempt<120)autoTimer=root.setTimeout(()=>start(attempt+1),250);
  };
  autoTimer=root.setTimeout(start,180);
 }
@@ -247,7 +271,7 @@ function bind(){
  // Old navigation updates run on the same RAF; re-assert new labels without touching legacy screen/state.
  if(typeof root.MutationObserver==="function"){const obs=new root.MutationObserver(()=>{if(!legacy&&last){const s=$("rsaDiagStatus"),d=$("rsaDiagDetail");const skip=compactSkip(last),a=skip?"見送り":labels[last.status]||"判定保留",b=skip?"":(last.axis?last.axis.name+"｜":"")+last.reason;if(s&&s.textContent!==a)s.textContent=a;if(d&&d.textContent!==b)d.textContent=b;}});
  for(const id of ["rsaDiagStatus","rsaDiagDetail"]){const x=$(id);if(x)obs.observe(x,{childList:true,characterData:true,subtree:true});}}
- schedule();if(root.RSAAnalysisTransitionState?.status==="ready"){runInput={file:$("csvFile")?.files?.[0],key:key(meta()),g:root.RSAAnalysisTransitionState.generation};capture();}
+ schedule();if(root.RSAAnalysisTransitionState?.status==="ready"&&root.MobileAnalysisCoreState?.ready&&sameMeta(root.MobileAnalysisCoreState.meta,meta())){requestAuto();}
 }
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",bind,{once:true});else bind();
 })(typeof window!=="undefined"?window:globalThis);
