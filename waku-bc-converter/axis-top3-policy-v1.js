@@ -119,10 +119,10 @@ root.RSAAxisTop3PolicyV1=API;if(typeof module!=="undefined"&&module.exports)modu
 const D=root.document;if(!D)return;
 const $=id=>D.getElementById(id),v=id=>String($(id)?.value??""),meta=()=>({date:v("raceDate"),venue:v("venue"),raceName:v("raceName"),grade:v("grade"),surface:v("surface"),distance:v("distance"),fieldSize:v("fieldSize"),going:v("going")});
 const inputs=new Set(["raceDate","venue","raceName","grade","surface","distance","fieldSize","going","csvFile"]);
-let captured=null,token=0,model=null,modelError="",pending=false,last=null,history=null,legacy=false,activeTab="axis";
+let captured=null,token=0,model=null,modelError="",pending=false,last=null,history=null,legacy=false,activeTab="axis",stage="1",runInput=null,autoTimer=null,autoRevision=0;
 const key=m=>JSON.stringify(m);
 function node(tag,txt,cls){const x=D.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x;}
-function clear(){selectTab("axis");token++;captured=null;history=null;if($("axisTop3Confirm"))$("axisTop3Confirm").checked=false;if($("axisTop3Adult"))$("axisTop3Adult").checked=false;publish(hold("入力変更｜再解析してください"));schedule()}
+function clear(){stage="1";selectTab("axis");token++;captured=null;history=null;if($("axisTop3Confirm"))$("axisTop3Confirm").checked=false;if($("axisTop3Adult"))$("axisTop3Adult").checked=false;publish(hold("入力変更｜再解析してください"));schedule()}
 function read(){const m=meta(),sc=scope(m);if(sc.status!=="ok")return {...sc,version:VERSION};
  const t=root.RSAAnalysisTransitionState,c=root.MobileAnalysisCoreState,a=root.M3PureAbilityState,f=root.Finish600State;
  if(!captured||captured.file!==$("csvFile")?.files?.[0]||captured.key!==key(m)||t?.status!=="ready"||captured.g!==t.generation||!c?.ready||c.generation!==t.generation||f?.generation!==t.generation||!a?.ready||!f?.ready||!(a.at>=t.startedWall&&f.at>=t.startedWall))return hold(t?.status==="running"?"解析中":"CSVを選択して解析してください");
@@ -132,11 +132,13 @@ function read(){const m=meta(),sc=scope(m);if(sc.status!=="ok")return {...sc,ver
 }
 const labels={hold:"判定保留",skip:"見送り",pre:"軸候補（事前）",candidate:"軸候補確定"};
 function publish(x){last=x;root.RSAAxisTop3State={...x,at:Date.now(),generation:captured?.g??null,referenceOnly:true};}
+const tabKeys=["axis","partners","formation"],tabBodies={axis:"axisTop3AxisBody",partners:"axisTop3Partners",formation:"axisTop3Formation"};
 function selectTab(key){
- if(!["axis","partners"].includes(key))return;
+ if(!tabKeys.includes(key))return;
+ if($("axisTop3Panel")?.dataset.compactSkip==="1")key="axis";
  activeTab=key;
- for(const k of ["axis","partners"]){
-  const b=$("axisTop3Tab-"+k),p=$(k==="axis"?"axisTop3AxisBody":"axisTop3Partners"),selected=k===key;
+ for(const k of tabKeys){
+  const b=$("axisTop3Tab-"+k),p=$(tabBodies[k]),selected=k===key;
   if(b){b.setAttribute("aria-selected",String(selected));b.tabIndex=selected?0:-1;}
   if(p)p.hidden=!selected;
  }
@@ -157,22 +159,65 @@ function paintPartners(x){
  }
  host.append(node("small","既存係数・閾値は変更なし。新軸との組み合わせの過去検証は未実施。購入推奨・期待値保証ではありません。"));
 }
-function paint(){pending=false;if(!$("axisTop3Panel"))return;D.documentElement.dataset.axisTop3Mode=legacy?"legacy":"new";const panel=$("axisTop3Panel"),out=$("axisTop3Output"),anchor=$("rsaAnalysisFeedback")||$("analyzeBtn");if(anchor&&anchor.nextElementSibling!==panel){anchor.insertAdjacentElement("afterend",panel);panel.insertAdjacentElement("afterend",$("axisTop3Mode"));}let x;try{x=read()}catch(e){x=hold("軸判定の計算エラー："+String(e?.message||e));}publish(x);panel.hidden=legacy;out.replaceChildren();
- const h=node("h3",labels[x.status]||"判定保留","at3verdict");h.dataset.status=x.status;out.append(h,node("p",x.reason||""));
- if(x.reference){out.append(node("p","参考（正式軸ではありません）： "+x.reference.no+"番 "+x.reference.name+"｜Ability "+x.reference.ability+" 1位・M3 "+x.reference.mr+"位"));}
- if(x.axis){out.append(node("h3",x.axis.no+"番 "+x.axis.name,"at3horse"));if(!$("axisTop3Confirm").checked)out.append(node("small","馬番はCSV出力順の仮番号。確定馬番との照合が必要です。"));
+// The existing formation renderer consumes the current generation's queue only.
+function paintFormation(x){
+ const host=$("axisTop3Formation");if(!host)return;host.replaceChildren();host.append(node("h3","展開隊列"));
+ if(!["candidate","pre"].includes(x.status)){host.append(node("p","軸候補・隊列の計算待ち"));return;}
+ const api=root.RSAAxis8Core,t=root.RSAAnalysisTransitionState,c=root.MobileAnalysisCoreState,q=root.ValidatedQueueState,a=root.M3PureAbilityState;
+ if(!api?.formation||!api?.verticalFormation||!captured||!a?.ready||!Array.isArray(a.rows)){host.append(node("p","隊列モデルの読込待ち"));return;}
+ const roster=a.rows.map(h=>({no:String(h.no),name:h.name}));
+ const z=root.RSAAxisTop3PartnersState,selected=z?.status==="evaluated"&&z.generation===t?.generation&&z.axis?.no===x.axis.no?Array.from(new Set([...z.q,...z.w].map(h=>String(h.opp)))).map(no=>({no})):[];
+ let form;try{form=api.formation({ready:true,rows:roster,axis:{...x.axis,no:String(x.axis.no)}},selected,q,root.PositionRiskState,c,t,t?.startedWall);}catch(e){host.append(node("p","隊列計算を確認してください"));return;}
+ if(!form?.ready){host.append(node("p",form?.reason||"今回の隊列計算待ち"));return;}
+ host.append(node("small",($("axisTop3Confirm")?.checked?"":"仮馬番・参考｜")+"予測位置。進路や間隔は実測ではありません。"));
+ if(form.pace){const names=["強前傾","前傾","平均〜やや後傾","スロー"];host.append(node("p","RPCI "+names[form.pace.indexOf(Math.max(...form.pace))]+"｜先行圧 "+form.pressure));}
+ const bar=node("div",undefined,"at3stages");
+ for(const [k,label] of [["1","初角"],["3","3角"],["4","4角"]]){const b=node("button",label);b.type="button";b.setAttribute("aria-pressed",String(stage===k));b.addEventListener("click",()=>{stage=k;paintFormation(last)});bar.append(b);}host.append(bar);
+ let plot;try{
+  if(stage==="1")plot=api.verticalFormation(form);
+  else {const corners=api.cornerProjection(form,root.RaceCorner34V1,{...meta(),distance:num(meta().distance)});if(!corners?.ready){host.append(node("p",corners?.reason||"3・4角の予測待ち"));return;}plot=api.lateFormation({...form,corners},stage);}
+ }catch(e){host.append(node("p","隊列の表示を確認してください"));return;}
+ const graphic=node("div",undefined,"at3map");graphic.innerHTML=plot.svg;host.append(graphic);
+ if(plot.unknown?.length)host.append(node("small","位置未確定："+plot.unknown.map(h=>h.no+"番 "+h.name).join("、")));
+ const list=node("details"),title=node("summary","全頭の予測番手");list.append(title);
+ for(const h of plot.known||[]){const line=node("div",undefined,"at3partnerline");line.append(node("b",h.no+"番 "+h.name),node("span",Number.isFinite(h.rank)?h.rank.toFixed(1)+"番手":"未確定"));list.append(line);}host.append(list);
+ host.append(node("small","紫：軸候補／緑：確定した相手候補。オッズ未入力時も初角・3角・4角の参考予測を表示します。"));
+}
+function compactSkip(x){
+ // Keep correctable input/processing holds distinct from a completed non-selection.
+ return x.status==="skip"||x.status==="hold"&&root.RSAAnalysisTransitionState?.status==="ready"&&(/対象Ability未成立|上位順位が同点|必要な位置取り／PDI履歴が2走未満/.test(x.reason));
+}
+function paint(){pending=false;if(!$("axisTop3Panel"))return;D.documentElement.dataset.axisTop3Mode=legacy?"legacy":"new";const panel=$("axisTop3Panel"),out=$("axisTop3Output"),anchor=$("rsaAnalysisFeedback")||$("analyzeBtn");if(anchor&&anchor.nextElementSibling!==panel){anchor.insertAdjacentElement("afterend",panel);panel.insertAdjacentElement("afterend",$("axisTop3Mode"));}let x;try{x=read()}catch(e){x=hold("軸判定の計算エラー："+String(e?.message||e));}publish(x);panel.hidden=legacy;out.replaceChildren();const skip=compactSkip(x);panel.dataset.compactSkip=skip?"1":"0";D.documentElement.dataset.axisTop3Skip=!legacy&&skip?"1":"0";
+ const h=node("h3",skip?"見送り":labels[x.status]||"判定保留","at3verdict");h.dataset.status=skip?"skip":x.status;out.append(h);if(!skip)out.append(node("p",x.reason||""));
+ if(!skip&&x.reference){out.append(node("p","参考（正式軸ではありません）： "+x.reference.no+"番 "+x.reference.name+"｜Ability "+x.reference.ability+" 1位・M3 "+x.reference.mr+"位"));}
+ if(!skip&&x.axis){out.append(node("h3",x.axis.no+"番 "+x.axis.name,"at3horse"));if(!$("axisTop3Confirm").checked)out.append(node("small","馬番はCSV出力順の仮番号。確定馬番との照合が必要です。"));
   if(x.checks){const list=node("div",undefined,"at3checks");for(const ch of x.checks){const line=node("div",undefined,"at3line");line.append(node("b",ch.label),node("span",ch.value),node("strong",ch.pass===null?"保留":ch.pass?"✓":"×",ch.pass===true?"at3pass":ch.pass===false?"at3fail":""));list.append(line);}out.append(list);}
   else out.append(node("p","Ability "+x.axis.ar+"位｜M3 "+x.axis.mr+"位"));
  }
  if(x.status==="pre")out.append(node("small","オッズ入力後に6番人気以内を確認します。市場の較正確率による制限はありません。"));
- paintPartners(x);selectTab(activeTab);
- if(!legacy){const status=$("rsaDiagStatus"),detail=$("rsaDiagDetail");if(status)status.textContent=labels[x.status]||"判定保留";if(detail)detail.textContent=(x.axis?x.axis.name+"｜":"")+x.reason;}
+ paintPartners(x);paintFormation(x);selectTab(activeTab);
+ if(!legacy){const status=$("rsaDiagStatus"),detail=$("rsaDiagDetail");if(status)status.textContent=skip?"見送り":labels[x.status]||"判定保留";if(detail)detail.textContent=skip?"":(x.axis?x.axis.name+"｜":"")+x.reason;}
 }
 function schedule(){if(pending)return;pending=true;root.requestAnimationFrame(paint);}
-async function capture(){const t=root.RSAAnalysisTransitionState,file=$("csvFile")?.files?.[0],m=meta(),id=++token;captured=null;history=null;if(!file||t?.status!=="ready")return;
+async function capture(){const t=root.RSAAnalysisTransitionState,file=$("csvFile")?.files?.[0],m=meta(),id=++token;captured=null;history=null;if(!file||t?.status!=="ready"||!runInput||runInput.file!==file||runInput.key!==key(m)||runInput.g!==t.generation){schedule();return;}
  captured={g:t.generation,key:key(m),file};schedule();
  try{const C=root.ShapeCore,buf=root.RSATargetCsvCache?.arrayBuffer?await root.RSATargetCsvCache.arrayBuffer(file):await file.arrayBuffer();const z=C.rowsToObjects(C.parseCSV(C.decode(buf)));if(id!==token||file!==$("csvFile")?.files?.[0]||key(m)!==key(meta()))return;history=parseHistory(z.rows,z.headers,m);}
  catch(e){if(id===token)history={ok:false,reason:"位置取り履歴を読めません"};}finally{if(id===token)schedule()}
+}
+function cancelAuto(){autoRevision++;if(autoTimer!==null){root.clearTimeout(autoTimer);autoTimer=null;}}
+function requestAuto(){
+ cancelAuto();const rev=autoRevision,file=$("csvFile")?.files?.[0],m=meta();
+ if(!file||scope(m).status!=="ok")return;
+ const start=(attempt=0)=>{
+  autoTimer=null;if(rev!==autoRevision||file!==$("csvFile")?.files?.[0]||key(m)!==key(meta()))return;
+  const t=root.RSAAnalysisTransitionState;
+  if(t?.status==="running"||!root.MobileAnalysisControllerV1?.ready){
+   if(attempt<120)autoTimer=root.setTimeout(()=>start(attempt+1),250);return;
+  }
+  // Use the existing button/controller path; no separate model or synthetic verdict.
+  const btn=$("analyzeBtn");if(btn&&!btn.disabled)btn.click();
+ };
+ autoTimer=root.setTimeout(start,180);
 }
 function bind(){
  const host=$("analyzeBtn");if(!host)return;const panel=$("axisTop3Panel")||node("section",undefined,"at3panel");panel.id="axisTop3Panel";panel.replaceChildren();const title=node("h2","軸馬診断｜新・固定条件");const out=node("div");out.id="axisTop3Output";out.setAttribute("aria-live","polite");
@@ -180,28 +225,29 @@ function bind(){
  const age=node("label");const ac=node("input");ac.type="checkbox";ac.id="axisTop3Adult";age.append(ac,D.createTextNode(" 3歳以上のレース（CSVの年齢不足時のみ使用）"));
  const partnerHost=node("section");partnerHost.id="axisTop3Partners";partnerHost.setAttribute("aria-live","polite");partnerHost.setAttribute("role","tabpanel");partnerHost.setAttribute("aria-labelledby","axisTop3Tab-partners");
  const axisBody=node("section");axisBody.id="axisTop3AxisBody";axisBody.setAttribute("role","tabpanel");axisBody.setAttribute("aria-labelledby","axisTop3Tab-axis");axisBody.append(out,node("small","PDIは検証用代理式。P10は同じ固定係数をJRAの正常な過去走・重複除外で再計算。正式記録は旧方式とは別です。"));
- const tabs=node("div",undefined,"at3tabs");tabs.id="axisTop3Tabs";tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","軸馬・相手馬診断");
- for(const [k,label,target] of [["axis","軸馬","axisTop3AxisBody"],["partners","相手馬","axisTop3Partners"]]){
+ const formationHost=node("section");formationHost.id="axisTop3Formation";formationHost.setAttribute("role","tabpanel");formationHost.setAttribute("aria-labelledby","axisTop3Tab-formation");
+ const tabs=node("div",undefined,"at3tabs");tabs.id="axisTop3Tabs";tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","軸馬・相手馬・展開隊列診断");
+ for(const [k,label,target] of [["axis","軸馬","axisTop3AxisBody"],["partners","相手馬","axisTop3Partners"],["formation","展開隊列","axisTop3Formation"]]){
   const b=node("button",label);b.type="button";b.id="axisTop3Tab-"+k;b.setAttribute("role","tab");b.setAttribute("aria-controls",target);
   b.addEventListener("click",()=>selectTab(k));
-  b.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const next=e.key==="Home"?"axis":e.key==="End"?"partners":k==="axis"?"partners":"axis";selectTab(next);$("axisTop3Tab-"+next)?.focus();});
+  b.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const next=e.key==="Home"?tabKeys[0]:e.key==="End"?tabKeys.at(-1):tabKeys[(tabKeys.indexOf(k)+(e.key==="ArrowRight"?1:tabKeys.length-1))%tabKeys.length];selectTab(next);$("axisTop3Tab-"+next)?.focus();});
   tabs.append(b);
  }
  const shared=node("div",undefined,"at3shared");shared.append(confirm,age);
- panel.append(title,node("small","研究固定ルール｜3着内率50%以上を目指す。確率保証ではありません。"),tabs,shared,axisBody,partnerHost);selectTab(activeTab);
+ panel.append(title,node("small","研究固定ルール｜3着内率50%以上を目指す。確率保証ではありません。"),tabs,shared,axisBody,partnerHost,formationHost);selectTab(activeTab);
  const anchor=$("rsaAnalysisFeedback")||host;anchor.insertAdjacentElement("afterend",panel);
  const mode=$("axisTop3Mode")||node("button","旧Axis8・相手馬・展開・記録を比較表示");mode.textContent="旧Axis8・相手馬・展開・記録を比較表示";mode.type="button";mode.id="axisTop3Mode";panel.insertAdjacentElement("afterend",mode);
  mode.addEventListener("click",()=>{legacy=!legacy;mode.textContent=legacy?"新・固定条件に戻る":"旧Axis8・相手馬・展開・記録を比較表示";D.documentElement.dataset.axisTop3Mode=legacy?"legacy":"new";schedule();root.dispatchEvent(new root.CustomEvent("axis8-comparison-changed"));});
- for(const ev of ["input","change"])D.addEventListener(ev,e=>{const id=e.target?.id;if(inputs.has(id))clear();else if(["oddsPaste","axisTop3Confirm","axisTop3Adult"].includes(id))schedule()},true);
- D.addEventListener("click",e=>{const id=e.target?.id;if(id==="clearCsvBtn")clear();if(["applyOddsBtn","clearOddsBtn"].includes(id))schedule();
-  const btn=e.target?.closest?.("[data-rsa-diag]");if(!legacy&&btn){e.preventDefault();e.stopImmediatePropagation();const k=btn.dataset.rsaDiag;if(k==="axis"||k==="race"){selectTab("axis");panel.scrollIntoView({block:"start"});}else if(k==="partners"){selectTab("partners");panel.scrollIntoView({block:"start"});}else{const msg=$("rsaDiagNotice");if(msg)msg.textContent="展開・記録は旧方式比較で確認してください（新軸と別判定）。";}}},true);
- root.addEventListener("rsa-analysis-start",clear);root.addEventListener("rsa-analysis-error",clear);root.addEventListener("rsa-analysis-complete",capture);
- for(const ev of ["m3-pure-ability-ready","finish600-ready","validated-queue-ready","position-risk-ready","axis8-comparison-changed","axis8-snapshot-changed","hidb-nongraded-snapshot-changed","pageshow"])root.addEventListener(ev,schedule);
+ for(const ev of ["input","change"])D.addEventListener(ev,e=>{const id=e.target?.id;if(inputs.has(id)){clear();if(ev==="change")requestAuto();}else if(["oddsPaste","axisTop3Confirm","axisTop3Adult"].includes(id))schedule()},true);
+ D.addEventListener("click",e=>{const id=e.target?.id;if(id==="clearCsvBtn"){cancelAuto();clear();}if(["applyOddsBtn","clearOddsBtn"].includes(id))schedule();
+  const btn=e.target?.closest?.("[data-rsa-diag]");if(!legacy&&btn){e.preventDefault();e.stopImmediatePropagation();const k=btn.dataset.rsaDiag;if(k==="axis"||k==="race"){selectTab("axis");panel.scrollIntoView({block:"start"});}else if(k==="partners"||k==="formation"){selectTab(k);panel.scrollIntoView({block:"start"});}else{const msg=$("rsaDiagNotice");if(msg)msg.textContent="展開・記録は旧方式比較で確認してください（新軸と別判定）。";}}},true);
+ root.addEventListener("rsa-analysis-start",()=>{cancelAuto();clear();runInput={file:$("csvFile")?.files?.[0],key:key(meta()),g:root.RSAAnalysisTransitionState?.generation};});root.addEventListener("rsa-analysis-error",()=>{clear();runInput=null;});root.addEventListener("rsa-analysis-complete",capture);
+ for(const ev of ["m3-pure-ability-ready","finish600-ready","validated-queue-ready","position-risk-ready","axis8-comparison-changed","axis8-snapshot-changed","hidb-nongraded-snapshot-changed","race-corner34-ready","pageshow"])root.addEventListener(ev,schedule);
  root.fetch("data/position_risk_runtime_v2.json",{cache:"force-cache"}).then(r=>{if(!r.ok)throw Error("HTTP");return r.json()}).then(m=>{model=m;schedule()}).catch(()=>{modelError="P10係数を読み込めません。再読込してください";schedule()});
  // Old navigation updates run on the same RAF; re-assert new labels without touching legacy screen/state.
- if(typeof root.MutationObserver==="function"){const obs=new root.MutationObserver(()=>{if(!legacy&&last){const s=$("rsaDiagStatus"),d=$("rsaDiagDetail");const a=labels[last.status]||"判定保留",b=(last.axis?last.axis.name+"｜":"")+last.reason;if(s&&s.textContent!==a)s.textContent=a;if(d&&d.textContent!==b)d.textContent=b;}});
+ if(typeof root.MutationObserver==="function"){const obs=new root.MutationObserver(()=>{if(!legacy&&last){const s=$("rsaDiagStatus"),d=$("rsaDiagDetail");const skip=compactSkip(last),a=skip?"見送り":labels[last.status]||"判定保留",b=skip?"":(last.axis?last.axis.name+"｜":"")+last.reason;if(s&&s.textContent!==a)s.textContent=a;if(d&&d.textContent!==b)d.textContent=b;}});
  for(const id of ["rsaDiagStatus","rsaDiagDetail"]){const x=$(id);if(x)obs.observe(x,{childList:true,characterData:true,subtree:true});}}
- schedule();if(root.RSAAnalysisTransitionState?.status==="ready")capture();
+ schedule();if(root.RSAAnalysisTransitionState?.status==="ready"){runInput={file:$("csvFile")?.files?.[0],key:key(meta()),g:root.RSAAnalysisTransitionState.generation};capture();}
 }
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",bind,{once:true});else bind();
 })(typeof window!=="undefined"?window:globalThis);
