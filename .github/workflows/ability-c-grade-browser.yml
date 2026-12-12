@@ -28,4 +28,5 @@ jobs:
       - run: |
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/ability-c-http.log 2>&1 &
           sleep 2
+      - run: node tests/axis-top3-v2-policy.cjs
       - run: node tests/ability-c-grade-browser.cjs ${{ matrix.engine }}
