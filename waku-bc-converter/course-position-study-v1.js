@@ -75,7 +75,7 @@
   }).join('');
   body+='<p class="rscpsNote"><strong>今回の各馬の位置予測</strong>（既存モデルの数値を再掲。新しい位置確率は計算していません）</p>'+
    '<table class="rscpsTable"><thead><tr><th>馬</th><th>初位置予測</th><th>残600m差</th><th>M3</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-   '<p class="rscpsWarn">研究表示のみ。過去の3角→4角の移動幅と、今回の残600m地点の時間差は別の指標です。馬番はTARGET CSVの仮番号の可能性があります。Ability・M3・P10・軸/買い目・購入判定は変更しません。</p></div>';
+   '<p class="rscpsWarn"><a href="position-generalization-study-20261214.html" style="color:#9ccbdc">全国芝・ダートの位置取り研究（625R）</a><br>研究表示のみ。過去の3角→4角の移動幅と、今回の残600m地点の時間差は別の指標です。馬番はTARGET CSVの仮番号の可能性があります。Ability・M3・P10・軸/買い目・購入判定は変更しません。</p></div>';
   node.innerHTML='<summary>コース別・位置取り変化の研究｜初位置 → 残600m</summary>'+body;
   if(!old){c.host.appendChild(node);node.addEventListener('toggle',function(){opened=node.open;});}
  }
