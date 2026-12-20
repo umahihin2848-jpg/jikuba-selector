@@ -396,7 +396,7 @@ html body #axisTop3Panel .at3map svg{display:block;width:100%;height:auto;max-wi
 html body #axisTop3Panel .at3stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
 html body #axisTop3Panel .at3stages button{min-height:40px;background:#19364a;border:1px solid #456477;color:#b4c8d6}
 html body #axisTop3Panel .at3stages button[aria-pressed="true"]{background:#185c49;color:#eef5fa;border-color:#7bc7a5}
-html body #axisTop3Panel[data-compact-skip="1"] > :not(#axisTop3AxisBody),html body #axisTop3Panel[data-compact-skip="1"] #axisTop3AxisBody > :not(#axisTop3Output),html[data-axis-top3-skip="1"] body #axisTop3Mode,html[data-axis-top3-skip="1"] body #rsaDiagDetail,html[data-axis-top3-skip="1"] body #rsaDiagnosis nav,html[data-axis-top3-skip="1"] body #rsaAnalysisFeedback,html[data-axis-top3-skip="1"] body #rsaPurchaseAudit{display:none!important}
+html body #axisTop3Panel[data-compact-skip="1"] > :not(#axisTop3AxisBody),html body #axisTop3Panel[data-compact-skip="1"] #axisTop3AxisBody > :not(#axisTop3Output):not(#axisTop3Ranks),html[data-axis-top3-skip="1"] body #axisTop3Mode,html[data-axis-top3-skip="1"] body #rsaDiagDetail,html[data-axis-top3-skip="1"] body #rsaDiagnosis nav,html[data-axis-top3-skip="1"] body #rsaAnalysisFeedback,html[data-axis-top3-skip="1"] body #rsaPurchaseAudit{display:none!important}
 html body #axisTop3Panel[data-compact-skip="1"]{padding:26px 12px;text-align:center}
 html body #axisTop3Panel[data-compact-skip="1"] .at3verdict{font-size:30px;margin:0;color:#e3b68f}
 
@@ -406,6 +406,15 @@ html body #axisTop3Partners .at3ticket{border:1px solid #456477;background:#1936
 html body #axisTop3Partners .at3partnerline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;padding:9px 0;border-bottom:1px solid #456477;font-size:13px}
 html body #axisTop3Partners .at3partnerline:last-child{border-bottom:0}
 html body #axisTop3Partners .at3partnerline span{font-size:12px;color:#b4c8d6}
+html body #axisTop3Ranks[hidden]{display:none!important}
+html body #axisTop3Ranks{margin-top:16px;padding-top:12px;border-top:1px solid #456477;text-align:left}
+html body #axisTop3Ranks h3{font-size:17px;margin:0 0 5px}
+html body #axisTop3Ranks .at3ranktable{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;font-size:13px}
+html body #axisTop3Ranks .at3ranktable th,html body #axisTop3Ranks .at3ranktable td{padding:9px 4px;border-bottom:1px solid #456477;text-align:center}
+html body #axisTop3Ranks .at3ranktable th:first-child{width:48%;text-align:left;overflow-wrap:anywhere}
+html body #axisTop3Ranks .at3ranktable thead th{color:#b4c8d6;font-weight:600;font-size:12px}
+html body #axisTop3Ranks .at3ranktable tbody th{font-weight:600}
+html body #axisTop3Ranks .at3ranktable .at3ranktop{font-weight:800;color:#9ae3bd}
 </style>
-<script src="axis-top3-policy-20261212r13.js"></script>
+<script src="axis-top3-policy-20261221r14.js"></script>
 </body></html>
