@@ -1,0 +1,410 @@
+{
+  "audit": {
+    "archive_races": 973,
+    "scope_integrity": 12,
+    "accepted": 961,
+    "axis_archive": 271,
+    "axis_accepted": 266
+  },
+  "history_coverage": 0.8788321167883212,
+  "validation_model": {
+    "train_races": 446,
+    "train_horses": 6962,
+    "test_all_races": 292,
+    "test_scenario_brier": 0.24219427004860006,
+    "train_scenario_rate": 0.5896860986547086,
+    "test_constant_brier": 0.25128642447545146,
+    "scenario_interaction": [
+      -0.444428521259206,
+      -0.4144148497737413
+    ]
+  },
+  "final_model": {
+    "train_races": 738,
+    "train_horses": 11543,
+    "test_all_races": 151,
+    "test_scenario_brier": 0.22069106480525252,
+    "train_scenario_rate": 0.5691056910569106,
+    "test_constant_brier": 0.25797917161856154,
+    "scenario_interaction": [
+      -0.4628864811913535,
+      -0.40818748928900506
+    ]
+  },
+  "results": {
+    "2": {
+      "validation": {
+        "races": 85,
+        "horses": 1327,
+        "axis_events": 43,
+        "actual_hole_events": 13,
+        "rank": {
+          "hit": 14,
+          "hole": 3
+        },
+        "D": {
+          "nll": 2.0490603684460265,
+          "conditional_nll": 2.4457058564324337,
+          "hit": 12,
+          "hole": 4,
+          "mean_axis_probability": 0.2838049528336087
+        },
+        "E": {
+          "nll": 2.0482935334234003,
+          "conditional_nll": 2.4437058474875615,
+          "hit": 12,
+          "hole": 4,
+          "mean_axis_probability": 0.2835894412204196
+        },
+        "matched": {
+          "nll": 2.0483494508336,
+          "conditional_nll": 2.4438163819030736,
+          "hit": 12,
+          "hole": 4,
+          "mean_axis_probability": 0.28358944122041957
+        },
+        "E_minus_D": {
+          "delta": -0.0007668350226265999,
+          "CI95": [
+            -0.0024661212981311833,
+            0.0009178808002482369
+          ]
+        },
+        "E_minus_matched": {
+          "delta": -5.591741020024315e-05,
+          "CI95": [
+            -0.0005412439128901511,
+            0.0003880130532318183
+          ]
+        },
+        "mean_abs_scenario_axis_shift": 0.017192033878636312
+      },
+      "final": {
+        "races": 45,
+        "horses": 688,
+        "axis_events": 23,
+        "actual_hole_events": 8,
+        "rank": {
+          "hit": 5,
+          "hole": 1
+        },
+        "D": {
+          "nll": 2.069731192378506,
+          "conditional_nll": 2.4687871001238886,
+          "hit": 6,
+          "hole": 2,
+          "mean_axis_probability": 0.315545415246227
+        },
+        "E": {
+          "nll": 2.069945204260496,
+          "conditional_nll": 2.4663345548231974,
+          "hit": 6,
+          "hole": 2,
+          "mean_axis_probability": 0.3154537377041936
+        },
+        "matched": {
+          "nll": 2.070018311139675,
+          "conditional_nll": 2.4664775900215887,
+          "hit": 6,
+          "hole": 2,
+          "mean_axis_probability": 0.3154537377041935
+        },
+        "E_minus_D": {
+          "delta": 0.00021401188199038912,
+          "CI95": [
+            -0.0026680047484347155,
+            0.0029801086870459882
+          ]
+        },
+        "E_minus_matched": {
+          "delta": -7.310687917844295e-05,
+          "CI95": [
+            -0.0006158433786717562,
+            0.00041755964302415743
+          ]
+        },
+        "mean_abs_scenario_axis_shift": 0.017218387350301248
+      },
+      "2025": {
+        "races": 28,
+        "horses": 432,
+        "axis_events": 17,
+        "actual_hole_events": 4,
+        "rank": {
+          "hit": 5,
+          "hole": 1
+        },
+        "D": {
+          "nll": 2.307438344201568,
+          "conditional_nll": 2.3638912281233084,
+          "hit": 5,
+          "hole": 1,
+          "mean_axis_probability": 0.31115320955799447
+        },
+        "E": {
+          "nll": 2.3079891647626978,
+          "conditional_nll": 2.3625948072234384,
+          "hit": 5,
+          "hole": 1,
+          "mean_axis_probability": 0.310895730812945
+        },
+        "matched": {
+          "nll": 2.3081003878079147,
+          "conditional_nll": 2.3627779981214427,
+          "hit": 5,
+          "hole": 1,
+          "mean_axis_probability": 0.3108957308129449
+        },
+        "E_minus_D": {
+          "delta": 0.00055082056112978,
+          "CI95": [
+            -0.0030166766120539273,
+            0.0039483382313500875
+          ]
+        },
+        "E_minus_matched": {
+          "delta": -0.00011122304521695674,
+          "CI95": [
+            -0.000895552068233675,
+            0.0005726463840177742
+          ]
+        },
+        "mean_abs_scenario_axis_shift": 0.0179403866333994
+      },
+      "2026": {
+        "races": 17,
+        "horses": 256,
+        "axis_events": 6,
+        "actual_hole_events": 4,
+        "rank": {
+          "hit": 0,
+          "hole": 0
+        },
+        "D": {
+          "nll": 1.6782135305522865,
+          "conditional_nll": 2.765992070792199,
+          "hit": 1,
+          "hole": 1,
+          "mean_axis_probability": 0.32277963637978646
+        },
+        "E": {
+          "nll": 1.6778727987274589,
+          "conditional_nll": 2.760263839689179,
+          "hit": 1,
+          "hole": 1,
+          "mean_axis_probability": 0.3229610431721326
+        },
+        "matched": {
+          "nll": 1.6778831260390445,
+          "conditional_nll": 2.760293100405337,
+          "hit": 1,
+          "hole": 1,
+          "mean_axis_probability": 0.3229610431721325
+        },
+        "E_minus_D": {
+          "delta": -0.00034073182482743117,
+          "CI95": [
+            -0.005102608167340739,
+            0.0040625197013935185
+          ]
+        },
+        "E_minus_matched": {
+          "delta": -1.0327311585596711e-05,
+          "CI95": [
+            -0.0006288187191015886,
+            0.0006400338751459242
+          ]
+        },
+        "mean_abs_scenario_axis_shift": 0.01602921206049252
+      },
+      "gate": false
+    },
+    "3": {
+      "validation": {
+        "races": 85,
+        "horses": 1327,
+        "axis_events": 53,
+        "actual_hole_events": 30,
+        "rank": {
+          "hit": 13,
+          "hole": 6
+        },
+        "D": {
+          "nll": 3.316920831003518,
+          "conditional_nll": 4.085083363680863,
+          "hit": 18,
+          "hole": 7,
+          "mean_axis_probability": 0.40801886975412865
+        },
+        "E": {
+          "nll": 3.315707707631706,
+          "conditional_nll": 4.082218015467878,
+          "hit": 18,
+          "hole": 7,
+          "mean_axis_probability": 0.40770757278989517
+        },
+        "matched": {
+          "nll": 3.3156268852511865,
+          "conditional_nll": 4.082088394668932,
+          "hit": 18,
+          "hole": 7,
+          "mean_axis_probability": 0.4077075727898948
+        },
+        "E_minus_D": {
+          "delta": -0.0012131233718117515,
+          "CI95": [
+            -0.004083402876884395,
+            0.0015036916625709832
+          ]
+        },
+        "E_minus_matched": {
+          "delta": 8.082238051939311e-05,
+          "CI95": [
+            -0.0005651248571919632,
+            0.0007007818957911202
+          ]
+        },
+        "mean_abs_scenario_axis_shift": 0.015290240229190318
+      },
+      "final": {
+        "races": 45,
+        "horses": 688,
+        "axis_events": 29,
+        "actual_hole_events": 19,
+        "rank": {
+          "hit": 2,
+          "hole": 0
+        },
+        "D": {
+          "nll": 3.4347812360221157,
+          "conditional_nll": 4.144354188487986,
+          "hit": 8,
+          "hole": 3,
+          "mean_axis_probability": 0.44816377686143466
+        },
+        "E": {
+          "nll": 3.4347323682304647,
+          "conditional_nll": 4.142441949043978,
+          "hit": 7,
+          "hole": 2,
+          "mean_axis_probability": 0.44794634058907656
+        },
+        "matched": {
+          "nll": 3.435203271914709,
+          "conditional_nll": 4.143172661657457,
+          "hit": 7,
+          "hole": 2,
+          "mean_axis_probability": 0.4479463405890758
+        },
+        "E_minus_D": {
+          "delta": -4.886779165026815e-05,
+          "CI95": [
+            -0.005159642704869575,
+            0.004428103095738859
+          ]
+        },
+        "E_minus_matched": {
+          "delta": -0.00047090368424380636,
+          "CI95": [
+            -0.001842960637870231,
+            0.0006814550730918394
+          ]
+        },
+        "mean_abs_scenario_axis_shift": 0.0151336668498303
+      },
+      "2025": {
+        "races": 28,
+        "horses": 432,
+        "axis_events": 20,
+        "actual_hole_events": 12,
+        "rank": {
+          "hit": 2,
+          "hole": 0
+        },
+        "D": {
+          "nll": 3.637460334451987,
+          "conditional_nll": 3.9853621723871404,
+          "hit": 8,
+          "hole": 3,
+          "mean_axis_probability": 0.4423617486853266
+        },
+        "E": {
+          "nll": 3.641660313994057,
+          "conditional_nll": 3.9881043176681574,
+          "hit": 7,
+          "hole": 2,
+          "mean_axis_probability": 0.44193213818200855
+        },
+        "matched": {
+          "nll": 3.641253571885972,
+          "conditional_nll": 3.987534878716834,
+          "hit": 7,
+          "hole": 2,
+          "mean_axis_probability": 0.4419321381820075
+        },
+        "E_minus_D": {
+          "delta": 0.0041999795420699865,
+          "CI95": [
+            -3.412754173252298e-05,
+            0.008448783918309426
+          ]
+        },
+        "E_minus_matched": {
+          "delta": 0.00040674210808552824,
+          "CI95": [
+            -0.0010531497851558953,
+            0.0017212550487854766
+          ]
+        },
+        "mean_abs_scenario_axis_shift": 0.01573613699497055
+      },
+      "2026": {
+        "races": 17,
+        "horses": 256,
+        "axis_events": 9,
+        "actual_hole_events": 7,
+        "rank": {
+          "hit": 0,
+          "hole": 0
+        },
+        "D": {
+          "nll": 3.1009568386082087,
+          "conditional_nll": 4.4976697798231955,
+          "hit": 0,
+          "hole": 0,
+          "mean_axis_probability": 0.45772005856325987
+        },
+        "E": {
+          "nll": 3.093909869325725,
+          "conditional_nll": 4.48541446321247,
+          "hit": 0,
+          "hole": 0,
+          "mean_axis_probability": 0.4578520857301296
+        },
+        "matched": {
+          "nll": 3.095826307256159,
+          "conditional_nll": 4.489034401525506,
+          "hit": 0,
+          "hole": 0,
+          "mean_axis_probability": 0.4578520857301293
+        },
+        "E_minus_D": {
+          "delta": -0.007046969282483629,
+          "CI95": [
+            -0.017311843540861512,
+            0.0017556996818667355
+          ]
+        },
+        "E_minus_matched": {
+          "delta": -0.0019164379304332986,
+          "CI95": [
+            -0.004283531307304724,
+            -0.00010160748093471183
+          ]
+        },
+        "mean_abs_scenario_axis_shift": 0.014141363081364003
+      },
+      "gate": false
+    }
+  }
+}
