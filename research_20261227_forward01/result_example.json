@@ -1,0 +1,79 @@
+{
+  "race_id": "2027010506010111",
+  "date": "2027-01-05",
+  "status": "normal",
+  "horses": [
+    {
+      "horse_no": 1,
+      "horse_name": "合成馬01",
+      "finish": 1,
+      "popularity": 1
+    },
+    {
+      "horse_no": 2,
+      "horse_name": "合成馬02",
+      "finish": 4,
+      "popularity": 2
+    },
+    {
+      "horse_no": 3,
+      "horse_name": "合成馬03",
+      "finish": 5,
+      "popularity": 3
+    },
+    {
+      "horse_no": 4,
+      "horse_name": "合成馬04",
+      "finish": 6,
+      "popularity": 4
+    },
+    {
+      "horse_no": 5,
+      "horse_name": "合成馬05",
+      "finish": 7,
+      "popularity": 5
+    },
+    {
+      "horse_no": 6,
+      "horse_name": "合成馬06",
+      "finish": 8,
+      "popularity": 6
+    },
+    {
+      "horse_no": 7,
+      "horse_name": "合成馬07",
+      "finish": 2,
+      "popularity": 7
+    },
+    {
+      "horse_no": 8,
+      "horse_name": "合成馬08",
+      "finish": 9,
+      "popularity": 8
+    },
+    {
+      "horse_no": 9,
+      "horse_name": "合成馬09",
+      "finish": 3,
+      "popularity": 9
+    },
+    {
+      "horse_no": 10,
+      "horse_name": "合成馬10",
+      "finish": 10,
+      "popularity": 10
+    },
+    {
+      "horse_no": 11,
+      "horse_name": "合成馬11",
+      "finish": 11,
+      "popularity": 11
+    },
+    {
+      "horse_no": 12,
+      "horse_name": "合成馬12",
+      "finish": 12,
+      "popularity": 12
+    }
+  ]
+}

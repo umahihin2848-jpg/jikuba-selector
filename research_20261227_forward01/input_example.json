@@ -1,0 +1,173 @@
+{
+  "schema": "forward01-input-v1",
+  "race": {
+    "race_id": "2027010506010111",
+    "date": "2027-01-05",
+    "post_at": "2027-01-05T15:30:00+09:00",
+    "venue": "中山",
+    "surface": "芝",
+    "distance": 2000,
+    "grade": "G3",
+    "going": "良",
+    "field": 12,
+    "prior_rpci": 53.1
+  },
+  "axis": {
+    "horse_no": 1,
+    "app_show_prob": 0.6
+  },
+  "origin": {
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "captured_at": "2027-01-05T12:00:00+09:00",
+    "history_through": "2027-01-04",
+    "ability_version": "Ability C",
+    "m3_version": "P3-81",
+    "parity_audit_sha256": null
+  },
+  "horses": [
+    {
+      "horse_no": 1,
+      "horse_name": "合成馬01",
+      "rank": 1,
+      "m3Rank": 12,
+      "gap": 0.1,
+      "ability_hist_n": 4,
+      "front": 0.08333333333333333,
+      "front_n": 3,
+      "advance": -0.05,
+      "advance_n": 3
+    },
+    {
+      "horse_no": 2,
+      "horse_name": "合成馬02",
+      "rank": 2,
+      "m3Rank": 11,
+      "gap": 0.2,
+      "ability_hist_n": 4,
+      "front": 0.16666666666666666,
+      "front_n": 3,
+      "advance": -0.04,
+      "advance_n": 3
+    },
+    {
+      "horse_no": 3,
+      "horse_name": "合成馬03",
+      "rank": 3,
+      "m3Rank": 10,
+      "gap": 0.3,
+      "ability_hist_n": 4,
+      "front": 0.25,
+      "front_n": 3,
+      "advance": -0.03,
+      "advance_n": 3
+    },
+    {
+      "horse_no": 4,
+      "horse_name": "合成馬04",
+      "rank": 4,
+      "m3Rank": 9,
+      "gap": 0.4,
+      "ability_hist_n": 4,
+      "front": 0.3333333333333333,
+      "front_n": 3,
+      "advance": -0.02,
+      "advance_n": 3
+    },
+    {
+      "horse_no": 5,
+      "horse_name": "合成馬05",
+      "rank": 5,
+      "m3Rank": 8,
+      "gap": 0.5,
+      "ability_hist_n": 4,
+      "front": 0.4166666666666667,
+      "front_n": 3,
+      "advance": -0.01,
+      "advance_n": 3
+    },
+    {
+      "horse_no": 6,
+      "horse_name": "合成馬06",
+      "rank": 6,
+      "m3Rank": 7,
+      "gap": 0.6,
+      "ability_hist_n": 4,
+      "front": 0.5,
+      "front_n": 3,
+      "advance": 0.0,
+      "advance_n": 3
+    },
+    {
+      "horse_no": 7,
+      "horse_name": "合成馬07",
+      "rank": 7,
+      "m3Rank": 6,
+      "gap": 0.7,
+      "ability_hist_n": 4,
+      "front": 0.5833333333333334,
+      "front_n": 3,
+      "advance": 0.01,
+      "advance_n": 3
+    },
+    {
+      "horse_no": 8,
+      "horse_name": "合成馬08",
+      "rank": 8,
+      "m3Rank": 5,
+      "gap": 0.8,
+      "ability_hist_n": 4,
+      "front": 0.6666666666666666,
+      "front_n": 3,
+      "advance": 0.02,
+      "advance_n": 3
+    },
+    {
+      "horse_no": 9,
+      "horse_name": "合成馬09",
+      "rank": 9,
+      "m3Rank": 4,
+      "gap": 0.9,
+      "ability_hist_n": 4,
+      "front": 0.75,
+      "front_n": 3,
+      "advance": 0.03,
+      "advance_n": 3
+    },
+    {
+      "horse_no": 10,
+      "horse_name": "合成馬10",
+      "rank": 10,
+      "m3Rank": 3,
+      "gap": 1.0,
+      "ability_hist_n": 4,
+      "front": 0.8333333333333334,
+      "front_n": 3,
+      "advance": 0.04,
+      "advance_n": 3
+    },
+    {
+      "horse_no": 11,
+      "horse_name": "合成馬11",
+      "rank": 11,
+      "m3Rank": 2,
+      "gap": 1.1,
+      "ability_hist_n": 4,
+      "front": 0.9166666666666666,
+      "front_n": 3,
+      "advance": 0.05,
+      "advance_n": 3
+    },
+    {
+      "horse_no": 12,
+      "horse_name": "合成馬12",
+      "rank": 12,
+      "m3Rank": 1,
+      "gap": 1.2,
+      "ability_hist_n": 4,
+      "front": 1.0,
+      "front_n": 3,
+      "advance": 0.06,
+      "advance_n": 3
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "historical_only": true,
+  "model_sha256": "c33c3fb4826dd85dab5722f7dbdbf1d1a56bcaf019a6321cf3addc1c294b45bd",
+  "training": {
+    "start": 2023,
+    "end": 2024,
+    "races": 193,
+    "horses": 3027,
+    "scenario_rate": 0.5181347150259067
+  },
+  "join_audit": {
+    "archive_races": 344,
+    "accepted": 344
+  },
+  "replay_all_races": 151,
+  "replay_fixed": 45,
+  "axis_events": 29,
+  "hole_events": 19,
+  "hole_n": 23,
+  "max_prior_model_triple_probability_diff": 0.0,
+  "max_scenario_classifier_diff": 0.0,
+  "max_input_replay_conditional_diff": 0.0,
+  "max_matched_marginal_diff": 3.7994062648642746e-14,
+  "scenario_brier": 0.2411919006026172,
+  "mean_abs_axis_scenario_shift": 0.005550426568547054,
+  "models": {
+    "B1": {
+      "cand_hole": 6,
+      "cand_partner": 27,
+      "form_hit": 3,
+      "form_hole": 1,
+      "pair_hit": 3,
+      "pair_hole": 1,
+      "union_hole": 8,
+      "cond_nll": 4.2253729096371355,
+      "axis_nll": 3.473347495963424
+    },
+    "B2": {
+      "cand_hole": 6,
+      "cand_partner": 29,
+      "form_hit": 5,
+      "form_hole": 2,
+      "pair_hit": 4,
+      "pair_hole": 1,
+      "union_hole": 7,
+      "cond_nll": 4.228020256719956,
+      "axis_nll": 3.4623565391838707
+    },
+    "C": {
+      "cand_hole": 6,
+      "cand_partner": 29,
+      "form_hit": 5,
+      "form_hole": 2,
+      "pair_hit": 5,
+      "pair_hole": 2,
+      "union_hole": 6,
+      "cond_nll": 4.178816868601064,
+      "axis_nll": 3.4322354963205512
+    },
+    "D": {
+      "cand_hole": 6,
+      "cand_partner": 27,
+      "form_hit": 4,
+      "form_hole": 2,
+      "pair_hit": 5,
+      "pair_hole": 2,
+      "union_hole": 6,
+      "cond_nll": 4.16758956614114,
+      "axis_nll": 3.4248521116800252
+    },
+    "E": {
+      "cand_hole": 6,
+      "cand_partner": 29,
+      "form_hit": 5,
+      "form_hole": 2,
+      "pair_hit": 5,
+      "pair_hole": 2,
+      "union_hole": 6,
+      "cond_nll": 4.178442574517348,
+      "axis_nll": 3.4322120676334413
+    },
+    "M": {
+      "cand_hole": 6,
+      "cand_partner": 29,
+      "form_hit": 5,
+      "form_hole": 2,
+      "pair_hit": 5,
+      "pair_hole": 2,
+      "union_hole": 6,
+      "cond_nll": 4.178525862945964,
+      "axis_nll": 3.432265742398549
+    }
+  },
+  "prospective_races": 0,
+  "production_gate": false
+}
