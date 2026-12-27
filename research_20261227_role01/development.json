@@ -1,0 +1,92 @@
+{
+  "historical_development_only": true,
+  "2025_26_scored": 0,
+  "training_2023": {
+    "races": 91,
+    "horses": 1420,
+    "start": 2023,
+    "end": 2023,
+    "show_horses": 273,
+    "hole_show_horses": 87,
+    "constant_hole_rate": 0.31868131868131866
+  },
+  "validation_2024": {
+    "races": 82,
+    "show_horses": 246,
+    "hole_show_horses": 88,
+    "head": {
+      "brier": 0.2159538696852058,
+      "logloss": 0.6336633293367834
+    },
+    "constant": {
+      "brier": 0.23128171747844758,
+      "logloss": 0.6555372875089874
+    },
+    "fixed": {
+      "races": 27,
+      "excluded": 0,
+      "axis_events": 16,
+      "hole_events": 8,
+      "hole_n": 10,
+      "models": {
+        "Q": {
+          "cand_hole": 5,
+          "cand_partner": 20,
+          "form_hit": 5,
+          "form_hole": 4,
+          "mean_formation_mass_Q": 0.2307880313750052
+        },
+        "XA": {
+          "cand_hole": 5,
+          "cand_partner": 19,
+          "form_hit": 5,
+          "form_hole": 4,
+          "mean_formation_mass_Q": 0.21519556831221023
+        },
+        "A3": {
+          "cand_hole": 4,
+          "cand_partner": 18,
+          "form_hit": 4,
+          "form_hole": 3,
+          "mean_formation_mass_Q": 0.22135000097353702
+        },
+        "R3": {
+          "cand_hole": 5,
+          "cand_partner": 19,
+          "form_hit": 4,
+          "form_hole": 3,
+          "mean_formation_mass_Q": 0.2044131543816857
+        }
+      },
+      "contrasts": {
+        "Q": {
+          "delta": 0.0,
+          "CI": [
+            -0.2727272727272727,
+            0.2727272727272727
+          ]
+        },
+        "A3": {
+          "delta": 0.1,
+          "CI": [
+            0.0,
+            0.2727272727272727
+          ]
+        }
+      },
+      "sample_floor_met": false
+    }
+  },
+  "final_training": {
+    "races": 173,
+    "horses": 2717,
+    "start": 2023,
+    "end": 2024,
+    "show_horses": 519,
+    "hole_show_horses": 175,
+    "constant_hole_rate": 0.3371868978805395
+  },
+  "freeze_sha256": "142e15ca07ec3d4d38c547c6f99da50694fcd53790faa6a32f62a1702c46beeb",
+  "production_gate": false,
+  "certified_prospective_races": 0
+}

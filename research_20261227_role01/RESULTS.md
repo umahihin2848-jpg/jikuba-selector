@@ -1,0 +1,12 @@
+# ROLE01 — development result; HOLD
+Same 4-element matched source as FUSION01 (307R historical intersection, 2016 baseline through 2026/10/04). No new complete later cards in current attachments/title search. 2023 fit 91R/1420 runners, actual top3 273 including 87 final 6+; 2024 OOT development 82R/246 actual top3 including 88 final 6+. Final freeze 2023–24 173R/2717 runners, 519 actual top3/175 holes. 2025–26 role predictions evaluated **0 races** by deliberate policy; base preparation still joins the existing source and computes existing LCI, not new independent evidence. 
+Role head evaluated solely among actual top3, target final 6+ (not actual ability or estimated unconditional success): constant 2023 rate vs new head Brier .231282→.215954 (6.63% lower), logloss .655537→.633663 (3.34% lower). No comparison to known pre-start odds or current market model; not proof of hole detection or calibrated joint probability.
+Historical fixed axis 27R / 16 axis show / 8 hole events / 10 true hole partners / 32 true partners; old final-market proxy axis, not genuine pre-start app. Every method 4 candidates and six formations.
+|model|hole candidates /10|all true partners /32|formation hits|hole formation hits|mean Q formation probability mass|
+|---|---:|---:|---:|---:|---:|
+|Q|5|20|5|4|.230788|
+|XA|5|19|5|4|.215196|
+|A3|4|18|4|3|.221350|
+|R3|5|19|4|3|.204413|
+R3−Q hole capture 0pt, 97.5% paired date-block CI [−27.27,+27.27]pt; R3−A3 +10pt CI [0,+27.27]pt. Not significant; reduced complete formation count and mass vs Q. Main role decision hypothesis unproven, guard fails; fewer than 50 actual axis hits / 30 hole events. This historical development outcome cannot be treated as independent because 2024 was already used in prior work; do not repeatedly tune the slot count, threshold, model or weight. Freeze regardless of diagnostics as prespecified for research-only forward comparison.
+Model SHA-256 142e15ca07ec3d4d38c547c6f99da50694fcd53790faa6a32f62a1702c46beeb; tests 4 pass (unchanged top3, 4 candidates/no axis, proxy bounds, exact probability normalization and 6 formations; synthetic snapshot settlement, tamper/replay, result invalid rank, future outcome-field rejection and cutoff). No production release, automatic app export, live ordinary LCI input parity, trusted timestamp, ROI or new prospective records. User must supply full additional TARGET sheets and pre-start exports; prospective records should start 2027 and be externally timestamped. Existing FORWARD01/FUSION01 and main unchanged.
