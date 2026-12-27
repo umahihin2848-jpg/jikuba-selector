@@ -1,0 +1,3157 @@
+{
+  "audit": {
+    "archive_races": 973,
+    "scope_integrity": 12,
+    "accepted": 961,
+    "axis_archive": 271,
+    "axis_accepted": 266
+  },
+  "q_model_sha256": "142e15ca07ec3d4d38c547c6f99da50694fcd53790faa6a32f62a1702c46beeb",
+  "long": {
+    "source_axis_races": 266,
+    "excluded": {},
+    "all": {
+      "races": 266,
+      "axis": {
+        "1": 87,
+        "2": 52,
+        "3": 37
+      },
+      "show_events": 176,
+      "companion_n": {
+        "0": 41,
+        "1": 99,
+        "2": 36
+      },
+      "by_axis_finish": {
+        "1": {
+          "races": 87,
+          "win": 87,
+          "place": 87,
+          "frame": 44,
+          "quinella": 35,
+          "wide": 67,
+          "exacta": 35,
+          "trio": 16,
+          "trifecta": 8
+        },
+        "2": {
+          "races": 52,
+          "win": 0,
+          "place": 52,
+          "frame": 29,
+          "quinella": 23,
+          "wide": 37,
+          "exacta": 0,
+          "trio": 11,
+          "trifecta": 0
+        },
+        "3": {
+          "races": 37,
+          "win": 0,
+          "place": 37,
+          "frame": 1,
+          "quinella": 0,
+          "wide": 31,
+          "exacta": 0,
+          "trio": 9,
+          "trifecta": 0
+        }
+      },
+      "tickets": {
+        "win": {
+          "hit": 87,
+          "hit_rate": 0.32706766917293234,
+          "roi": 0.8135338345864661,
+          "trim3_roi": 0.7749049429657794,
+          "max_losing_run": 14,
+          "mean_points": 1.0
+        },
+        "place": {
+          "hit": 176,
+          "hit_rate": 0.6616541353383458,
+          "roi": 0.8699248120300752,
+          "trim3_roi": 0.8570342205323193,
+          "max_losing_run": 4,
+          "mean_points": 1.0
+        },
+        "frame": {
+          "hit": 77,
+          "hit_rate": 0.2894736842105263,
+          "roi": 0.8254699248120302,
+          "trim3_roi": 0.7329847908745244,
+          "max_losing_run": 14,
+          "mean_points": 3.5488721804511276
+        },
+        "quinella": {
+          "hit": 58,
+          "hit_rate": 0.21804511278195488,
+          "roi": 0.7609022556390979,
+          "trim3_roi": 0.6006653992395437,
+          "max_losing_run": 15,
+          "mean_points": 4.0
+        },
+        "wide": {
+          "hit": 135,
+          "hit_rate": 0.5075187969924813,
+          "roi": 0.8905075187969925,
+          "trim3_roi": 0.790019011406844,
+          "max_losing_run": 7,
+          "mean_points": 4.0
+        },
+        "exacta": {
+          "hit": 35,
+          "hit_rate": 0.13157894736842105,
+          "roi": 0.6853383458646617,
+          "trim3_roi": 0.5257604562737643,
+          "max_losing_run": 20,
+          "mean_points": 4.0
+        },
+        "trio": {
+          "hit": 36,
+          "hit_rate": 0.13533834586466165,
+          "roi": 0.9374060150375939,
+          "trim3_roi": 0.5849176172370087,
+          "max_losing_run": 24,
+          "mean_points": 6.0
+        },
+        "trifecta": {
+          "hit": 8,
+          "hit_rate": 0.03007518796992481,
+          "roi": 0.6710526315789473,
+          "trim3_roi": 0.1708491761723701,
+          "max_losing_run": 97,
+          "mean_points": 6.0
+        }
+      }
+    },
+    "periods": {
+      "2016_21": {
+        "races": 136,
+        "axis": {
+          "1": 49,
+          "2": 24,
+          "3": 21
+        },
+        "show_events": 94,
+        "companion_n": {
+          "0": 30,
+          "1": 42,
+          "2": 22
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 49,
+            "win": 49,
+            "place": 49,
+            "frame": 25,
+            "quinella": 19,
+            "wide": 32,
+            "exacta": 19,
+            "trio": 8,
+            "trifecta": 1
+          },
+          "2": {
+            "races": 24,
+            "win": 0,
+            "place": 24,
+            "frame": 14,
+            "quinella": 12,
+            "wide": 16,
+            "exacta": 0,
+            "trio": 8,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 21,
+            "win": 0,
+            "place": 21,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 16,
+            "exacta": 0,
+            "trio": 6,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 49,
+            "hit_rate": 0.3602941176470588,
+            "roi": 0.8838235294117647,
+            "trim3_roi": 0.8105263157894737,
+            "max_losing_run": 7,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 94,
+            "hit_rate": 0.6911764705882353,
+            "roi": 0.9029411764705881,
+            "trim3_roi": 0.8789473684210526,
+            "max_losing_run": 4,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 39,
+            "hit_rate": 0.2867647058823529,
+            "roi": 0.9318014705882354,
+            "trim3_roi": 0.7513157894736843,
+            "max_losing_run": 14,
+            "mean_points": 3.4705882352941178
+          },
+          "quinella": {
+            "hit": 31,
+            "hit_rate": 0.22794117647058823,
+            "roi": 0.817279411764706,
+            "trim3_roi": 0.6359022556390977,
+            "max_losing_run": 15,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 64,
+            "hit_rate": 0.47058823529411764,
+            "roi": 0.8746323529411765,
+            "trim3_roi": 0.7396616541353384,
+            "max_losing_run": 7,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 19,
+            "hit_rate": 0.13970588235294118,
+            "roi": 0.7481617647058824,
+            "trim3_roi": 0.5156015037593985,
+            "max_losing_run": 19,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 22,
+            "hit_rate": 0.16176470588235295,
+            "roi": 1.3111519607843136,
+            "trim3_roi": 0.6590225563909774,
+            "max_losing_run": 15,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 1,
+            "hit_rate": 0.007352941176470588,
+            "roi": 0.4556372549019608,
+            "trim3_roi": 0.0,
+            "max_losing_run": 97,
+            "mean_points": 6.0
+          }
+        }
+      },
+      "2022_24": {
+        "races": 85,
+        "axis": {
+          "1": 28,
+          "2": 15,
+          "3": 10
+        },
+        "show_events": 53,
+        "companion_n": {
+          "0": 7,
+          "1": 35,
+          "2": 11
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 28,
+            "win": 28,
+            "place": 28,
+            "frame": 14,
+            "quinella": 12,
+            "wide": 26,
+            "exacta": 12,
+            "trio": 7,
+            "trifecta": 6
+          },
+          "2": {
+            "races": 15,
+            "win": 0,
+            "place": 15,
+            "frame": 9,
+            "quinella": 7,
+            "wide": 11,
+            "exacta": 0,
+            "trio": 1,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 10,
+            "win": 0,
+            "place": 10,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 9,
+            "exacta": 0,
+            "trio": 3,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 28,
+            "hit_rate": 0.32941176470588235,
+            "roi": 0.7823529411764706,
+            "trim3_roi": 0.6768292682926829,
+            "max_losing_run": 8,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 53,
+            "hit_rate": 0.6235294117647059,
+            "roi": 0.8117647058823529,
+            "trim3_roi": 0.7804878048780488,
+            "max_losing_run": 3,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 25,
+            "hit_rate": 0.29411764705882354,
+            "roi": 0.6662745098039217,
+            "trim3_roi": 0.47754065040650406,
+            "max_losing_run": 10,
+            "mean_points": 3.6470588235294117
+          },
+          "quinella": {
+            "hit": 19,
+            "hit_rate": 0.2235294117647059,
+            "roi": 0.6561764705882354,
+            "trim3_roi": 0.3503048780487805,
+            "max_losing_run": 12,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 46,
+            "hit_rate": 0.5411764705882353,
+            "roi": 0.9370588235294116,
+            "trim3_roi": 0.6893292682926829,
+            "max_losing_run": 4,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 12,
+            "hit_rate": 0.1411764705882353,
+            "roi": 0.6994117647058823,
+            "trim3_roi": 0.32439024390243903,
+            "max_losing_run": 20,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 11,
+            "hit_rate": 0.12941176470588237,
+            "roi": 0.554313725490196,
+            "trim3_roi": 0.25711382113821135,
+            "max_losing_run": 24,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 6,
+            "hit_rate": 0.07058823529411765,
+            "roi": 1.2427450980392156,
+            "trim3_roi": 0.21707317073170732,
+            "max_losing_run": 27,
+            "mean_points": 6.0
+          }
+        }
+      },
+      "2025_26": {
+        "races": 45,
+        "axis": {
+          "1": 10,
+          "2": 13,
+          "3": 6
+        },
+        "show_events": 29,
+        "companion_n": {
+          "0": 4,
+          "1": 22,
+          "2": 3
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 10,
+            "win": 10,
+            "place": 10,
+            "frame": 5,
+            "quinella": 4,
+            "wide": 9,
+            "exacta": 4,
+            "trio": 1,
+            "trifecta": 1
+          },
+          "2": {
+            "races": 13,
+            "win": 0,
+            "place": 13,
+            "frame": 6,
+            "quinella": 4,
+            "wide": 10,
+            "exacta": 0,
+            "trio": 2,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 6,
+            "win": 0,
+            "place": 6,
+            "frame": 1,
+            "quinella": 0,
+            "wide": 6,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 10,
+            "hit_rate": 0.2222222222222222,
+            "roi": 0.66,
+            "trim3_roi": 0.4452380952380952,
+            "max_losing_run": 14,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 29,
+            "hit_rate": 0.6444444444444445,
+            "roi": 0.8799999999999999,
+            "trim3_roi": 0.8190476190476191,
+            "max_losing_run": 4,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 13,
+            "hit_rate": 0.28888888888888886,
+            "roi": 0.8048148148148149,
+            "trim3_roi": 0.522420634920635,
+            "max_losing_run": 14,
+            "mean_points": 3.6
+          },
+          "quinella": {
+            "hit": 8,
+            "hit_rate": 0.17777777777777778,
+            "roi": 0.7883333333333333,
+            "trim3_roi": 0.21428571428571427,
+            "max_losing_run": 15,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 25,
+            "hit_rate": 0.5555555555555556,
+            "roi": 0.8505555555555555,
+            "trim3_roi": 0.6077380952380952,
+            "max_losing_run": 5,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 4,
+            "hit_rate": 0.08888888888888889,
+            "roi": 0.4688888888888889,
+            "trim3_roi": 0.08273809523809524,
+            "max_losing_run": 15,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 3,
+            "hit_rate": 0.06666666666666667,
+            "roi": 0.5314814814814814,
+            "trim3_roi": 0.0,
+            "max_losing_run": 21,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 1,
+            "hit_rate": 0.022222222222222223,
+            "roi": 0.24222222222222223,
+            "trim3_roi": 0.0,
+            "max_losing_run": 31,
+            "mean_points": 6.0
+          }
+        }
+      }
+    },
+    "years": {
+      "2016": {
+        "races": 18,
+        "axis": {
+          "1": 9,
+          "2": 3,
+          "3": 0
+        },
+        "show_events": 12,
+        "companion_n": {
+          "0": 8,
+          "1": 2,
+          "2": 2
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 9,
+            "win": 9,
+            "place": 9,
+            "frame": 1,
+            "quinella": 0,
+            "wide": 2,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          },
+          "2": {
+            "races": 3,
+            "win": 0,
+            "place": 3,
+            "frame": 2,
+            "quinella": 2,
+            "wide": 2,
+            "exacta": 0,
+            "trio": 2,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 0,
+            "win": 0,
+            "place": 0,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 0,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 9,
+            "hit_rate": 0.5,
+            "roi": 1.3166666666666667,
+            "trim3_roi": 0.7533333333333333,
+            "max_losing_run": 3,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 12,
+            "hit_rate": 0.6666666666666666,
+            "roi": 0.8722222222222222,
+            "trim3_roi": 0.6866666666666668,
+            "max_losing_run": 2,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 3,
+            "hit_rate": 0.16666666666666666,
+            "roi": 0.3736111111111111,
+            "trim3_roi": 0.0,
+            "max_losing_run": 14,
+            "mean_points": 3.4444444444444446
+          },
+          "quinella": {
+            "hit": 2,
+            "hit_rate": 0.1111111111111111,
+            "roi": 0.30416666666666664,
+            "trim3_roi": 0.0,
+            "max_losing_run": 14,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 4,
+            "hit_rate": 0.2222222222222222,
+            "roi": 0.3138888888888889,
+            "trim3_roi": 0.02333333333333333,
+            "max_losing_run": 7,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 0,
+            "hit_rate": 0.0,
+            "roi": 0.0,
+            "trim3_roi": 0.0,
+            "max_losing_run": 18,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 2,
+            "hit_rate": 0.1111111111111111,
+            "roi": 0.5287037037037037,
+            "trim3_roi": 0.0,
+            "max_losing_run": 14,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 0,
+            "hit_rate": 0.0,
+            "roi": 0.0,
+            "trim3_roi": 0.0,
+            "max_losing_run": 18,
+            "mean_points": 6.0
+          }
+        }
+      },
+      "2017": {
+        "races": 24,
+        "axis": {
+          "1": 5,
+          "2": 5,
+          "3": 6
+        },
+        "show_events": 16,
+        "companion_n": {
+          "0": 5,
+          "1": 3,
+          "2": 8
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 5,
+            "win": 5,
+            "place": 5,
+            "frame": 4,
+            "quinella": 4,
+            "wide": 5,
+            "exacta": 4,
+            "trio": 2,
+            "trifecta": 0
+          },
+          "2": {
+            "races": 5,
+            "win": 0,
+            "place": 5,
+            "frame": 2,
+            "quinella": 2,
+            "wide": 2,
+            "exacta": 0,
+            "trio": 2,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 6,
+            "win": 0,
+            "place": 6,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 4,
+            "exacta": 0,
+            "trio": 4,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 5,
+            "hit_rate": 0.20833333333333334,
+            "roi": 0.5458333333333333,
+            "trim3_roi": 0.21904761904761902,
+            "max_losing_run": 7,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 16,
+            "hit_rate": 0.6666666666666666,
+            "roi": 0.8708333333333332,
+            "trim3_roi": 0.7761904761904764,
+            "max_losing_run": 2,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 6,
+            "hit_rate": 0.25,
+            "roi": 1.3218750000000001,
+            "trim3_roi": 0.49166666666666664,
+            "max_losing_run": 9,
+            "mean_points": 3.4166666666666665
+          },
+          "quinella": {
+            "hit": 6,
+            "hit_rate": 0.25,
+            "roi": 1.2124999999999997,
+            "trim3_roi": 0.5797619047619048,
+            "max_losing_run": 9,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 11,
+            "hit_rate": 0.4583333333333333,
+            "roi": 1.4572916666666664,
+            "trim3_roi": 0.8154761904761905,
+            "max_losing_run": 4,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 4,
+            "hit_rate": 0.16666666666666666,
+            "roi": 1.1114583333333332,
+            "trim3_roi": 0.17023809523809524,
+            "max_losing_run": 9,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 8,
+            "hit_rate": 0.3333333333333333,
+            "roi": 4.2250000000000005,
+            "trim3_roi": 1.3738095238095238,
+            "max_losing_run": 4,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 0,
+            "hit_rate": 0.0,
+            "roi": 0.0,
+            "trim3_roi": 0.0,
+            "max_losing_run": 24,
+            "mean_points": 6.0
+          }
+        }
+      },
+      "2018": {
+        "races": 15,
+        "axis": {
+          "1": 7,
+          "2": 1,
+          "3": 3
+        },
+        "show_events": 11,
+        "companion_n": {
+          "0": 3,
+          "1": 7,
+          "2": 1
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 7,
+            "win": 7,
+            "place": 7,
+            "frame": 4,
+            "quinella": 3,
+            "wide": 4,
+            "exacta": 3,
+            "trio": 0,
+            "trifecta": 0
+          },
+          "2": {
+            "races": 1,
+            "win": 0,
+            "place": 1,
+            "frame": 1,
+            "quinella": 1,
+            "wide": 1,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 3,
+            "win": 0,
+            "place": 3,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 3,
+            "exacta": 0,
+            "trio": 1,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 7,
+            "hit_rate": 0.4666666666666667,
+            "roi": 1.0000000000000002,
+            "trim3_roi": 0.6083333333333333,
+            "max_losing_run": 2,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 11,
+            "hit_rate": 0.7333333333333333,
+            "roi": 0.9066666666666667,
+            "trim3_roi": 0.8000000000000002,
+            "max_losing_run": 2,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 5,
+            "hit_rate": 0.3333333333333333,
+            "roi": 1.1977777777777778,
+            "trim3_roi": 0.27499999999999997,
+            "max_losing_run": 7,
+            "mean_points": 3.4
+          },
+          "quinella": {
+            "hit": 4,
+            "hit_rate": 0.26666666666666666,
+            "roi": 0.98,
+            "trim3_roi": 0.12291666666666667,
+            "max_losing_run": 8,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 8,
+            "hit_rate": 0.5333333333333333,
+            "roi": 0.9766666666666666,
+            "trim3_roi": 0.3020833333333333,
+            "max_losing_run": 3,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 3,
+            "hit_rate": 0.2,
+            "roi": 1.1933333333333331,
+            "trim3_roi": 0.0,
+            "max_losing_run": 10,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 1,
+            "hit_rate": 0.06666666666666667,
+            "roi": 0.09555555555555556,
+            "trim3_roi": 0.0,
+            "max_losing_run": 8,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 0,
+            "hit_rate": 0.0,
+            "roi": 0.0,
+            "trim3_roi": 0.0,
+            "max_losing_run": 15,
+            "mean_points": 6.0
+          }
+        }
+      },
+      "2019": {
+        "races": 22,
+        "axis": {
+          "1": 9,
+          "2": 3,
+          "3": 4
+        },
+        "show_events": 16,
+        "companion_n": {
+          "0": 4,
+          "1": 7,
+          "2": 5
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 9,
+            "win": 9,
+            "place": 9,
+            "frame": 3,
+            "quinella": 2,
+            "wide": 6,
+            "exacta": 2,
+            "trio": 2,
+            "trifecta": 0
+          },
+          "2": {
+            "races": 3,
+            "win": 0,
+            "place": 3,
+            "frame": 3,
+            "quinella": 3,
+            "wide": 3,
+            "exacta": 0,
+            "trio": 3,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 4,
+            "win": 0,
+            "place": 4,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 3,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 9,
+            "hit_rate": 0.4090909090909091,
+            "roi": 1.0045454545454544,
+            "trim3_roi": 0.7052631578947368,
+            "max_losing_run": 4,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 16,
+            "hit_rate": 0.7272727272727273,
+            "roi": 0.9363636363636363,
+            "trim3_roi": 0.8578947368421053,
+            "max_losing_run": 2,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 6,
+            "hit_rate": 0.2727272727272727,
+            "roi": 0.6746212121212122,
+            "trim3_roi": 0.2013157894736842,
+            "max_losing_run": 9,
+            "mean_points": 3.409090909090909
+          },
+          "quinella": {
+            "hit": 5,
+            "hit_rate": 0.22727272727272727,
+            "roi": 0.5125,
+            "trim3_roi": 0.09736842105263159,
+            "max_losing_run": 12,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 12,
+            "hit_rate": 0.5454545454545454,
+            "roi": 0.8556818181818183,
+            "trim3_roi": 0.5697368421052632,
+            "max_losing_run": 2,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 2,
+            "hit_rate": 0.09090909090909091,
+            "roi": 0.5443181818181818,
+            "trim3_roi": 0.0,
+            "max_losing_run": 16,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 5,
+            "hit_rate": 0.22727272727272727,
+            "roi": 0.8628787878787879,
+            "trim3_roi": 0.18771929824561404,
+            "max_losing_run": 12,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 0,
+            "hit_rate": 0.0,
+            "roi": 0.0,
+            "trim3_roi": 0.0,
+            "max_losing_run": 22,
+            "mean_points": 6.0
+          }
+        }
+      },
+      "2020": {
+        "races": 28,
+        "axis": {
+          "1": 10,
+          "2": 4,
+          "3": 3
+        },
+        "show_events": 17,
+        "companion_n": {
+          "0": 4,
+          "1": 11,
+          "2": 2
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 10,
+            "win": 10,
+            "place": 10,
+            "frame": 6,
+            "quinella": 5,
+            "wide": 7,
+            "exacta": 5,
+            "trio": 2,
+            "trifecta": 1
+          },
+          "2": {
+            "races": 4,
+            "win": 0,
+            "place": 4,
+            "frame": 1,
+            "quinella": 1,
+            "wide": 3,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 3,
+            "win": 0,
+            "place": 3,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 3,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 10,
+            "hit_rate": 0.35714285714285715,
+            "roi": 0.7964285714285715,
+            "trim3_roi": 0.524,
+            "max_losing_run": 4,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 17,
+            "hit_rate": 0.6071428571428571,
+            "roi": 0.8071428571428572,
+            "trim3_roi": 0.708,
+            "max_losing_run": 3,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 7,
+            "hit_rate": 0.25,
+            "roi": 0.5425595238095239,
+            "trim3_roi": 0.185,
+            "max_losing_run": 6,
+            "mean_points": 3.5
+          },
+          "quinella": {
+            "hit": 6,
+            "hit_rate": 0.21428571428571427,
+            "roi": 0.7964285714285715,
+            "trim3_roi": 0.179,
+            "max_losing_run": 8,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 13,
+            "hit_rate": 0.4642857142857143,
+            "roi": 0.6758928571428572,
+            "trim3_roi": 0.353,
+            "max_losing_run": 3,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 5,
+            "hit_rate": 0.17857142857142858,
+            "roi": 0.7303571428571428,
+            "trim3_roi": 0.139,
+            "max_losing_run": 8,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 2,
+            "hit_rate": 0.07142857142857142,
+            "roi": 1.1541666666666666,
+            "trim3_roi": 0.0,
+            "max_losing_run": 14,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 1,
+            "hit_rate": 0.03571428571428571,
+            "roi": 2.2130952380952382,
+            "trim3_roi": 0.0,
+            "max_losing_run": 18,
+            "mean_points": 6.0
+          }
+        }
+      },
+      "2021": {
+        "races": 29,
+        "axis": {
+          "1": 9,
+          "2": 8,
+          "3": 5
+        },
+        "show_events": 22,
+        "companion_n": {
+          "0": 6,
+          "1": 12,
+          "2": 4
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 9,
+            "win": 9,
+            "place": 9,
+            "frame": 7,
+            "quinella": 5,
+            "wide": 8,
+            "exacta": 5,
+            "trio": 2,
+            "trifecta": 0
+          },
+          "2": {
+            "races": 8,
+            "win": 0,
+            "place": 8,
+            "frame": 5,
+            "quinella": 3,
+            "wide": 5,
+            "exacta": 0,
+            "trio": 1,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 5,
+            "win": 0,
+            "place": 5,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 3,
+            "exacta": 0,
+            "trio": 1,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 9,
+            "hit_rate": 0.3103448275862069,
+            "roi": 0.8275862068965516,
+            "trim3_roi": 0.5615384615384614,
+            "max_losing_run": 4,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 22,
+            "hit_rate": 0.7586206896551724,
+            "roi": 1.013793103448276,
+            "trim3_roi": 0.9461538461538462,
+            "max_losing_run": 4,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 12,
+            "hit_rate": 0.41379310344827586,
+            "roi": 1.388793103448276,
+            "trim3_roi": 0.6435897435897435,
+            "max_losing_run": 5,
+            "mean_points": 3.586206896551724
+          },
+          "quinella": {
+            "hit": 8,
+            "hit_rate": 0.27586206896551724,
+            "roi": 0.9758620689655173,
+            "trim3_roi": 0.3451923076923077,
+            "max_losing_run": 5,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 16,
+            "hit_rate": 0.5517241379310345,
+            "roi": 0.8939655172413792,
+            "trim3_roi": 0.6153846153846153,
+            "max_losing_run": 4,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 5,
+            "hit_rate": 0.1724137931034483,
+            "roi": 0.853448275862069,
+            "trim3_roi": 0.20096153846153844,
+            "max_losing_run": 5,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 4,
+            "hit_rate": 0.13793103448275862,
+            "roi": 0.5057471264367815,
+            "trim3_roi": 0.032692307692307694,
+            "max_losing_run": 7,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 0,
+            "hit_rate": 0.0,
+            "roi": 0.0,
+            "trim3_roi": 0.0,
+            "max_losing_run": 29,
+            "mean_points": 6.0
+          }
+        }
+      },
+      "2022": {
+        "races": 26,
+        "axis": {
+          "1": 8,
+          "2": 6,
+          "3": 3
+        },
+        "show_events": 17,
+        "companion_n": {
+          "0": 4,
+          "1": 11,
+          "2": 2
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 8,
+            "win": 8,
+            "place": 8,
+            "frame": 3,
+            "quinella": 3,
+            "wide": 7,
+            "exacta": 3,
+            "trio": 1,
+            "trifecta": 1
+          },
+          "2": {
+            "races": 6,
+            "win": 0,
+            "place": 6,
+            "frame": 4,
+            "quinella": 3,
+            "wide": 4,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 3,
+            "win": 0,
+            "place": 3,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 2,
+            "exacta": 0,
+            "trio": 1,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 8,
+            "hit_rate": 0.3076923076923077,
+            "roi": 0.7423076923076923,
+            "trim3_roi": 0.4869565217391304,
+            "max_losing_run": 6,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 17,
+            "hit_rate": 0.6538461538461539,
+            "roi": 0.8769230769230768,
+            "trim3_roi": 0.7826086956521741,
+            "max_losing_run": 2,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 7,
+            "hit_rate": 0.2692307692307692,
+            "roi": 0.628525641025641,
+            "trim3_roi": 0.252536231884058,
+            "max_losing_run": 10,
+            "mean_points": 3.5384615384615383
+          },
+          "quinella": {
+            "hit": 6,
+            "hit_rate": 0.23076923076923078,
+            "roi": 0.46826923076923077,
+            "trim3_roi": 0.2021739130434783,
+            "max_losing_run": 10,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 13,
+            "hit_rate": 0.5,
+            "roi": 0.7298076923076924,
+            "trim3_roi": 0.37499999999999994,
+            "max_losing_run": 4,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 3,
+            "hit_rate": 0.11538461538461539,
+            "roi": 0.4519230769230769,
+            "trim3_roi": 0.0,
+            "max_losing_run": 16,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 2,
+            "hit_rate": 0.07692307692307693,
+            "roi": 0.6423076923076922,
+            "trim3_roi": 0.0,
+            "max_losing_run": 24,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 1,
+            "hit_rate": 0.038461538461538464,
+            "roi": 0.6243589743589744,
+            "trim3_roi": 0.0,
+            "max_losing_run": 25,
+            "mean_points": 6.0
+          }
+        }
+      },
+      "2023": {
+        "races": 29,
+        "axis": {
+          "1": 12,
+          "2": 4,
+          "3": 3
+        },
+        "show_events": 19,
+        "companion_n": {
+          "0": 1,
+          "1": 12,
+          "2": 6
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 12,
+            "win": 12,
+            "place": 12,
+            "frame": 7,
+            "quinella": 6,
+            "wide": 12,
+            "exacta": 6,
+            "trio": 5,
+            "trifecta": 4
+          },
+          "2": {
+            "races": 4,
+            "win": 0,
+            "place": 4,
+            "frame": 1,
+            "quinella": 1,
+            "wide": 3,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 3,
+            "win": 0,
+            "place": 3,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 3,
+            "exacta": 0,
+            "trio": 1,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 12,
+            "hit_rate": 0.41379310344827586,
+            "roi": 0.896551724137931,
+            "trim3_roi": 0.6461538461538462,
+            "max_losing_run": 6,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 19,
+            "hit_rate": 0.6551724137931034,
+            "roi": 0.820689655172414,
+            "trim3_roi": 0.7423076923076922,
+            "max_losing_run": 3,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 9,
+            "hit_rate": 0.3103448275862069,
+            "roi": 0.5971264367816091,
+            "trim3_roi": 0.22756410256410253,
+            "max_losing_run": 4,
+            "mean_points": 3.7586206896551726
+          },
+          "quinella": {
+            "hit": 7,
+            "hit_rate": 0.2413793103448276,
+            "roi": 0.5206896551724137,
+            "trim3_roi": 0.12307692307692307,
+            "max_losing_run": 6,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 18,
+            "hit_rate": 0.6206896551724138,
+            "roi": 0.8051724137931033,
+            "trim3_roi": 0.6192307692307693,
+            "max_losing_run": 4,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 6,
+            "hit_rate": 0.20689655172413793,
+            "roi": 0.6663793103448276,
+            "trim3_roi": 0.16442307692307695,
+            "max_losing_run": 11,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 6,
+            "hit_rate": 0.20689655172413793,
+            "roi": 0.5706896551724137,
+            "trim3_roi": 0.17115384615384616,
+            "max_losing_run": 11,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 4,
+            "hit_rate": 0.13793103448275862,
+            "roi": 1.3971264367816094,
+            "trim3_roi": 0.07243589743589744,
+            "max_losing_run": 11,
+            "mean_points": 6.0
+          }
+        }
+      },
+      "2024": {
+        "races": 30,
+        "axis": {
+          "1": 8,
+          "2": 5,
+          "3": 4
+        },
+        "show_events": 17,
+        "companion_n": {
+          "0": 2,
+          "1": 12,
+          "2": 3
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 8,
+            "win": 8,
+            "place": 8,
+            "frame": 4,
+            "quinella": 3,
+            "wide": 7,
+            "exacta": 3,
+            "trio": 1,
+            "trifecta": 1
+          },
+          "2": {
+            "races": 5,
+            "win": 0,
+            "place": 5,
+            "frame": 4,
+            "quinella": 3,
+            "wide": 4,
+            "exacta": 0,
+            "trio": 1,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 4,
+            "win": 0,
+            "place": 4,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 4,
+            "exacta": 0,
+            "trio": 1,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 8,
+            "hit_rate": 0.26666666666666666,
+            "roi": 0.7066666666666667,
+            "trim3_roi": 0.39629629629629626,
+            "max_losing_run": 8,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 17,
+            "hit_rate": 0.5666666666666667,
+            "roi": 0.7466666666666667,
+            "trim3_roi": 0.6555555555555557,
+            "max_losing_run": 2,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 9,
+            "hit_rate": 0.3,
+            "roi": 0.7658333333333334,
+            "trim3_roi": 0.2731481481481482,
+            "max_losing_run": 4,
+            "mean_points": 3.6333333333333333
+          },
+          "quinella": {
+            "hit": 6,
+            "hit_rate": 0.2,
+            "roi": 0.95,
+            "trim3_roi": 0.12314814814814816,
+            "max_losing_run": 12,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 15,
+            "hit_rate": 0.5,
+            "roi": 1.2441666666666669,
+            "trim3_roi": 0.5972222222222222,
+            "max_losing_run": 2,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 3,
+            "hit_rate": 0.1,
+            "roi": 0.9458333333333333,
+            "trim3_roi": 0.0,
+            "max_losing_run": 20,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 3,
+            "hit_rate": 0.1,
+            "roi": 0.4622222222222222,
+            "trim3_roi": 0.0,
+            "max_losing_run": 11,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 1,
+            "hit_rate": 0.03333333333333333,
+            "roi": 1.6294444444444445,
+            "trim3_roi": 0.0,
+            "max_losing_run": 25,
+            "mean_points": 6.0
+          }
+        }
+      },
+      "2025": {
+        "races": 28,
+        "axis": {
+          "1": 8,
+          "2": 9,
+          "3": 3
+        },
+        "show_events": 20,
+        "companion_n": {
+          "0": 2,
+          "1": 15,
+          "2": 3
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 8,
+            "win": 8,
+            "place": 8,
+            "frame": 4,
+            "quinella": 3,
+            "wide": 7,
+            "exacta": 3,
+            "trio": 1,
+            "trifecta": 1
+          },
+          "2": {
+            "races": 9,
+            "win": 0,
+            "place": 9,
+            "frame": 5,
+            "quinella": 4,
+            "wide": 8,
+            "exacta": 0,
+            "trio": 2,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 3,
+            "win": 0,
+            "place": 3,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 3,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 8,
+            "hit_rate": 0.2857142857142857,
+            "roi": 0.85,
+            "trim3_roi": 0.528,
+            "max_losing_run": 8,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 20,
+            "hit_rate": 0.7142857142857143,
+            "roi": 0.9857142857142858,
+            "trim3_roi": 0.8960000000000001,
+            "max_losing_run": 1,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 10,
+            "hit_rate": 0.35714285714285715,
+            "roi": 0.8104166666666667,
+            "trim3_roi": 0.4966666666666667,
+            "max_losing_run": 7,
+            "mean_points": 3.607142857142857
+          },
+          "quinella": {
+            "hit": 7,
+            "hit_rate": 0.25,
+            "roi": 1.05,
+            "trim3_roi": 0.254,
+            "max_losing_run": 7,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 18,
+            "hit_rate": 0.6428571428571429,
+            "roi": 1.0241071428571429,
+            "trim3_roi": 0.6509999999999999,
+            "max_losing_run": 2,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 3,
+            "hit_rate": 0.10714285714285714,
+            "roi": 0.46696428571428567,
+            "trim3_roi": 0.0,
+            "max_losing_run": 13,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 3,
+            "hit_rate": 0.10714285714285714,
+            "roi": 0.8541666666666666,
+            "trim3_roi": 0.0,
+            "max_losing_run": 9,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 1,
+            "hit_rate": 0.03571428571428571,
+            "roi": 0.3892857142857143,
+            "trim3_roi": 0.0,
+            "max_losing_run": 14,
+            "mean_points": 6.0
+          }
+        }
+      },
+      "2026": {
+        "races": 17,
+        "axis": {
+          "1": 2,
+          "2": 4,
+          "3": 3
+        },
+        "show_events": 9,
+        "companion_n": {
+          "0": 2,
+          "1": 7,
+          "2": 0
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 2,
+            "win": 2,
+            "place": 2,
+            "frame": 1,
+            "quinella": 1,
+            "wide": 2,
+            "exacta": 1,
+            "trio": 0,
+            "trifecta": 0
+          },
+          "2": {
+            "races": 4,
+            "win": 0,
+            "place": 4,
+            "frame": 1,
+            "quinella": 0,
+            "wide": 2,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 3,
+            "win": 0,
+            "place": 3,
+            "frame": 1,
+            "quinella": 0,
+            "wide": 3,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 2,
+            "hit_rate": 0.11764705882352941,
+            "roi": 0.3470588235294118,
+            "trim3_roi": 0.0,
+            "max_losing_run": 14,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 9,
+            "hit_rate": 0.5294117647058824,
+            "roi": 0.7058823529411766,
+            "trim3_roi": 0.5428571428571428,
+            "max_losing_run": 4,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 3,
+            "hit_rate": 0.17647058823529413,
+            "roi": 0.7955882352941177,
+            "trim3_roi": 0.0,
+            "max_losing_run": 14,
+            "mean_points": 3.588235294117647
+          },
+          "quinella": {
+            "hit": 1,
+            "hit_rate": 0.058823529411764705,
+            "roi": 0.3573529411764706,
+            "trim3_roi": 0.0,
+            "max_losing_run": 15,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 7,
+            "hit_rate": 0.4117647058823529,
+            "roi": 0.5647058823529413,
+            "trim3_roi": 0.25357142857142856,
+            "max_losing_run": 5,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 1,
+            "hit_rate": 0.058823529411764705,
+            "roi": 0.4720588235294118,
+            "trim3_roi": 0.0,
+            "max_losing_run": 15,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 0,
+            "hit_rate": 0.0,
+            "roi": 0.0,
+            "trim3_roi": 0.0,
+            "max_losing_run": 17,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 0,
+            "hit_rate": 0.0,
+            "roi": 0.0,
+            "trim3_roi": 0.0,
+            "max_losing_run": 17,
+            "mean_points": 6.0
+          }
+        }
+      }
+    },
+    "grades": {
+      "G1": {
+        "races": 72,
+        "axis": {
+          "1": 25,
+          "2": 11,
+          "3": 10
+        },
+        "show_events": 46,
+        "companion_n": {
+          "0": 9,
+          "1": 28,
+          "2": 9
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 25,
+            "win": 25,
+            "place": 25,
+            "frame": 15,
+            "quinella": 13,
+            "wide": 19,
+            "exacta": 13,
+            "trio": 5,
+            "trifecta": 3
+          },
+          "2": {
+            "races": 11,
+            "win": 0,
+            "place": 11,
+            "frame": 7,
+            "quinella": 5,
+            "wide": 8,
+            "exacta": 0,
+            "trio": 2,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 10,
+            "win": 0,
+            "place": 10,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 10,
+            "exacta": 0,
+            "trio": 2,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 25,
+            "hit_rate": 0.3472222222222222,
+            "roi": 0.8694444444444445,
+            "trim3_roi": 0.7246376811594204,
+            "max_losing_run": 8,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 46,
+            "hit_rate": 0.6388888888888888,
+            "roi": 0.8347222222222223,
+            "trim3_roi": 0.7869565217391304,
+            "max_losing_run": 6,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 22,
+            "hit_rate": 0.3055555555555556,
+            "roi": 0.8178240740740741,
+            "trim3_roi": 0.5580917874396136,
+            "max_losing_run": 8,
+            "mean_points": 3.5694444444444446
+          },
+          "quinella": {
+            "hit": 18,
+            "hit_rate": 0.25,
+            "roi": 0.6854166666666667,
+            "trim3_roi": 0.44565217391304346,
+            "max_losing_run": 12,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 37,
+            "hit_rate": 0.5138888888888888,
+            "roi": 0.8531249999999999,
+            "trim3_roi": 0.5942028985507246,
+            "max_losing_run": 6,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 13,
+            "hit_rate": 0.18055555555555555,
+            "roi": 0.8104166666666667,
+            "trim3_roi": 0.4840579710144927,
+            "max_losing_run": 12,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 9,
+            "hit_rate": 0.125,
+            "roi": 0.3703703703703704,
+            "trim3_roi": 0.17246376811594202,
+            "max_losing_run": 17,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 3,
+            "hit_rate": 0.041666666666666664,
+            "roi": 0.5671296296296297,
+            "trim3_roi": 0.0,
+            "max_losing_run": 44,
+            "mean_points": 6.0
+          }
+        }
+      },
+      "G2": {
+        "races": 76,
+        "axis": {
+          "1": 24,
+          "2": 18,
+          "3": 14
+        },
+        "show_events": 56,
+        "companion_n": {
+          "0": 15,
+          "1": 27,
+          "2": 14
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 24,
+            "win": 24,
+            "place": 24,
+            "frame": 11,
+            "quinella": 9,
+            "wide": 17,
+            "exacta": 9,
+            "trio": 5,
+            "trifecta": 3
+          },
+          "2": {
+            "races": 18,
+            "win": 0,
+            "place": 18,
+            "frame": 10,
+            "quinella": 9,
+            "wide": 13,
+            "exacta": 0,
+            "trio": 5,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 14,
+            "win": 0,
+            "place": 14,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 11,
+            "exacta": 0,
+            "trio": 4,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 24,
+            "hit_rate": 0.3157894736842105,
+            "roi": 0.7618421052631579,
+            "trim3_roi": 0.647945205479452,
+            "max_losing_run": 7,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 56,
+            "hit_rate": 0.7368421052631579,
+            "roi": 0.9526315789473685,
+            "trim3_roi": 0.9191780821917808,
+            "max_losing_run": 2,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 23,
+            "hit_rate": 0.3026315789473684,
+            "roi": 0.612390350877193,
+            "trim3_roi": 0.41027397260273973,
+            "max_losing_run": 10,
+            "mean_points": 3.513157894736842
+          },
+          "quinella": {
+            "hit": 18,
+            "hit_rate": 0.23684210526315788,
+            "roi": 0.8648026315789473,
+            "trim3_roi": 0.3431506849315068,
+            "max_losing_run": 14,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 41,
+            "hit_rate": 0.5394736842105263,
+            "roi": 0.9773026315789475,
+            "trim3_roi": 0.7294520547945206,
+            "max_losing_run": 5,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 9,
+            "hit_rate": 0.11842105263157894,
+            "roi": 0.7088815789473685,
+            "trim3_roi": 0.26267123287671235,
+            "max_losing_run": 14,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 14,
+            "hit_rate": 0.18421052631578946,
+            "roi": 1.916666666666667,
+            "trim3_roi": 0.6869863013698629,
+            "max_losing_run": 15,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 3,
+            "hit_rate": 0.039473684210526314,
+            "roi": 1.55109649122807,
+            "trim3_roi": 0.0,
+            "max_losing_run": 28,
+            "mean_points": 6.0
+          }
+        }
+      },
+      "G3": {
+        "races": 118,
+        "axis": {
+          "1": 38,
+          "2": 23,
+          "3": 13
+        },
+        "show_events": 74,
+        "companion_n": {
+          "0": 17,
+          "1": 44,
+          "2": 13
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 38,
+            "win": 38,
+            "place": 38,
+            "frame": 18,
+            "quinella": 13,
+            "wide": 31,
+            "exacta": 13,
+            "trio": 6,
+            "trifecta": 2
+          },
+          "2": {
+            "races": 23,
+            "win": 0,
+            "place": 23,
+            "frame": 12,
+            "quinella": 9,
+            "wide": 16,
+            "exacta": 0,
+            "trio": 4,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 13,
+            "win": 0,
+            "place": 13,
+            "frame": 1,
+            "quinella": 0,
+            "wide": 10,
+            "exacta": 0,
+            "trio": 3,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 38,
+            "hit_rate": 0.3220338983050847,
+            "roi": 0.8127118644067797,
+            "trim3_roi": 0.7426086956521738,
+            "max_losing_run": 9,
+            "mean_points": 1.0
+          },
+          "place": {
+            "hit": 74,
+            "hit_rate": 0.6271186440677966,
+            "roi": 0.8381355932203389,
+            "trim3_roi": 0.8165217391304346,
+            "max_losing_run": 5,
+            "mean_points": 1.0
+          },
+          "frame": {
+            "hit": 32,
+            "hit_rate": 0.2711864406779661,
+            "roi": 0.9673728813559321,
+            "trim3_roi": 0.7595652173913044,
+            "max_losing_run": 10,
+            "mean_points": 3.559322033898305
+          },
+          "quinella": {
+            "hit": 22,
+            "hit_rate": 0.1864406779661017,
+            "roi": 0.740042372881356,
+            "trim3_roi": 0.5282608695652173,
+            "max_losing_run": 13,
+            "mean_points": 4.0
+          },
+          "wide": {
+            "hit": 57,
+            "hit_rate": 0.4830508474576271,
+            "roi": 0.8574152542372881,
+            "trim3_roi": 0.741304347826087,
+            "max_losing_run": 5,
+            "mean_points": 4.0
+          },
+          "exacta": {
+            "hit": 13,
+            "hit_rate": 0.11016949152542373,
+            "roi": 0.5938559322033898,
+            "trim3_roi": 0.33760869565217394,
+            "max_losing_run": 24,
+            "mean_points": 4.0
+          },
+          "trio": {
+            "hit": 13,
+            "hit_rate": 0.11016949152542373,
+            "roi": 0.6526836158192092,
+            "trim3_roi": 0.3515942028985507,
+            "max_losing_run": 19,
+            "mean_points": 6.0
+          },
+          "trifecta": {
+            "hit": 2,
+            "hit_rate": 0.01694915254237288,
+            "roi": 0.1676553672316384,
+            "trim3_roi": 0.0,
+            "max_losing_run": 78,
+            "mean_points": 6.0
+          }
+        }
+      }
+    },
+    "paired": {
+      "wide-quinella": {
+        "ret": {
+          "delta": 0.12960526315789475,
+          "CI": [
+            -0.10856144662921344,
+            0.3693726503759397
+          ]
+        },
+        "hit": {
+          "delta": 0.2894736842105263,
+          "CI": [
+            0.2339622641509434,
+            0.3446969696969697
+          ]
+        }
+      },
+      "trio-wide": {
+        "ret": {
+          "delta": 0.04689849624060148,
+          "CI": [
+            -0.30708207721228153,
+            0.48665331400469686
+          ]
+        },
+        "hit": {
+          "delta": -0.37218045112781956,
+          "CI": [
+            -0.4302017525263232,
+            -0.31516609021472847
+          ]
+        }
+      },
+      "place-wide": {
+        "ret": {
+          "delta": -0.020582706766917265,
+          "CI": [
+            -0.19280776976892083,
+            0.1308514150943396
+          ]
+        },
+        "hit": {
+          "delta": 0.15413533834586465,
+          "CI": [
+            0.11235955056179775,
+            0.19850187265917604
+          ]
+        }
+      },
+      "trio-quinella": {
+        "ret": {
+          "delta": 0.17650375939849625,
+          "CI": [
+            -0.23785538436371,
+            0.69017661123494
+          ]
+        },
+        "hit": {
+          "delta": -0.08270676691729323,
+          "CI": [
+            -0.12830188679245283,
+            -0.03889928165220011
+          ]
+        }
+      }
+    }
+  },
+  "recent": {
+    "source_axis_races": 38,
+    "excluded": {},
+    "all": {
+      "races": 38,
+      "axis": {
+        "1": 7,
+        "2": 10,
+        "3": 6
+      },
+      "show_events": 23,
+      "companion_n": {
+        "0": 3,
+        "1": 13,
+        "2": 7
+      },
+      "by_axis_finish": {
+        "1": {
+          "races": 7,
+          "win": 7,
+          "place": 7,
+          "frame": 4,
+          "quinella": 4,
+          "wide": 6,
+          "exacta": 4,
+          "trio": 2,
+          "trifecta": 2
+        },
+        "2": {
+          "races": 10,
+          "win": 0,
+          "place": 10,
+          "frame": 8,
+          "quinella": 7,
+          "wide": 8,
+          "exacta": 0,
+          "trio": 3,
+          "trifecta": 0
+        },
+        "3": {
+          "races": 6,
+          "win": 0,
+          "place": 6,
+          "frame": 1,
+          "quinella": 0,
+          "wide": 6,
+          "exacta": 0,
+          "trio": 2,
+          "trifecta": 0
+        }
+      },
+      "tickets": {
+        "win": {
+          "hit": 7,
+          "hit_rate": 0.18421052631578946,
+          "roi": 0.5499999999999999,
+          "trim3_roi": 0.3,
+          "max_losing_run": 12,
+          "mean_points": 1.0,
+          "mean_pred": 0.18161819157977654,
+          "brier": 0.16016973710697813
+        },
+        "place": {
+          "hit": 23,
+          "hit_rate": 0.6052631578947368,
+          "roi": 0.8078947368421053,
+          "trim3_roi": 0.74,
+          "max_losing_run": 4,
+          "mean_points": 1.0,
+          "mean_pred": 0.4794351659897207,
+          "brier": 0.2800959183464397
+        },
+        "frame": {
+          "hit": 14,
+          "hit_rate": 0.3684210526315789,
+          "roi": 0.9809210526315789,
+          "trim3_roi": 0.5754761904761905,
+          "max_losing_run": 10,
+          "mean_points": 3.5526315789473686,
+          "mean_pred": 0.2907928552476429,
+          "brier": 0.2402143064755272
+        },
+        "quinella": {
+          "hit": 11,
+          "hit_rate": 0.2894736842105263,
+          "roi": 0.7947368421052631,
+          "trim3_roi": 0.4135714285714286,
+          "max_losing_run": 11,
+          "mean_points": 4.0,
+          "mean_pred": 0.19054765518544697,
+          "brier": 0.23115320618212268
+        },
+        "wide": {
+          "hit": 20,
+          "hit_rate": 0.5263157894736842,
+          "roi": 0.7690789473684211,
+          "trim3_roi": 0.5907142857142857,
+          "max_losing_run": 4,
+          "mean_points": 4.0,
+          "mean_pred": 0.3889208069707419,
+          "brier": 0.2862384110958889
+        },
+        "exacta": {
+          "hit": 4,
+          "hit_rate": 0.10526315789473684,
+          "roi": 0.5671052631578948,
+          "trim3_roi": 0.09928571428571428,
+          "max_losing_run": 13,
+          "mean_points": 4.0,
+          "mean_pred": 0.0997176887653597,
+          "brier": 0.09789165695043588
+        },
+        "trio": {
+          "hit": 7,
+          "hit_rate": 0.18421052631578946,
+          "roi": 0.6210526315789474,
+          "trim3_roi": 0.259047619047619,
+          "max_losing_run": 14,
+          "mean_points": 6.0,
+          "mean_pred": 0.1314600194159933,
+          "brier": 0.15899035359229352
+        },
+        "trifecta": {
+          "hit": 2,
+          "hit_rate": 0.05263157894736842,
+          "roi": 0.6162280701754386,
+          "trim3_roi": 0.0,
+          "max_losing_run": 16,
+          "mean_points": 6.0,
+          "mean_pred": 0.024985239893000732,
+          "brier": 0.05097824579832295
+        }
+      }
+    },
+    "periods": {
+      "2016_21": {
+        "races": 0
+      },
+      "2022_24": {
+        "races": 0
+      },
+      "2025_26": {
+        "races": 38,
+        "axis": {
+          "1": 7,
+          "2": 10,
+          "3": 6
+        },
+        "show_events": 23,
+        "companion_n": {
+          "0": 3,
+          "1": 13,
+          "2": 7
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 7,
+            "win": 7,
+            "place": 7,
+            "frame": 4,
+            "quinella": 4,
+            "wide": 6,
+            "exacta": 4,
+            "trio": 2,
+            "trifecta": 2
+          },
+          "2": {
+            "races": 10,
+            "win": 0,
+            "place": 10,
+            "frame": 8,
+            "quinella": 7,
+            "wide": 8,
+            "exacta": 0,
+            "trio": 3,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 6,
+            "win": 0,
+            "place": 6,
+            "frame": 1,
+            "quinella": 0,
+            "wide": 6,
+            "exacta": 0,
+            "trio": 2,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 7,
+            "hit_rate": 0.18421052631578946,
+            "roi": 0.5499999999999999,
+            "trim3_roi": 0.3,
+            "max_losing_run": 12,
+            "mean_points": 1.0,
+            "mean_pred": 0.18161819157977654,
+            "brier": 0.16016973710697813
+          },
+          "place": {
+            "hit": 23,
+            "hit_rate": 0.6052631578947368,
+            "roi": 0.8078947368421053,
+            "trim3_roi": 0.74,
+            "max_losing_run": 4,
+            "mean_points": 1.0,
+            "mean_pred": 0.4794351659897207,
+            "brier": 0.2800959183464397
+          },
+          "frame": {
+            "hit": 14,
+            "hit_rate": 0.3684210526315789,
+            "roi": 0.9809210526315789,
+            "trim3_roi": 0.5754761904761905,
+            "max_losing_run": 10,
+            "mean_points": 3.5526315789473686,
+            "mean_pred": 0.2907928552476429,
+            "brier": 0.2402143064755272
+          },
+          "quinella": {
+            "hit": 11,
+            "hit_rate": 0.2894736842105263,
+            "roi": 0.7947368421052631,
+            "trim3_roi": 0.4135714285714286,
+            "max_losing_run": 11,
+            "mean_points": 4.0,
+            "mean_pred": 0.19054765518544697,
+            "brier": 0.23115320618212268
+          },
+          "wide": {
+            "hit": 20,
+            "hit_rate": 0.5263157894736842,
+            "roi": 0.7690789473684211,
+            "trim3_roi": 0.5907142857142857,
+            "max_losing_run": 4,
+            "mean_points": 4.0,
+            "mean_pred": 0.3889208069707419,
+            "brier": 0.2862384110958889
+          },
+          "exacta": {
+            "hit": 4,
+            "hit_rate": 0.10526315789473684,
+            "roi": 0.5671052631578948,
+            "trim3_roi": 0.09928571428571428,
+            "max_losing_run": 13,
+            "mean_points": 4.0,
+            "mean_pred": 0.0997176887653597,
+            "brier": 0.09789165695043588
+          },
+          "trio": {
+            "hit": 7,
+            "hit_rate": 0.18421052631578946,
+            "roi": 0.6210526315789474,
+            "trim3_roi": 0.259047619047619,
+            "max_losing_run": 14,
+            "mean_points": 6.0,
+            "mean_pred": 0.1314600194159933,
+            "brier": 0.15899035359229352
+          },
+          "trifecta": {
+            "hit": 2,
+            "hit_rate": 0.05263157894736842,
+            "roi": 0.6162280701754386,
+            "trim3_roi": 0.0,
+            "max_losing_run": 16,
+            "mean_points": 6.0,
+            "mean_pred": 0.024985239893000732,
+            "brier": 0.05097824579832295
+          }
+        }
+      }
+    },
+    "years": {
+      "2025": {
+        "races": 23,
+        "axis": {
+          "1": 5,
+          "2": 7,
+          "3": 3
+        },
+        "show_events": 15,
+        "companion_n": {
+          "0": 1,
+          "1": 8,
+          "2": 6
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 5,
+            "win": 5,
+            "place": 5,
+            "frame": 3,
+            "quinella": 3,
+            "wide": 4,
+            "exacta": 3,
+            "trio": 2,
+            "trifecta": 2
+          },
+          "2": {
+            "races": 7,
+            "win": 0,
+            "place": 7,
+            "frame": 6,
+            "quinella": 6,
+            "wide": 7,
+            "exacta": 0,
+            "trio": 3,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 3,
+            "win": 0,
+            "place": 3,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 3,
+            "exacta": 0,
+            "trio": 1,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 5,
+            "hit_rate": 0.21739130434782608,
+            "roi": 0.6521739130434782,
+            "trim3_roi": 0.265,
+            "max_losing_run": 11,
+            "mean_points": 1.0,
+            "mean_pred": 0.17603557051595156,
+            "brier": 0.17886945158056425
+          },
+          "place": {
+            "hit": 15,
+            "hit_rate": 0.6521739130434783,
+            "roi": 0.8695652173913045,
+            "trim3_roi": 0.76,
+            "max_losing_run": 2,
+            "mean_points": 1.0,
+            "mean_pred": 0.4652204838614635,
+            "brier": 0.2894112622567896
+          },
+          "frame": {
+            "hit": 10,
+            "hit_rate": 0.43478260869565216,
+            "roi": 0.8731884057971014,
+            "trim3_roi": 0.49833333333333324,
+            "max_losing_run": 5,
+            "mean_points": 3.5652173913043477,
+            "mean_pred": 0.2800935539193936,
+            "brier": 0.27368696738136244
+          },
+          "quinella": {
+            "hit": 9,
+            "hit_rate": 0.391304347826087,
+            "roi": 0.9565217391304348,
+            "trim3_roi": 0.5037499999999999,
+            "max_losing_run": 5,
+            "mean_points": 4.0,
+            "mean_pred": 0.179158041220631,
+            "brier": 0.2946937201002994
+          },
+          "wide": {
+            "hit": 14,
+            "hit_rate": 0.6086956521739131,
+            "roi": 0.8597826086956523,
+            "trim3_roi": 0.63375,
+            "max_losing_run": 2,
+            "mean_points": 4.0,
+            "mean_pred": 0.37151936383131895,
+            "brier": 0.30741104153967724
+          },
+          "exacta": {
+            "hit": 3,
+            "hit_rate": 0.13043478260869565,
+            "roi": 0.5880434782608696,
+            "trim3_roi": 0.0,
+            "max_losing_run": 11,
+            "mean_points": 4.0,
+            "mean_pred": 0.09390115919001317,
+            "brier": 0.11869745227963388
+          },
+          "trio": {
+            "hit": 6,
+            "hit_rate": 0.2608695652173913,
+            "roi": 0.7376811594202899,
+            "trim3_roi": 0.3091666666666667,
+            "max_losing_run": 9,
+            "mean_points": 6.0,
+            "mean_pred": 0.11884456416666157,
+            "brier": 0.2244367289103959
+          },
+          "trifecta": {
+            "hit": 2,
+            "hit_rate": 0.08695652173913043,
+            "roi": 1.0181159420289854,
+            "trim3_roi": 0.0,
+            "max_losing_run": 11,
+            "mean_points": 6.0,
+            "mean_pred": 0.02248995168325094,
+            "brier": 0.08353414618149724
+          }
+        }
+      },
+      "2026": {
+        "races": 15,
+        "axis": {
+          "1": 2,
+          "2": 3,
+          "3": 3
+        },
+        "show_events": 8,
+        "companion_n": {
+          "0": 2,
+          "1": 5,
+          "2": 1
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 2,
+            "win": 2,
+            "place": 2,
+            "frame": 1,
+            "quinella": 1,
+            "wide": 2,
+            "exacta": 1,
+            "trio": 0,
+            "trifecta": 0
+          },
+          "2": {
+            "races": 3,
+            "win": 0,
+            "place": 3,
+            "frame": 2,
+            "quinella": 1,
+            "wide": 1,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 3,
+            "win": 0,
+            "place": 3,
+            "frame": 1,
+            "quinella": 0,
+            "wide": 3,
+            "exacta": 0,
+            "trio": 1,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 2,
+            "hit_rate": 0.13333333333333333,
+            "roi": 0.39333333333333337,
+            "trim3_roi": 0.0,
+            "max_losing_run": 12,
+            "mean_points": 1.0,
+            "mean_pred": 0.1901782105443082,
+            "brier": 0.1314968415808127
+          },
+          "place": {
+            "hit": 8,
+            "hit_rate": 0.5333333333333333,
+            "roi": 0.7133333333333333,
+            "trim3_roi": 0.5249999999999999,
+            "max_losing_run": 4,
+            "mean_points": 1.0,
+            "mean_pred": 0.5012310119197151,
+            "brier": 0.26581239101723625
+          },
+          "frame": {
+            "hit": 4,
+            "hit_rate": 0.26666666666666666,
+            "roi": 1.146111111111111,
+            "trim3_roi": 0.17777777777777778,
+            "max_losing_run": 10,
+            "mean_points": 3.533333333333333,
+            "mean_pred": 0.3071984506176252,
+            "brier": 0.18888955975324642
+          },
+          "quinella": {
+            "hit": 2,
+            "hit_rate": 0.13333333333333333,
+            "roi": 0.5466666666666666,
+            "trim3_roi": 0.0,
+            "max_losing_run": 11,
+            "mean_points": 4.0,
+            "mean_pred": 0.20801172993149813,
+            "brier": 0.13372441817425176
+          },
+          "wide": {
+            "hit": 6,
+            "hit_rate": 0.4,
+            "roi": 0.63,
+            "trim3_roi": 0.21458333333333335,
+            "max_losing_run": 4,
+            "mean_points": 4.0,
+            "mean_pred": 0.41560301978452363,
+            "brier": 0.25377371108207997
+          },
+          "exacta": {
+            "hit": 1,
+            "hit_rate": 0.06666666666666667,
+            "roi": 0.535,
+            "trim3_roi": 0.0,
+            "max_losing_run": 13,
+            "mean_points": 4.0,
+            "mean_pred": 0.10863636744755774,
+            "brier": 0.06598943744566564
+          },
+          "trio": {
+            "hit": 1,
+            "hit_rate": 0.06666666666666667,
+            "roi": 0.4422222222222222,
+            "trim3_roi": 0.0,
+            "max_losing_run": 14,
+            "mean_points": 6.0,
+            "mean_pred": 0.15080371746496857,
+            "brier": 0.05863924477120317
+          },
+          "trifecta": {
+            "hit": 0,
+            "hit_rate": 0.0,
+            "roi": 0.0,
+            "trim3_roi": 0.0,
+            "max_losing_run": 15,
+            "mean_points": 6.0,
+            "mean_pred": 0.028811348481283732,
+            "brier": 0.0010591985441223753
+          }
+        }
+      }
+    },
+    "grades": {
+      "G1": {
+        "races": 8,
+        "axis": {
+          "1": 2,
+          "2": 2,
+          "3": 1
+        },
+        "show_events": 5,
+        "companion_n": {
+          "0": 0,
+          "1": 3,
+          "2": 2
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 2,
+            "win": 2,
+            "place": 2,
+            "frame": 2,
+            "quinella": 2,
+            "wide": 2,
+            "exacta": 2,
+            "trio": 1,
+            "trifecta": 1
+          },
+          "2": {
+            "races": 2,
+            "win": 0,
+            "place": 2,
+            "frame": 2,
+            "quinella": 2,
+            "wide": 2,
+            "exacta": 0,
+            "trio": 1,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 1,
+            "win": 0,
+            "place": 1,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 1,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 2,
+            "hit_rate": 0.25,
+            "roi": 0.7875000000000001,
+            "trim3_roi": 0.0,
+            "max_losing_run": 4,
+            "mean_points": 1.0,
+            "mean_pred": 0.11898345351749759,
+            "brier": 0.19642396089398542
+          },
+          "place": {
+            "hit": 5,
+            "hit_rate": 0.625,
+            "roi": 0.8999999999999999,
+            "trim3_roi": 0.5599999999999999,
+            "max_losing_run": 1,
+            "mean_points": 1.0,
+            "mean_pred": 0.3388408690250224,
+            "brier": 0.32182052725826327
+          },
+          "frame": {
+            "hit": 4,
+            "hit_rate": 0.5,
+            "roi": 1.4427083333333333,
+            "trim3_roi": 0.28500000000000003,
+            "max_losing_run": 2,
+            "mean_points": 3.625,
+            "mean_pred": 0.23170975825522946,
+            "brier": 0.3263422084921995
+          },
+          "quinella": {
+            "hit": 4,
+            "hit_rate": 0.5,
+            "roi": 1.746875,
+            "trim3_roi": 0.41,
+            "max_losing_run": 2,
+            "mean_points": 4.0,
+            "mean_pred": 0.11507605465825618,
+            "brier": 0.40176055962787116
+          },
+          "wide": {
+            "hit": 5,
+            "hit_rate": 0.625,
+            "roi": 1.09375,
+            "trim3_roi": 0.32999999999999996,
+            "max_losing_run": 1,
+            "mean_points": 4.0,
+            "mean_pred": 0.25611878240956837,
+            "brier": 0.35996354006249365
+          },
+          "exacta": {
+            "hit": 2,
+            "hit_rate": 0.25,
+            "roi": 1.146875,
+            "trim3_roi": 0.0,
+            "max_losing_run": 4,
+            "mean_points": 4.0,
+            "mean_pred": 0.057957963147247916,
+            "brier": 0.21708093507662005
+          },
+          "trio": {
+            "hit": 2,
+            "hit_rate": 0.25,
+            "roi": 0.8729166666666666,
+            "trim3_roi": 0.0,
+            "max_losing_run": 4,
+            "mean_points": 6.0,
+            "mean_pred": 0.07176717517249703,
+            "brier": 0.2175539137737455
+          },
+          "trifecta": {
+            "hit": 1,
+            "hit_rate": 0.125,
+            "roi": 1.5645833333333332,
+            "trim3_roi": 0.0,
+            "max_losing_run": 5,
+            "mean_points": 6.0,
+            "mean_pred": 0.01239208128551702,
+            "brier": 0.12030446032141892
+          }
+        }
+      },
+      "G2": {
+        "races": 15,
+        "axis": {
+          "1": 2,
+          "2": 6,
+          "3": 2
+        },
+        "show_events": 10,
+        "companion_n": {
+          "0": 1,
+          "1": 6,
+          "2": 3
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 2,
+            "win": 2,
+            "place": 2,
+            "frame": 1,
+            "quinella": 1,
+            "wide": 2,
+            "exacta": 1,
+            "trio": 0,
+            "trifecta": 0
+          },
+          "2": {
+            "races": 6,
+            "win": 0,
+            "place": 6,
+            "frame": 4,
+            "quinella": 4,
+            "wide": 5,
+            "exacta": 0,
+            "trio": 2,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 2,
+            "win": 0,
+            "place": 2,
+            "frame": 0,
+            "quinella": 0,
+            "wide": 2,
+            "exacta": 0,
+            "trio": 1,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 2,
+            "hit_rate": 0.13333333333333333,
+            "roi": 0.3266666666666667,
+            "trim3_roi": 0.0,
+            "max_losing_run": 7,
+            "mean_points": 1.0,
+            "mean_pred": 0.18878456511802805,
+            "brier": 0.12337464303444191
+          },
+          "place": {
+            "hit": 10,
+            "hit_rate": 0.6666666666666666,
+            "roi": 0.8200000000000001,
+            "trim3_roi": 0.6916666666666668,
+            "max_losing_run": 1,
+            "mean_points": 1.0,
+            "mean_pred": 0.4942737933015218,
+            "brier": 0.2741959367913956
+          },
+          "frame": {
+            "hit": 6,
+            "hit_rate": 0.4,
+            "roi": 0.8816666666666665,
+            "trim3_roi": 0.30763888888888885,
+            "max_losing_run": 3,
+            "mean_points": 3.4,
+            "mean_pred": 0.29187160728779393,
+            "brier": 0.2542346856567473
+          },
+          "quinella": {
+            "hit": 5,
+            "hit_rate": 0.3333333333333333,
+            "roi": 0.7966666666666666,
+            "trim3_roi": 0.1729166666666667,
+            "max_losing_run": 4,
+            "mean_points": 4.0,
+            "mean_pred": 0.2038819238077409,
+            "brier": 0.2489515427481699
+          },
+          "wide": {
+            "hit": 9,
+            "hit_rate": 0.6,
+            "roi": 0.7183333333333333,
+            "trim3_roi": 0.4000000000000001,
+            "max_losing_run": 2,
+            "mean_points": 4.0,
+            "mean_pred": 0.4101684946433391,
+            "brier": 0.3063937365928487
+          },
+          "exacta": {
+            "hit": 1,
+            "hit_rate": 0.06666666666666667,
+            "roi": 0.535,
+            "trim3_roi": 0.0,
+            "max_losing_run": 11,
+            "mean_points": 4.0,
+            "mean_pred": 0.10742673809977049,
+            "brier": 0.06601621247972503
+          },
+          "trio": {
+            "hit": 3,
+            "hit_rate": 0.2,
+            "roi": 0.47333333333333333,
+            "trim3_roi": 0.0,
+            "max_losing_run": 6,
+            "mean_points": 6.0,
+            "mean_pred": 0.1437420137028186,
+            "brier": 0.18263045695055766
+          },
+          "trifecta": {
+            "hit": 0,
+            "hit_rate": 0.0,
+            "roi": 0.0,
+            "trim3_roi": 0.0,
+            "max_losing_run": 15,
+            "mean_points": 6.0,
+            "mean_pred": 0.02764041004996295,
+            "brier": 0.0009681883184031737
+          }
+        }
+      },
+      "G3": {
+        "races": 15,
+        "axis": {
+          "1": 3,
+          "2": 2,
+          "3": 3
+        },
+        "show_events": 8,
+        "companion_n": {
+          "0": 2,
+          "1": 4,
+          "2": 2
+        },
+        "by_axis_finish": {
+          "1": {
+            "races": 3,
+            "win": 3,
+            "place": 3,
+            "frame": 1,
+            "quinella": 1,
+            "wide": 2,
+            "exacta": 1,
+            "trio": 1,
+            "trifecta": 1
+          },
+          "2": {
+            "races": 2,
+            "win": 0,
+            "place": 2,
+            "frame": 2,
+            "quinella": 1,
+            "wide": 1,
+            "exacta": 0,
+            "trio": 0,
+            "trifecta": 0
+          },
+          "3": {
+            "races": 3,
+            "win": 0,
+            "place": 3,
+            "frame": 1,
+            "quinella": 0,
+            "wide": 3,
+            "exacta": 0,
+            "trio": 1,
+            "trifecta": 0
+          }
+        },
+        "tickets": {
+          "win": {
+            "hit": 3,
+            "hit_rate": 0.2,
+            "roi": 0.6466666666666667,
+            "trim3_roi": 0.0,
+            "max_losing_run": 7,
+            "mean_points": 1.0,
+            "mean_pred": 0.2078570116747404,
+            "brier": 0.17762924515977707
+          },
+          "place": {
+            "hit": 8,
+            "hit_rate": 0.5333333333333333,
+            "roi": 0.7466666666666666,
+            "trim3_roi": 0.5416666666666666,
+            "max_losing_run": 5,
+            "mean_points": 1.0,
+            "mean_pred": 0.5395801637257587,
+            "brier": 0.26374277514851113
+          },
+          "frame": {
+            "hit": 4,
+            "hit_rate": 0.26666666666666666,
+            "roi": 0.8338888888888889,
+            "trim3_roi": 0.11041666666666666,
+            "max_losing_run": 7,
+            "mean_points": 3.6666666666666665,
+            "mean_pred": 0.3212250882701123,
+            "brier": 0.18025904621874844
+          },
+          "quinella": {
+            "hit": 2,
+            "hit_rate": 0.13333333333333333,
+            "roi": 0.28500000000000003,
+            "trim3_roi": 0.0,
+            "max_losing_run": 11,
+            "mean_points": 4.0,
+            "mean_pred": 0.21746490684432143,
+            "brier": 0.12236428111167642
+          },
+          "wide": {
+            "hit": 6,
+            "hit_rate": 0.4,
+            "roi": 0.6466666666666666,
+            "trim3_roi": 0.2916666666666667,
+            "max_losing_run": 5,
+            "mean_points": 4.0,
+            "mean_pred": 0.4385008657307704,
+            "brier": 0.2267630168167398
+          },
+          "exacta": {
+            "hit": 1,
+            "hit_rate": 0.06666666666666667,
+            "roi": 0.29,
+            "trim3_roi": 0.0,
+            "max_losing_run": 12,
+            "mean_points": 4.0,
+            "mean_pred": 0.11428049309394185,
+            "brier": 0.06619948642051522
+          },
+          "trio": {
+            "hit": 2,
+            "hit_rate": 0.13333333333333333,
+            "roi": 0.6344444444444444,
+            "trim3_roi": 0.0,
+            "max_losing_run": 11,
+            "mean_points": 6.0,
+            "mean_pred": 0.15101420872569934,
+            "brier": 0.10411635147058836
+          },
+          "trifecta": {
+            "hit": 1,
+            "hit_rate": 0.06666666666666667,
+            "roi": 0.7266666666666667,
+            "trim3_roi": 0.0,
+            "max_losing_run": 12,
+            "mean_points": 6.0,
+            "mean_pred": 0.029046420993363135,
+            "brier": 0.0640143221992582
+          }
+        }
+      }
+    },
+    "paired": {
+      "wide-quinella": {
+        "ret": {
+          "delta": -0.02565789473684212,
+          "CI": [
+            -0.44168402777777777,
+            0.3368421052631579
+          ]
+        },
+        "hit": {
+          "delta": 0.23684210526315788,
+          "CI": [
+            0.10810810810810811,
+            0.3783783783783784
+          ]
+        }
+      },
+      "trio-wide": {
+        "ret": {
+          "delta": -0.14802631578947373,
+          "CI": [
+            -0.4541840277777777,
+            0.1603617680180179
+          ]
+        },
+        "hit": {
+          "delta": -0.34210526315789475,
+          "CI": [
+            -0.5,
+            -0.2
+          ]
+        }
+      },
+      "place-wide": {
+        "ret": {
+          "delta": 0.03881578947368424,
+          "CI": [
+            -0.1725029761904762,
+            0.25555555555555554
+          ]
+        },
+        "hit": {
+          "delta": 0.07894736842105263,
+          "CI": [
+            0.0,
+            0.18421052631578946
+          ]
+        }
+      },
+      "trio-quinella": {
+        "ret": {
+          "delta": -0.17368421052631583,
+          "CI": [
+            -0.8500932017543856,
+            0.4412395833333333
+          ]
+        },
+        "hit": {
+          "delta": -0.10526315789473684,
+          "CI": [
+            -0.25,
+            0.02702702702702703
+          ]
+        }
+      }
+    }
+  },
+  "production_gate": false,
+  "certified_prospective_races": 0
+}

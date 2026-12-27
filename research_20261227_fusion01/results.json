@@ -1,0 +1,1923 @@
+{
+  "source": {
+    "audit": {
+      "track": {
+        "history_rows": 439416,
+        "unique_history_rids": 22391,
+        "id_valid_rows": 425353,
+        "metadata_conflict_rids": 0,
+        "eligible_history_races_before_lap_join": 16135,
+        "eligible_matched_observation_races": 16135,
+        "raw_grade_race_count": 1153,
+        "valid_grade_targets_before_join": 1032,
+        "grade_targets_matched": 666,
+        "target_by_year": {
+          "2016": 4,
+          "2017": 7,
+          "2018": 29,
+          "2019": 42,
+          "2020": 68,
+          "2021": 83,
+          "2022": 93,
+          "2023": 95,
+          "2024": 90,
+          "2025": 85,
+          "2026": 70
+        }
+      },
+      "history": {
+        "complete_umade_races": 4594,
+        "matched_track_lap_races": 2636,
+        "matched_graded_lap_races": 1196,
+        "merged_history_races": 3086,
+        "merged_history_runs": 43987,
+        "metric_overlap_races": 863,
+        "metric_overlap_valid": 863,
+        "metric_max_abs_diff": 7.105427357601002e-15
+      },
+      "invalid_late_clock_races": 3,
+      "eligible_races": 2627,
+      "eligible_runs": 37199,
+      "track_observed_races": 2457,
+      "track_slow_races": 380,
+      "years": {
+        "2017": {
+          "races": 25,
+          "runs": 316,
+          "track_races": 12
+        },
+        "2018": {
+          "races": 83,
+          "runs": 1049,
+          "track_races": 51
+        },
+        "2019": {
+          "races": 159,
+          "runs": 2127,
+          "track_races": 136
+        },
+        "2020": {
+          "races": 279,
+          "runs": 4041,
+          "track_races": 257
+        },
+        "2021": {
+          "races": 350,
+          "runs": 5032,
+          "track_races": 347
+        },
+        "2022": {
+          "races": 366,
+          "runs": 5195,
+          "track_races": 366
+        },
+        "2023": {
+          "races": 372,
+          "runs": 5303,
+          "track_races": 371
+        },
+        "2024": {
+          "races": 363,
+          "runs": 5172,
+          "track_races": 361
+        },
+        "2025": {
+          "races": 353,
+          "runs": 5008,
+          "track_races": 341
+        },
+        "2026": {
+          "races": 277,
+          "runs": 3956,
+          "track_races": 215
+        }
+      },
+      "surfaces": {
+        "ダ": {
+          "races": 802,
+          "runs": 12001
+        },
+        "芝": {
+          "races": 1825,
+          "runs": 25198
+        }
+      }
+    },
+    "grade": {
+      "candidate": 742,
+      "accepted": 739,
+      "accepted_芝": 672,
+      "accepted_ダ": 67,
+      "mismatch": 3
+    },
+    "ability": {
+      "archive_races": 344,
+      "accepted": 344
+    },
+    "axis": {
+      "archive_races": 973,
+      "scope_integrity": 12,
+      "accepted": 961,
+      "axis_archive": 271,
+      "axis_accepted": 266
+    },
+    "races": 307,
+    "horses": 4837,
+    "ordinary_lci_mae": 0.5937378514435874,
+    "position_identity_rows": 37199
+  },
+  "prior_control_cond_nll_differences": {
+    "P0": 0.0,
+    "Q": 0.0,
+    "I": 0.0
+  },
+  "results": {
+    "validation": {
+      "2023_training": {
+        "races": 91,
+        "horses": 1420
+      },
+      "2024_meta_training_races": 82,
+      "prior_weights": {
+        "Q": 0.5,
+        "X_A": 0.125,
+        "X_M": 0.125,
+        "P0": 0.125,
+        "X_P": 0.125
+      },
+      "fitted_weights": {
+        "Q": 0.40844678396832096,
+        "X_A": 3.306263377668174e-16,
+        "X_M": 0.3111287836142713,
+        "P0": 0.2804244324174074,
+        "X_P": 0.0
+      },
+      "meta_train_nll": {
+        "Q": 5.647885783361798,
+        "X_A": 5.764716718325349,
+        "X_M": 5.704207497092519,
+        "P0": 5.655214533325617,
+        "X_P": 5.727093116192317,
+        "B": 5.643558816335473,
+        "W": 5.623505620549003
+      }
+    },
+    "final_training": {
+      "races": 173,
+      "horses": 2717
+    },
+    "fixed": {
+      "races": 38,
+      "axis_events": 23,
+      "hole_events": 14,
+      "hole_n": 17,
+      "Q": {
+        "cand_hole": 4,
+        "cand_partner": 27,
+        "form_hit": 7,
+        "form_hole": 2,
+        "pair_hit": 6,
+        "pair_hole": 1,
+        "union_hole": 6,
+        "union_partner": 29,
+        "cond_nll": 4.05463934711882,
+        "axis_nll": 3.2127062159039035,
+        "cond_brier": 0.11609071901846951
+      },
+      "X_A": {
+        "cand_hole": 6,
+        "cand_partner": 29,
+        "form_hit": 7,
+        "form_hole": 3,
+        "pair_hit": 4,
+        "pair_hole": 1,
+        "union_hole": 8,
+        "union_partner": 31,
+        "cond_nll": 4.02683413337267,
+        "axis_nll": 3.2366269673854156,
+        "cond_brier": 0.11576387583791284
+      },
+      "X_M": {
+        "cand_hole": 4,
+        "cand_partner": 25,
+        "form_hit": 6,
+        "form_hole": 1,
+        "pair_hit": 7,
+        "pair_hole": 1,
+        "union_hole": 8,
+        "union_partner": 33,
+        "cond_nll": 4.0458962221407395,
+        "axis_nll": 3.245392787717479,
+        "cond_brier": 0.11652355380853707
+      },
+      "P0": {
+        "cand_hole": 4,
+        "cand_partner": 24,
+        "form_hit": 5,
+        "form_hole": 2,
+        "pair_hit": 4,
+        "pair_hole": 1,
+        "union_hole": 4,
+        "union_partner": 26,
+        "cond_nll": 4.151394309891764,
+        "axis_nll": 3.265148126960125,
+        "cond_brier": 0.11748121614328828
+      },
+      "X_P": {
+        "cand_hole": 4,
+        "cand_partner": 23,
+        "form_hit": 3,
+        "form_hole": 1,
+        "pair_hit": 2,
+        "pair_hole": 0,
+        "union_hole": 6,
+        "union_partner": 28,
+        "cond_nll": 4.210441754585543,
+        "axis_nll": 3.3075656964521967,
+        "cond_brier": 0.1188170854504594
+      },
+      "I": {
+        "cand_hole": 4,
+        "cand_partner": 27,
+        "form_hit": 7,
+        "form_hole": 2,
+        "pair_hit": 7,
+        "pair_hole": 1,
+        "union_hole": 5,
+        "union_partner": 30,
+        "cond_nll": 4.114076194459238,
+        "axis_nll": 3.2268082866752996,
+        "cond_brier": 0.11741990085782224
+      },
+      "B": {
+        "cand_hole": 4,
+        "cand_partner": 26,
+        "form_hit": 6,
+        "form_hole": 2,
+        "pair_hit": 7,
+        "pair_hole": 1,
+        "union_hole": 5,
+        "union_partner": 29,
+        "cond_nll": 4.056863872358184,
+        "axis_nll": 3.2171134223776914,
+        "cond_brier": 0.11603272880640651
+      },
+      "W": {
+        "cand_hole": 4,
+        "cand_partner": 27,
+        "form_hit": 7,
+        "form_hole": 2,
+        "pair_hit": 7,
+        "pair_hole": 1,
+        "union_hole": 7,
+        "union_partner": 31,
+        "cond_nll": 4.050498015201252,
+        "axis_nll": 3.2157355599756148,
+        "cond_brier": 0.11591744507807386
+      },
+      "M": {
+        "cand_hole": 4,
+        "cand_partner": 27,
+        "form_hit": 7,
+        "form_hole": 2,
+        "pair_hit": 7,
+        "pair_hole": 1,
+        "union_hole": 7,
+        "union_partner": 31,
+        "cond_nll": 4.055179085633314,
+        "axis_nll": 3.2185688394476313,
+        "cond_brier": 0.11613984655152368
+      },
+      "W_minus_Q": {
+        "cand_hole": {
+          "delta": 0.0,
+          "CI": [
+            0.0,
+            0.0
+          ]
+        },
+        "cond_nll": {
+          "delta": -0.004141331917567188,
+          "CI": [
+            -0.05841707844547633,
+            0.03767202247175104
+          ]
+        },
+        "axis_nll": {
+          "delta": 0.003029344071711642,
+          "CI": [
+            -0.0369754602627123,
+            0.03736134977039215
+          ]
+        }
+      },
+      "W_minus_B": {
+        "cand_hole": {
+          "delta": 0.0,
+          "CI": [
+            0.0,
+            0.0
+          ]
+        },
+        "cond_nll": {
+          "delta": -0.006365857156931426,
+          "CI": [
+            -0.047406535473940026,
+            0.03080811344938173
+          ]
+        },
+        "axis_nll": {
+          "delta": -0.0013778624020758903,
+          "CI": [
+            -0.03085968619558604,
+            0.02477321807523131
+          ]
+        }
+      },
+      "W_minus_I": {
+        "cand_hole": {
+          "delta": 0.0,
+          "CI": [
+            0.0,
+            0.0
+          ]
+        },
+        "cond_nll": {
+          "delta": -0.06357817925798608,
+          "CI": [
+            -0.22160846953941502,
+            0.08122352890636307
+          ]
+        },
+        "axis_nll": {
+          "delta": -0.011072726699684926,
+          "CI": [
+            -0.11478967589805357,
+            0.08421106085744261
+          ]
+        }
+      },
+      "W_minus_M": {
+        "cand_hole": {
+          "delta": 0.0,
+          "CI": [
+            0.0,
+            0.0
+          ]
+        },
+        "cond_nll": {
+          "delta": -0.0046810704320608245,
+          "CI": [
+            -0.0370129904540259,
+            0.0190773882917735
+          ]
+        },
+        "axis_nll": {
+          "delta": -0.0028332794720160185,
+          "CI": [
+            -0.021715450566683142,
+            0.01148841426827698
+          ]
+        }
+      }
+    },
+    "shadow": {
+      "races": 134,
+      "axis_events": 52,
+      "hole_events": 35,
+      "hole_n": 46,
+      "Q": {
+        "cand_hole": 10,
+        "cand_partner": 49,
+        "form_hit": 11,
+        "form_hole": 2,
+        "pair_hit": 9,
+        "pair_hole": 2,
+        "union_hole": 13,
+        "union_partner": 56,
+        "cond_nll": 4.347923220750015,
+        "axis_nll": 2.343620198374218,
+        "cond_brier": 0.11527648491640875
+      },
+      "X_A": {
+        "cand_hole": 13,
+        "cand_partner": 47,
+        "form_hit": 9,
+        "form_hole": 3,
+        "pair_hit": 7,
+        "pair_hole": 2,
+        "union_hole": 15,
+        "union_partner": 58,
+        "cond_nll": 4.394486070951722,
+        "axis_nll": 2.3737003297686265,
+        "cond_brier": 0.11655573206128601
+      },
+      "X_M": {
+        "cand_hole": 9,
+        "cand_partner": 46,
+        "form_hit": 10,
+        "form_hole": 1,
+        "pair_hit": 11,
+        "pair_hole": 2,
+        "union_hole": 18,
+        "union_partner": 65,
+        "cond_nll": 4.350312502028937,
+        "axis_nll": 2.3282463530302837,
+        "cond_brier": 0.11652264432703743
+      },
+      "P0": {
+        "cand_hole": 10,
+        "cand_partner": 48,
+        "form_hit": 9,
+        "form_hole": 3,
+        "pair_hit": 9,
+        "pair_hole": 3,
+        "union_hole": 12,
+        "union_partner": 54,
+        "cond_nll": 4.375023605717818,
+        "axis_nll": 2.3532822150608226,
+        "cond_brier": 0.11575601322615438
+      },
+      "X_P": {
+        "cand_hole": 12,
+        "cand_partner": 48,
+        "form_hit": 8,
+        "form_hole": 4,
+        "pair_hit": 7,
+        "pair_hole": 2,
+        "union_hole": 15,
+        "union_partner": 58,
+        "cond_nll": 4.39617367107278,
+        "axis_nll": 2.3617643387570744,
+        "cond_brier": 0.11591504396315445
+      },
+      "I": {
+        "cand_hole": 9,
+        "cand_partner": 47,
+        "form_hit": 9,
+        "form_hole": 1,
+        "pair_hit": 10,
+        "pair_hole": 1,
+        "union_hole": 14,
+        "union_partner": 59,
+        "cond_nll": 4.366489283084497,
+        "axis_nll": 2.331522958392869,
+        "cond_brier": 0.11549035492986003
+      },
+      "B": {
+        "cand_hole": 10,
+        "cand_partner": 48,
+        "form_hit": 10,
+        "form_hole": 2,
+        "pair_hit": 10,
+        "pair_hole": 2,
+        "union_hole": 12,
+        "union_partner": 56,
+        "cond_nll": 4.341775998844564,
+        "axis_nll": 2.3361005997417066,
+        "cond_brier": 0.1152020344267918
+      },
+      "W": {
+        "cand_hole": 9,
+        "cand_partner": 50,
+        "form_hit": 12,
+        "form_hole": 2,
+        "pair_hit": 10,
+        "pair_hole": 2,
+        "union_hole": 14,
+        "union_partner": 60,
+        "cond_nll": 4.33511462180681,
+        "axis_nll": 2.329904179452157,
+        "cond_brier": 0.11531787465598908
+      },
+      "M": {
+        "cand_hole": 9,
+        "cand_partner": 50,
+        "form_hit": 12,
+        "form_hole": 2,
+        "pair_hit": 11,
+        "pair_hole": 2,
+        "union_hole": 14,
+        "union_partner": 60,
+        "cond_nll": 4.334621587375972,
+        "axis_nll": 2.3297128526581012,
+        "cond_brier": 0.11532726386615032
+      },
+      "W_minus_Q": {
+        "cand_hole": {
+          "delta": -0.021739130434782608,
+          "CI": [
+            -0.08794685990338154,
+            0.0
+          ]
+        },
+        "cond_nll": {
+          "delta": -0.012808598943204673,
+          "CI": [
+            -0.05033288072044333,
+            0.026781956985003783
+          ]
+        },
+        "axis_nll": {
+          "delta": -0.013716018922061016,
+          "CI": [
+            -0.030965421992963614,
+            0.003097530499164551
+          ]
+        }
+      },
+      "W_minus_B": {
+        "cand_hole": {
+          "delta": -0.021739130434782608,
+          "CI": [
+            -0.08794685990338154,
+            0.0
+          ]
+        },
+        "cond_nll": {
+          "delta": -0.0066613770377531405,
+          "CI": [
+            -0.03505702970867743,
+            0.024704180845541504
+          ]
+        },
+        "axis_nll": {
+          "delta": -0.006196420289549213,
+          "CI": [
+            -0.020013598378836654,
+            0.006876611914665703
+          ]
+        }
+      },
+      "W_minus_I": {
+        "cand_hole": {
+          "delta": 0.0,
+          "CI": [
+            -0.07142857142857142,
+            0.06818181818181818
+          ]
+        },
+        "cond_nll": {
+          "delta": -0.03137466127768611,
+          "CI": [
+            -0.12272617851151772,
+            0.06118108692794057
+          ]
+        },
+        "axis_nll": {
+          "delta": -0.0016187789407119005,
+          "CI": [
+            -0.0414576458736163,
+            0.03930785664895075
+          ]
+        }
+      },
+      "W_minus_M": {
+        "cand_hole": {
+          "delta": 0.0,
+          "CI": [
+            0.0,
+            0.0
+          ]
+        },
+        "cond_nll": {
+          "delta": 0.0004930344308390003,
+          "CI": [
+            -0.012443588476332154,
+            0.010019571458056774
+          ]
+        },
+        "axis_nll": {
+          "delta": 0.00019132679405575186,
+          "CI": [
+            -0.004818960513836951,
+            0.003894624910189967
+          ]
+        }
+      }
+    },
+    "all": {
+      "races": 134,
+      "n": 2120,
+      "holes": 159,
+      "Q": {
+        "brier": 0.14391958463579613,
+        "top3": 142,
+        "hole": 38,
+        "trio_nll": 5.783160373191848
+      },
+      "X_A": {
+        "brier": 0.14662152523109462,
+        "top3": 131,
+        "hole": 37,
+        "trio_nll": 5.88253965105796
+      },
+      "X_M": {
+        "brier": 0.1438628010715899,
+        "top3": 144,
+        "hole": 33,
+        "trio_nll": 5.777809052754348
+      },
+      "P0": {
+        "brier": 0.14448016181850215,
+        "top3": 140,
+        "hole": 36,
+        "trio_nll": 5.819729651320194
+      },
+      "X_P": {
+        "brier": 0.14554792552775836,
+        "top3": 138,
+        "hole": 38,
+        "trio_nll": 5.879116850598618
+      },
+      "I": {
+        "brier": 0.14331169238653824,
+        "top3": 147,
+        "hole": 39,
+        "trio_nll": 5.7812713282973105
+      },
+      "B": {
+        "brier": 0.1437288857293642,
+        "top3": 139,
+        "hole": 38,
+        "trio_nll": 5.775603897078228
+      },
+      "W": {
+        "brier": 0.14338439310005116,
+        "top3": 149,
+        "hole": 37,
+        "trio_nll": 5.757983592859104
+      },
+      "M": {
+        "brier": 0.14338439310005047,
+        "top3": 149,
+        "hole": 37,
+        "trio_nll": 5.761274688078
+      },
+      "W_minus_Q": {
+        "trio_nll": {
+          "delta": -0.02517678033274293,
+          "CI": [
+            -0.05219843799774586,
+            0.0017724962499575964
+          ]
+        },
+        "hole": {
+          "delta": -0.006289308176100629,
+          "CI": [
+            -0.032679738562091505,
+            0.01818181818181818
+          ]
+        },
+        "brier": {
+          "delta": -0.0005351915357449585,
+          "CI": [
+            -0.0011771464191026662,
+            0.00010196895699950892
+          ]
+        }
+      },
+      "W_minus_B": {
+        "trio_nll": {
+          "delta": -0.01762030421912319,
+          "CI": [
+            -0.03859283339516747,
+            0.004901465467139171
+          ]
+        },
+        "hole": {
+          "delta": -0.006289308176100629,
+          "CI": [
+            -0.03236541684122328,
+            0.018350198264252562
+          ]
+        },
+        "brier": {
+          "delta": -0.00034449262931302493,
+          "CI": [
+            -0.0008664472574542132,
+            0.00017425600254514977
+          ]
+        }
+      },
+      "W_minus_I": {
+        "trio_nll": {
+          "delta": -0.023287735438204775,
+          "CI": [
+            -0.0847823035056225,
+            0.03954983467063214
+          ]
+        },
+        "hole": {
+          "delta": -0.012578616352201259,
+          "CI": [
+            -0.05844155844155844,
+            0.03048780487804878
+          ]
+        },
+        "brier": {
+          "delta": 7.270071351292812e-05,
+          "CI": [
+            -0.001198705724046649,
+            0.0014122316517010012
+          ]
+        }
+      },
+      "W_minus_M": {
+        "trio_nll": {
+          "delta": -0.0032910952188947747,
+          "CI": [
+            -0.011644619651264372,
+            0.004441355560853864
+          ]
+        },
+        "hole": {
+          "delta": 0.0,
+          "CI": [
+            0.0,
+            0.0
+          ]
+        },
+        "brier": {
+          "delta": 7.213342692643858e-16,
+          "CI": [
+            -5.590726478180136e-16,
+            2.180264187941584e-15
+          ]
+        }
+      }
+    },
+    "match_error": 6.371874870184785e-13,
+    "mean_axis_posterior_weight_total_variation": 0.03603227910528643,
+    "mean_same_top4_Q_W": 3.6315789473684212,
+    "2025": {
+      "fixed": {
+        "races": 23,
+        "axis_events": 15,
+        "hole_events": 7,
+        "hole_n": 7,
+        "Q": {
+          "cand_hole": 1,
+          "cand_partner": 20,
+          "form_hit": 6,
+          "form_hole": 1,
+          "pair_hit": 6,
+          "pair_hole": 1,
+          "union_hole": 2,
+          "union_partner": 21,
+          "cond_nll": 3.84314316240675,
+          "axis_nll": 3.287444974411677,
+          "cond_brier": 0.10927569614629347
+        },
+        "X_A": {
+          "cand_hole": 2,
+          "cand_partner": 21,
+          "form_hit": 6,
+          "form_hole": 2,
+          "pair_hit": 3,
+          "pair_hole": 0,
+          "union_hole": 2,
+          "union_partner": 21,
+          "cond_nll": 3.916854883909497,
+          "axis_nll": 3.376627474709043,
+          "cond_brier": 0.11179626139339112
+        },
+        "X_M": {
+          "cand_hole": 2,
+          "cand_partner": 20,
+          "form_hit": 6,
+          "form_hole": 1,
+          "pair_hit": 7,
+          "pair_hole": 1,
+          "union_hole": 3,
+          "union_partner": 24,
+          "cond_nll": 3.817583909070942,
+          "axis_nll": 3.321061408272391,
+          "cond_brier": 0.10906577982432746
+        },
+        "P0": {
+          "cand_hole": 1,
+          "cand_partner": 17,
+          "form_hit": 4,
+          "form_hole": 1,
+          "pair_hit": 4,
+          "pair_hole": 1,
+          "union_hole": 1,
+          "union_partner": 19,
+          "cond_nll": 3.969950604743317,
+          "axis_nll": 3.378974078288835,
+          "cond_brier": 0.11161551691202365
+        },
+        "X_P": {
+          "cand_hole": 1,
+          "cand_partner": 16,
+          "form_hit": 2,
+          "form_hole": 0,
+          "pair_hit": 2,
+          "pair_hole": 0,
+          "union_hole": 2,
+          "union_partner": 19,
+          "cond_nll": 4.007439790894149,
+          "axis_nll": 3.3934279577227153,
+          "cond_brier": 0.11303719150564497
+        },
+        "I": {
+          "cand_hole": 1,
+          "cand_partner": 20,
+          "form_hit": 6,
+          "form_hole": 1,
+          "pair_hit": 7,
+          "pair_hole": 1,
+          "union_hole": 1,
+          "union_partner": 22,
+          "cond_nll": 3.975249301291829,
+          "axis_nll": 3.3161583384428637,
+          "cond_brier": 0.11162688289969983
+        },
+        "B": {
+          "cand_hole": 1,
+          "cand_partner": 19,
+          "form_hit": 5,
+          "form_hole": 1,
+          "pair_hit": 7,
+          "pair_hole": 1,
+          "union_hole": 2,
+          "union_partner": 22,
+          "cond_nll": 3.86164557489227,
+          "axis_nll": 3.3046741089284324,
+          "cond_brier": 0.10969577888735757
+        },
+        "W": {
+          "cand_hole": 1,
+          "cand_partner": 20,
+          "form_hit": 6,
+          "form_hole": 1,
+          "pair_hit": 7,
+          "pair_hole": 1,
+          "union_hole": 3,
+          "union_partner": 23,
+          "cond_nll": 3.8435443312348374,
+          "axis_nll": 3.299737856098809,
+          "cond_brier": 0.1091285737347582
+        },
+        "M": {
+          "cand_hole": 1,
+          "cand_partner": 20,
+          "form_hit": 6,
+          "form_hole": 1,
+          "pair_hit": 7,
+          "pair_hole": 1,
+          "union_hole": 3,
+          "union_partner": 23,
+          "cond_nll": 3.845743688770145,
+          "axis_nll": 3.301172219708757,
+          "cond_brier": 0.10935738951336613
+        },
+        "W_minus_Q": {
+          "cand_hole": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": 0.0004011688280868064,
+            "CI": [
+              -0.07202533484333573,
+              0.05360589980247388
+            ]
+          },
+          "axis_nll": {
+            "delta": 0.012292881687131824,
+            "CI": [
+              -0.047025344833916044,
+              0.061749997591749484
+            ]
+          }
+        },
+        "W_minus_B": {
+          "cand_hole": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.01810124365743316,
+            "CI": [
+              -0.07130472140261078,
+              0.02497666848627218
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.004936252829624469,
+            "CI": [
+              -0.05101361857064637,
+              0.03251006933942581
+            ]
+          }
+        },
+        "W_minus_I": {
+          "cand_hole": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.13170497005699155,
+            "CI": [
+              -0.3265055355975742,
+              0.05222484092603387
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.01642048234405507,
+            "CI": [
+              -0.16003198970152627,
+              0.10996863286504184
+            ]
+          }
+        },
+        "W_minus_M": {
+          "cand_hole": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.002199357535308888,
+            "CI": [
+              -0.042889708238102967,
+              0.02688679607460701
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.001434363609947963,
+            "CI": [
+              -0.02689851437431772,
+              0.017168599254601007
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "races": 71,
+        "axis_events": 29,
+        "hole_events": 17,
+        "hole_n": 19,
+        "Q": {
+          "cand_hole": 3,
+          "cand_partner": 29,
+          "form_hit": 8,
+          "form_hole": 1,
+          "pair_hit": 6,
+          "pair_hole": 1,
+          "union_hole": 3,
+          "union_partner": 32,
+          "cond_nll": 4.232591243797978,
+          "axis_nll": 2.3849696260372464,
+          "cond_brier": 0.11560165842413675
+        },
+        "X_A": {
+          "cand_hole": 4,
+          "cand_partner": 29,
+          "form_hit": 7,
+          "form_hole": 1,
+          "pair_hit": 5,
+          "pair_hole": 1,
+          "union_hole": 5,
+          "union_partner": 34,
+          "cond_nll": 4.295556253136142,
+          "axis_nll": 2.413104503074455,
+          "cond_brier": 0.11729541093523506
+        },
+        "X_M": {
+          "cand_hole": 3,
+          "cand_partner": 28,
+          "form_hit": 7,
+          "form_hole": 1,
+          "pair_hit": 7,
+          "pair_hole": 0,
+          "union_hole": 6,
+          "union_partner": 37,
+          "cond_nll": 4.248521301482626,
+          "axis_nll": 2.3679540135412678,
+          "cond_brier": 0.11691313203012582
+        },
+        "P0": {
+          "cand_hole": 2,
+          "cand_partner": 27,
+          "form_hit": 5,
+          "form_hole": 1,
+          "pair_hit": 5,
+          "pair_hole": 1,
+          "union_hole": 3,
+          "union_partner": 32,
+          "cond_nll": 4.272555890212924,
+          "axis_nll": 2.412920959898384,
+          "cond_brier": 0.11656075711453114
+        },
+        "X_P": {
+          "cand_hole": 4,
+          "cand_partner": 29,
+          "form_hit": 6,
+          "form_hole": 3,
+          "pair_hit": 6,
+          "pair_hole": 2,
+          "union_hole": 5,
+          "union_partner": 34,
+          "cond_nll": 4.239627731753934,
+          "axis_nll": 2.393980363736167,
+          "cond_brier": 0.11588141038933393
+        },
+        "I": {
+          "cand_hole": 3,
+          "cand_partner": 30,
+          "form_hit": 8,
+          "form_hole": 1,
+          "pair_hit": 8,
+          "pair_hole": 1,
+          "union_hole": 4,
+          "union_partner": 35,
+          "cond_nll": 4.260251742575975,
+          "axis_nll": 2.3829469706249213,
+          "cond_brier": 0.11598540057424764
+        },
+        "B": {
+          "cand_hole": 3,
+          "cand_partner": 28,
+          "form_hit": 7,
+          "form_hole": 1,
+          "pair_hit": 7,
+          "pair_hole": 1,
+          "union_hole": 3,
+          "union_partner": 33,
+          "cond_nll": 4.228906464541987,
+          "axis_nll": 2.378828281295912,
+          "cond_brier": 0.11558697514023342
+        },
+        "W": {
+          "cand_hole": 2,
+          "cand_partner": 29,
+          "form_hit": 8,
+          "form_hole": 1,
+          "pair_hit": 7,
+          "pair_hole": 1,
+          "union_hole": 5,
+          "union_partner": 37,
+          "cond_nll": 4.2263327295691315,
+          "axis_nll": 2.3748088572550596,
+          "cond_brier": 0.11574017634002359
+        },
+        "M": {
+          "cand_hole": 2,
+          "cand_partner": 29,
+          "form_hit": 8,
+          "form_hole": 1,
+          "pair_hit": 7,
+          "pair_hole": 1,
+          "union_hole": 5,
+          "union_partner": 37,
+          "cond_nll": 4.226777257996717,
+          "axis_nll": 2.374990425204349,
+          "cond_brier": 0.11574219263234682
+        },
+        "W_minus_Q": {
+          "cand_hole": {
+            "delta": -0.05263157894736842,
+            "CI": [
+              -0.2,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.006258514228845862,
+            "CI": [
+              -0.05931872669451328,
+              0.04432733485688741
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.010160768782185905,
+            "CI": [
+              -0.03421729731130083,
+              0.014432981411345101
+            ]
+          }
+        },
+        "W_minus_B": {
+          "cand_hole": {
+            "delta": -0.05263157894736842,
+            "CI": [
+              -0.2,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.002573734972855524,
+            "CI": [
+              -0.04247150436921329,
+              0.0370762675025531
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.004019424040850956,
+            "CI": [
+              -0.024125289109141357,
+              0.014682706648960526
+            ]
+          }
+        },
+        "W_minus_I": {
+          "cand_hole": {
+            "delta": -0.05263157894736842,
+            "CI": [
+              -0.2,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.03391901300684207,
+            "CI": [
+              -0.17126020317136278,
+              0.09874180631036351
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.008138113369860946,
+            "CI": [
+              -0.06985605252975513,
+              0.05423275389188349
+            ]
+          }
+        },
+        "W_minus_M": {
+          "cand_hole": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.00044452842758298966,
+            "CI": [
+              -0.021153957580298203,
+              0.013136006834202086
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.00018156794928846147,
+            "CI": [
+              -0.0083931420718727,
+              0.005293137707176775
+            ]
+          }
+        }
+      },
+      "all": {
+        "races": 71,
+        "n": 1112,
+        "holes": 77,
+        "Q": {
+          "brier": 0.14188368157592215,
+          "top3": 76,
+          "hole": 19,
+          "trio_nll": 5.5846198043437445
+        },
+        "X_A": {
+          "brier": 0.1445709930615027,
+          "top3": 72,
+          "hole": 19,
+          "trio_nll": 5.70165108050014
+        },
+        "X_M": {
+          "brier": 0.14100757402196568,
+          "top3": 79,
+          "hole": 18,
+          "trio_nll": 5.572127532148242
+        },
+        "P0": {
+          "brier": 0.1435700463114888,
+          "top3": 75,
+          "hole": 18,
+          "trio_nll": 5.655076488228331
+        },
+        "X_P": {
+          "brier": 0.14423524695993317,
+          "top3": 77,
+          "hole": 21,
+          "trio_nll": 5.695708113752901
+        },
+        "I": {
+          "brier": 0.1415802097503514,
+          "top3": 82,
+          "hole": 22,
+          "trio_nll": 5.581945094737359
+        },
+        "B": {
+          "brier": 0.1417750064014148,
+          "top3": 75,
+          "hole": 19,
+          "trio_nll": 5.588393941615765
+        },
+        "W": {
+          "brier": 0.14135698250205414,
+          "top3": 82,
+          "hole": 18,
+          "trio_nll": 5.570633507166946
+        },
+        "M": {
+          "brier": 0.14135698250205372,
+          "top3": 82,
+          "hole": 18,
+          "trio_nll": 5.5693787216647745
+        },
+        "W_minus_Q": {
+          "trio_nll": {
+            "delta": -0.013986297176798198,
+            "CI": [
+              -0.047570052571638516,
+              0.021131216795984915
+            ]
+          },
+          "hole": {
+            "delta": -0.012987012987012988,
+            "CI": [
+              -0.05063291139240506,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": -0.0005266990738680402,
+            "CI": [
+              -0.0013905808729048393,
+              0.00039000575896719466
+            ]
+          }
+        },
+        "W_minus_B": {
+          "trio_nll": {
+            "delta": -0.01776043444881799,
+            "CI": [
+              -0.04294848812988364,
+              0.009166796146265758
+            ]
+          },
+          "hole": {
+            "delta": -0.012987012987012988,
+            "CI": [
+              -0.05128205128205128,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": -0.00041802389936069345,
+            "CI": [
+              -0.0011180431921053626,
+              0.0002929740757540068
+            ]
+          }
+        },
+        "W_minus_I": {
+          "trio_nll": {
+            "delta": -0.01131158757041062,
+            "CI": [
+              -0.09581247101682412,
+              0.07695903981408782
+            ]
+          },
+          "hole": {
+            "delta": -0.05194805194805195,
+            "CI": [
+              -0.125,
+              0.0136986301369863
+            ]
+          },
+          "brier": {
+            "delta": -0.00022322724829726355,
+            "CI": [
+              -0.0022332176672990663,
+              0.0018545280626199184
+            ]
+          }
+        },
+        "W_minus_M": {
+          "trio_nll": {
+            "delta": 0.0012547855021717996,
+            "CI": [
+              -0.009399640711560324,
+              0.010106343479412078
+            ]
+          },
+          "hole": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": 4.057786970284903e-16,
+            "CI": [
+              -1.415857181942336e-15,
+              2.3830072540950584e-15
+            ]
+          }
+        }
+      }
+    },
+    "2026": {
+      "fixed": {
+        "races": 15,
+        "axis_events": 8,
+        "hole_events": 7,
+        "hole_n": 10,
+        "Q": {
+          "cand_hole": 3,
+          "cand_partner": 7,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 4,
+          "union_partner": 8,
+          "cond_nll": 4.4511946934539495,
+          "axis_nll": 3.098106786191984,
+          "cond_brier": 0.12886888690379963
+        },
+        "X_A": {
+          "cand_hole": 4,
+          "cand_partner": 8,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 1,
+          "pair_hole": 1,
+          "union_hole": 6,
+          "union_partner": 10,
+          "cond_nll": 4.23304522611612,
+          "axis_nll": 3.0219595228225207,
+          "cond_brier": 0.12320315292139106
+        },
+        "X_M": {
+          "cand_hole": 2,
+          "cand_partner": 5,
+          "form_hit": 0,
+          "form_hole": 0,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 5,
+          "union_partner": 9,
+          "cond_nll": 4.473981809146606,
+          "axis_nll": 3.129367569533282,
+          "cond_brier": 0.13050688002893002
+        },
+        "P0": {
+          "cand_hole": 3,
+          "cand_partner": 7,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 3,
+          "union_partner": 7,
+          "cond_nll": 4.491601257045102,
+          "axis_nll": 3.090615001589436,
+          "cond_brier": 0.12847940220190948
+        },
+        "X_P": {
+          "cand_hole": 3,
+          "cand_partner": 7,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 4,
+          "union_partner": 9,
+          "cond_nll": 4.591070436506908,
+          "axis_nll": 3.1759102291707335,
+          "cond_brier": 0.12965438659698647
+        },
+        "I": {
+          "cand_hole": 3,
+          "cand_partner": 7,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 4,
+          "union_partner": 8,
+          "cond_nll": 4.374376619148132,
+          "axis_nll": 3.0898048739650363,
+          "cond_brier": 0.1282818095293018
+        },
+        "B": {
+          "cand_hole": 3,
+          "cand_partner": 7,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 3,
+          "union_partner": 7,
+          "cond_nll": 4.422898180106772,
+          "axis_nll": 3.082853702999886,
+          "cond_brier": 0.12791450990462327
+        },
+        "W": {
+          "cand_hole": 3,
+          "cand_partner": 7,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 4,
+          "union_partner": 8,
+          "cond_nll": 4.438536172638281,
+          "axis_nll": 3.086932039253385,
+          "cond_brier": 0.12864657884679068
+        },
+        "M": {
+          "cand_hole": 3,
+          "cand_partner": 7,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 4,
+          "union_partner": 8,
+          "cond_nll": 4.447870454751752,
+          "axis_nll": 3.0919103230472387,
+          "cond_brier": 0.12885695349806903
+        },
+        "W_minus_Q": {
+          "cand_hole": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.012658520815668428,
+            "CI": [
+              -0.0930605560385391,
+              0.0459039867900689
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.0111747469385993,
+            "CI": [
+              -0.06074821210777892,
+              0.03587785875144007
+            ]
+          }
+        },
+        "W_minus_B": {
+          "cand_hole": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": 0.015637992531509326,
+            "CI": [
+              -0.04530219144428375,
+              0.07236055057872437
+            ]
+          },
+          "axis_nll": {
+            "delta": 0.0040783362534985955,
+            "CI": [
+              -0.030959071215743535,
+              0.03897098452282926
+            ]
+          }
+        },
+        "W_minus_I": {
+          "cand_hole": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": 0.06415955349014918,
+            "CI": [
+              -0.1314842421742579,
+              0.25050802162638075
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.0028728347116506957,
+            "CI": [
+              -0.1265364960129616,
+              0.13092737548110067
+            ]
+          }
+        },
+        "W_minus_M": {
+          "cand_hole": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.009334282113470704,
+            "CI": [
+              -0.055727891551705,
+              0.01707297327701952
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.004978283793853703,
+            "CI": [
+              -0.03049096374951256,
+              0.010413860055256803
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "races": 63,
+        "axis_events": 23,
+        "hole_events": 18,
+        "hole_n": 27,
+        "Q": {
+          "cand_hole": 7,
+          "cand_partner": 20,
+          "form_hit": 3,
+          "form_hole": 1,
+          "pair_hit": 3,
+          "pair_hole": 1,
+          "union_hole": 10,
+          "union_partner": 24,
+          "cond_nll": 4.493341800385193,
+          "axis_nll": 2.2970200497381073,
+          "cond_brier": 0.11486648353709952
+        },
+        "X_A": {
+          "cand_hole": 9,
+          "cand_partner": 18,
+          "form_hit": 2,
+          "form_hole": 2,
+          "pair_hit": 2,
+          "pair_hole": 1,
+          "union_hole": 10,
+          "union_partner": 24,
+          "cond_nll": 4.51922366732789,
+          "axis_nll": 2.3292924519160265,
+          "cond_brier": 0.11562309348108943
+        },
+        "X_M": {
+          "cand_hole": 6,
+          "cand_partner": 18,
+          "form_hit": 3,
+          "form_hole": 0,
+          "pair_hit": 4,
+          "pair_hole": 2,
+          "union_hole": 12,
+          "union_partner": 28,
+          "cond_nll": 4.478657928804722,
+          "axis_nll": 2.28349644991473,
+          "cond_brier": 0.11603029026662166
+        },
+        "P0": {
+          "cand_hole": 8,
+          "cand_partner": 21,
+          "form_hit": 4,
+          "form_hole": 2,
+          "pair_hit": 4,
+          "pair_hole": 2,
+          "union_hole": 9,
+          "union_partner": 22,
+          "cond_nll": 4.504222029615293,
+          "axis_nll": 2.2860702962756343,
+          "cond_brier": 0.11474133614950537
+        },
+        "X_P": {
+          "cand_hole": 8,
+          "cand_partner": 19,
+          "form_hit": 2,
+          "form_hole": 1,
+          "pair_hit": 1,
+          "pair_hole": 0,
+          "union_hole": 10,
+          "union_partner": 24,
+          "cond_nll": 4.593557681518281,
+          "axis_nll": 2.325457389971113,
+          "cond_brier": 0.11595745151275424
+        },
+        "I": {
+          "cand_hole": 6,
+          "cand_partner": 17,
+          "form_hit": 1,
+          "form_hole": 0,
+          "pair_hit": 2,
+          "pair_hole": 0,
+          "union_hole": 10,
+          "union_partner": 24,
+          "cond_nll": 4.500440964595243,
+          "axis_nll": 2.273568912861509,
+          "cond_brier": 0.11486616694345826
+        },
+        "B": {
+          "cand_hole": 7,
+          "cand_partner": 20,
+          "form_hit": 3,
+          "form_hole": 1,
+          "pair_hit": 3,
+          "pair_hole": 1,
+          "union_hole": 9,
+          "union_partner": 23,
+          "cond_nll": 4.484089759486943,
+          "axis_nll": 2.287947180847285,
+          "cond_brier": 0.11471667439680021
+        },
+        "W": {
+          "cand_hole": 7,
+          "cand_partner": 21,
+          "form_hit": 4,
+          "form_hole": 1,
+          "pair_hit": 3,
+          "pair_hole": 1,
+          "union_hole": 9,
+          "union_partner": 23,
+          "cond_nll": 4.472274398976057,
+          "axis_nll": 2.279297320340949,
+          "cond_brier": 0.1147854073152499
+        },
+        "M": {
+          "cand_hole": 7,
+          "cand_partner": 21,
+          "form_hit": 4,
+          "form_hole": 1,
+          "pair_hit": 4,
+          "pair_hole": 1,
+          "union_hole": 9,
+          "union_partner": 23,
+          "cond_nll": 4.470599220071556,
+          "axis_nll": 2.278685747090108,
+          "cond_brier": 0.11480409281311997
+        },
+        "W_minus_Q": {
+          "cand_hole": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.021067401409135347,
+            "CI": [
+              -0.06849524955950793,
+              0.029376281301408527
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.017722729397158368,
+            "CI": [
+              -0.04121415801778003,
+              0.006995672810828758
+            ]
+          }
+        },
+        "W_minus_B": {
+          "cand_hole": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.011815360510884918,
+            "CI": [
+              -0.04977993391611528,
+              0.02919839340873751
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.008649860506336138,
+            "CI": [
+              -0.027493972691186162,
+              0.010627774237812875
+            ]
+          }
+        },
+        "W_minus_I": {
+          "cand_hole": {
+            "delta": 0.037037037037037035,
+            "CI": [
+              0.0,
+              0.13043478260869565
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.028166565619185114,
+            "CI": [
+              -0.12079145647454587,
+              0.07729955832905532
+            ]
+          },
+          "axis_nll": {
+            "delta": 0.0057284074794402,
+            "CI": [
+              -0.03626311525501405,
+              0.05279890557381424
+            ]
+          }
+        },
+        "W_minus_M": {
+          "cand_hole": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": 0.0016751789045015093,
+            "CI": [
+              -0.012573382701665217,
+              0.012966702087846987
+            ]
+          },
+          "axis_nll": {
+            "delta": 0.0006115732508405002,
+            "CI": [
+              -0.004549025829310518,
+              0.005004918986194445
+            ]
+          }
+        }
+      },
+      "all": {
+        "races": 63,
+        "n": 1008,
+        "holes": 82,
+        "Q": {
+          "brier": 0.1462140150683525,
+          "top3": 66,
+          "hole": 19,
+          "trio_nll": 6.006912442846059
+        },
+        "X_A": {
+          "brier": 0.1489324424380951,
+          "top3": 59,
+          "hole": 18,
+          "trio_nll": 6.08639819882947
+        },
+        "X_M": {
+          "brier": 0.14708059663545217,
+          "top3": 65,
+          "hole": 15,
+          "trio_nll": 6.009608861691389
+        },
+        "P0": {
+          "brier": 0.1455058475486283,
+          "top3": 65,
+          "hole": 18,
+          "trio_nll": 6.005291152582454
+        },
+        "X_P": {
+          "brier": 0.1470272934375296,
+          "top3": 61,
+          "hole": 17,
+          "trio_nll": 6.0858155857739495
+        },
+        "I": {
+          "brier": 0.14526304583366945,
+          "top3": 65,
+          "hole": 17,
+          "trio_nll": 6.0059088296109095
+        },
+        "B": {
+          "brier": 0.1459308767180055,
+          "top3": 64,
+          "hole": 19,
+          "trio_nll": 5.986586545297832
+        },
+        "W": {
+          "brier": 0.1456692526628732,
+          "top3": 67,
+          "hole": 19,
+          "trio_nll": 5.969124165623283
+        },
+        "M": {
+          "brier": 0.14566925266287212,
+          "top3": 67,
+          "hole": 19,
+          "trio_nll": 5.9775383962579856
+        },
+        "W_minus_Q": {
+          "trio_nll": {
+            "delta": -0.03778827722277588,
+            "CI": [
+              -0.08331682928685871,
+              0.006468988702443496
+            ]
+          },
+          "hole": {
+            "delta": 0.0,
+            "CI": [
+              -0.04054054054054054,
+              0.0410958904109589
+            ]
+          },
+          "brier": {
+            "delta": -0.0005447624054792631,
+            "CI": [
+              -0.0015370221981095007,
+              0.0004446016861255804
+            ]
+          }
+        },
+        "W_minus_B": {
+          "trio_nll": {
+            "delta": -0.017462379674546516,
+            "CI": [
+              -0.05365256860694973,
+              0.01994872027314733
+            ]
+          },
+          "hole": {
+            "delta": 0.0,
+            "CI": [
+              -0.04054054054054054,
+              0.0410958904109589
+            ]
+          },
+          "brier": {
+            "delta": -0.00026162405513231913,
+            "CI": [
+              -0.0010496640615172423,
+              0.0005314953195303169
+            ]
+          }
+        },
+        "W_minus_I": {
+          "trio_nll": {
+            "delta": -0.03678466398762358,
+            "CI": [
+              -0.12538345755139685,
+              0.051108260688837025
+            ]
+          },
+          "hole": {
+            "delta": 0.024390243902439025,
+            "CI": [
+              -0.025974025974025976,
+              0.08384789156626488
+            ]
+          },
+          "brier": {
+            "delta": 0.00040620682920377904,
+            "CI": [
+              -0.001107022793839035,
+              0.002083826041677615
+            ]
+          }
+        },
+        "W_minus_M": {
+          "trio_nll": {
+            "delta": -0.008414230634699961,
+            "CI": [
+              -0.02208048229826022,
+              0.004186754610562528
+            ]
+          },
+          "hole": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "brier": {
+            "delta": 1.076960390355633e-15,
+            "CI": [
+              -4.743453553167803e-16,
+              3.284252830011116e-15
+            ]
+          }
+        }
+      }
+    },
+    "gate": false
+  },
+  "historical_gate": false,
+  "production_gate": false
+}

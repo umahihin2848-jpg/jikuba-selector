@@ -1,0 +1,1 @@
+race_id,horse_no,horse_id,race_date,source_type,source_ref,recorded_at,timing_uncertainty_sec,t800,t600,t400,t200,tfinish,official_last3f,official_finish_time,actual_path_800_600,actual_path_600_400,actual_path_400_200,actual_path_200_finish

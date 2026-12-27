@@ -1,0 +1,4129 @@
+{
+  "old_audit": {
+    "archive_races": 973,
+    "scope_integrity": 12,
+    "accepted": 961,
+    "axis_archive": 271,
+    "axis_accepted": 266
+  },
+  "corrected_audit": {
+    "archive_races": 344,
+    "accepted": 344
+  },
+  "old_archive": {
+    "base_final": {
+      "races": 738,
+      "horses": 11543,
+      "coeff": [
+        0.09708138072834455,
+        0.11963064292844285,
+        -0.5067423323102213,
+        -0.07914587408686871
+      ]
+    },
+    "calibration_oof": [
+      {
+        "year": 2019,
+        "train_end": 2018,
+        "base_train": {
+          "races": 180,
+          "horses": 2781,
+          "coeff": [
+            0.03867012682917413,
+            0.04687849557619235,
+            -0.6497829306979411,
+            -0.1089842040909289
+          ]
+        },
+        "calibration_contexts": 258,
+        "calibration_races": 86
+      },
+      {
+        "year": 2020,
+        "train_end": 2019,
+        "base_train": {
+          "races": 266,
+          "horses": 4104,
+          "coeff": [
+            0.15994061619779792,
+            0.07345841213021051,
+            -0.518334998650679,
+            -0.12330389104250952
+          ]
+        },
+        "calibration_contexts": 267,
+        "calibration_races": 89
+      },
+      {
+        "year": 2021,
+        "train_end": 2020,
+        "base_train": {
+          "races": 355,
+          "horses": 5519,
+          "coeff": [
+            0.15228906714356258,
+            0.06782349344151847,
+            -0.49518990791467826,
+            -0.09162238114602925
+          ]
+        },
+        "calibration_contexts": 273,
+        "calibration_races": 91
+      },
+      {
+        "year": 2022,
+        "train_end": 2021,
+        "base_train": {
+          "races": 446,
+          "horses": 6962,
+          "coeff": [
+            0.1564552327496456,
+            0.06504291978043296,
+            -0.4681619029182002,
+            -0.08656294424999614
+          ]
+        },
+        "calibration_contexts": 297,
+        "calibration_races": 99
+      },
+      {
+        "year": 2023,
+        "train_end": 2022,
+        "base_train": {
+          "races": 545,
+          "horses": 8516,
+          "coeff": [
+            0.1650916306085928,
+            0.07480063238900427,
+            -0.4528092645733601,
+            -0.05713824137042218
+          ]
+        },
+        "calibration_contexts": 300,
+        "calibration_races": 100
+      },
+      {
+        "year": 2024,
+        "train_end": 2023,
+        "base_train": {
+          "races": 645,
+          "horses": 10075,
+          "coeff": [
+            0.12936041247871183,
+            0.1090878391382465,
+            -0.4699102897349431,
+            -0.06818335976545643
+          ]
+        },
+        "calibration_contexts": 279,
+        "calibration_races": 93
+      }
+    ],
+    "final_coeffs": {
+      "T": [
+        -0.07823150881922887
+      ],
+      "H": [
+        -0.14760212867478054,
+        -0.038699398790169884,
+        -0.23249782145386702
+      ],
+      "D": [
+        -0.14868450949145734,
+        -0.12318886014350927,
+        -0.15640627435137075,
+        -0.32805136012511654,
+        0.3452913797000236
+      ]
+    },
+    "final": {
+      "fixed": {
+        "contexts": 45,
+        "axis_events": 29,
+        "hole_events": 19,
+        "hole_partners": 23,
+        "days": 42,
+        "avg_axis_q": 0.4403555978123833,
+        "actual_axis_rate": 0.6444444444444445,
+        "B": {
+          "hit": 5,
+          "hole_hit": 0,
+          "hole_union": 7,
+          "any_hole_event": 7,
+          "all_hole_event": 4,
+          "both_partner_event": 6,
+          "both_partner_hole_event": 1,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.30434782608695654,
+          "conditional_hit_rate": 0.1724137931034483,
+          "axis_nll": 3.4656615354683757,
+          "cond_nll": 4.190299659193209,
+          "hole_prob": 0.013080638613749633,
+          "union_size": 5.266666666666667,
+          "tail_brier": 0.5073391287082154,
+          "conditional_mass": 0.24431606426523514,
+          "conditional_ECE": 0.07190227116178684,
+          "tail_mass": 0.7669568856625355,
+          "actual_tail_rate": 0.8620689655172413
+        },
+        "T": {
+          "hit": 5,
+          "hole_hit": 0,
+          "hole_union": 7,
+          "any_hole_event": 7,
+          "all_hole_event": 4,
+          "both_partner_event": 6,
+          "both_partner_hole_event": 1,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.30434782608695654,
+          "conditional_hit_rate": 0.1724137931034483,
+          "axis_nll": 3.4645617855784803,
+          "cond_nll": 4.188593150743372,
+          "hole_prob": 0.013162884669512986,
+          "union_size": 5.266666666666667,
+          "tail_brier": 0.5040866874271712,
+          "conditional_mass": 0.2266366467626716,
+          "conditional_ECE": 0.054222853659223316,
+          "tail_mass": 0.7833299344776269,
+          "actual_tail_rate": 0.8620689655172413
+        },
+        "H": {
+          "hit": 5,
+          "hole_hit": 0,
+          "hole_union": 7,
+          "any_hole_event": 7,
+          "all_hole_event": 4,
+          "both_partner_event": 6,
+          "both_partner_hole_event": 1,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.30434782608695654,
+          "conditional_hit_rate": 0.1724137931034483,
+          "axis_nll": 3.464297610980792,
+          "cond_nll": 4.188183224643508,
+          "hole_prob": 0.013284065057747643,
+          "union_size": 5.155555555555556,
+          "tail_brier": 0.5010552562208271,
+          "conditional_mass": 0.22589053658005187,
+          "conditional_ECE": 0.05347674347660358,
+          "tail_mass": 0.7821133472314646,
+          "actual_tail_rate": 0.8620689655172413
+        },
+        "D": {
+          "hit": 4,
+          "hole_hit": 0,
+          "hole_union": 7,
+          "any_hole_event": 7,
+          "all_hole_event": 4,
+          "both_partner_event": 5,
+          "both_partner_hole_event": 1,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.30434782608695654,
+          "conditional_hit_rate": 0.13793103448275862,
+          "axis_nll": 3.469771287517381,
+          "cond_nll": 4.1966768606485605,
+          "hole_prob": 0.013076087300941236,
+          "union_size": 4.977777777777778,
+          "tail_brier": 0.5060206243431679,
+          "conditional_mass": 0.22903275116013463,
+          "conditional_ECE": 0.09110171667737607,
+          "tail_mass": 0.7768347409566433,
+          "actual_tail_rate": 0.8620689655172413
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.0017065084498376051,
+            "CI": [
+              -0.019320698397515303,
+              0.01785585875090629
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.001099749889895395,
+            "CI": [
+              -0.013339850923162932,
+              0.01104635734192288
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.00040992609986267094,
+            "CI": [
+              -0.0263164543199209,
+              0.029504014384813135
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.00026417459768926694,
+            "CI": [
+              -0.017604761397926202,
+              0.01934057698995564
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.008083709905189715,
+            "CI": [
+              -0.011192084946386387,
+              0.026790552667213655
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0052095019389000186,
+            "CI": [
+              -0.007273182175633041,
+              0.01799696388418672
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.008493636005052386,
+            "CI": [
+              -0.012458390899068628,
+              0.027376690703559275
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.005473676536589285,
+            "CI": [
+              -0.007246063650063107,
+              0.01736811444584604
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "contexts": 151,
+        "axis_events": 58,
+        "hole_events": 37,
+        "hole_partners": 47,
+        "days": 117,
+        "avg_axis_q": 0.4204723073942876,
+        "actual_axis_rate": 0.3841059602649007,
+        "B": {
+          "hit": 12,
+          "hole_hit": 2,
+          "hole_union": 17,
+          "any_hole_event": 16,
+          "all_hole_event": 10,
+          "both_partner_event": 20,
+          "both_partner_hole_event": 7,
+          "hole_exact_rate": 0.05405405405405406,
+          "hole_union_rate": 0.3617021276595745,
+          "conditional_hit_rate": 0.20689655172413793,
+          "axis_nll": 2.2656043750824395,
+          "cond_nll": 4.219810210647228,
+          "hole_prob": 0.013671861518066113,
+          "union_size": 5.298013245033113,
+          "tail_brier": 0.5417896144605161,
+          "conditional_mass": 0.224613221437606,
+          "conditional_ECE": 0.0177166697134681,
+          "tail_mass": 0.7854394011479416,
+          "actual_tail_rate": 0.8275862068965517
+        },
+        "T": {
+          "hit": 12,
+          "hole_hit": 2,
+          "hole_union": 17,
+          "any_hole_event": 16,
+          "all_hole_event": 10,
+          "both_partner_event": 20,
+          "both_partner_hole_event": 7,
+          "hole_exact_rate": 0.05405405405405406,
+          "hole_union_rate": 0.3617021276595745,
+          "conditional_hit_rate": 0.20689655172413793,
+          "axis_nll": 2.2656680313810535,
+          "cond_nll": 4.219975936528102,
+          "hole_prob": 0.01353712472621569,
+          "union_size": 5.298013245033113,
+          "tail_brier": 0.541383005831539,
+          "conditional_mass": 0.20882308259853546,
+          "conditional_ECE": 0.006955023306560856,
+          "tail_mass": 0.8000786000252517,
+          "actual_tail_rate": 0.8275862068965517
+        },
+        "H": {
+          "hit": 12,
+          "hole_hit": 2,
+          "hole_union": 17,
+          "any_hole_event": 16,
+          "all_hole_event": 10,
+          "both_partner_event": 20,
+          "both_partner_hole_event": 7,
+          "hole_exact_rate": 0.05405405405405406,
+          "hole_union_rate": 0.3617021276595745,
+          "conditional_hit_rate": 0.20689655172413793,
+          "axis_nll": 2.2639577755895726,
+          "cond_nll": 4.215523374036488,
+          "hole_prob": 0.013717926363500494,
+          "union_size": 5.125827814569536,
+          "tail_brier": 0.5369278033686145,
+          "conditional_mass": 0.20932466941319994,
+          "conditional_ECE": 0.005023636277965912,
+          "tail_mass": 0.7977485327423379,
+          "actual_tail_rate": 0.8275862068965517
+        },
+        "D": {
+          "hit": 11,
+          "hole_hit": 2,
+          "hole_union": 17,
+          "any_hole_event": 16,
+          "all_hole_event": 10,
+          "both_partner_event": 18,
+          "both_partner_hole_event": 6,
+          "hole_exact_rate": 0.05405405405405406,
+          "hole_union_rate": 0.3617021276595745,
+          "conditional_hit_rate": 0.1896551724137931,
+          "axis_nll": 2.2666428135310355,
+          "cond_nll": 4.222513731435814,
+          "hole_prob": 0.013498540854810434,
+          "union_size": 4.880794701986755,
+          "tail_brier": 0.5413263523943187,
+          "conditional_mass": 0.2120542806300908,
+          "conditional_ECE": 0.02239910821629767,
+          "tail_mass": 0.7927866408309916,
+          "actual_tail_rate": 0.8275862068965517
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0001657258808739463,
+            "CI": [
+              -0.016342290546733626,
+              0.01583389902887447
+            ]
+          },
+          "axis_NLL": {
+            "delta": 6.365629861383662e-05,
+            "CI": [
+              -0.00604108214054236,
+              0.006217932831911337
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.004452562491613578,
+            "CI": [
+              -0.02161509731298378,
+              0.014623756126201305
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.0017102557914807474,
+            "CI": [
+              -0.00852766828263661,
+              0.005346960279432347
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0025377949077126536,
+            "CI": [
+              -0.01118510957385912,
+              0.016009277490986833
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0009747821499823378,
+            "CI": [
+              -0.004072065791028778,
+              0.0062462487275534466
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.006990357399326232,
+            "CI": [
+              -0.007002076951713885,
+              0.020302159169201136
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0026850379414630854,
+            "CI": [
+              -0.0029186847785584277,
+              0.008081177568081122
+            ]
+          }
+        }
+      },
+      "hypothetical": {
+        "contexts": 453,
+        "axis_events": 453,
+        "hole_events": 284,
+        "hole_partners": 346,
+        "days": 117,
+        "avg_axis_q": 0.24907772707773002,
+        "actual_axis_rate": 1.0,
+        "B": {
+          "hit": 108,
+          "hole_hit": 33,
+          "hole_union": 133,
+          "any_hole_event": 126,
+          "all_hole_event": 93,
+          "both_partner_event": 157,
+          "both_partner_hole_event": 65,
+          "hole_exact_rate": 0.11619718309859155,
+          "hole_union_rate": 0.38439306358381503,
+          "conditional_hit_rate": 0.23841059602649006,
+          "axis_nll": 5.7894792019912655,
+          "cond_nll": 4.269110168202262,
+          "hole_prob": 0.014673007080084389,
+          "union_size": 5.509933774834437,
+          "tail_brier": 0.5812899825533343,
+          "conditional_mass": 0.23221445089310588,
+          "conditional_ECE": 0.03860946800340346,
+          "tail_mass": 0.7357722059306092,
+          "actual_tail_rate": 0.7571743929359823
+        },
+        "T": {
+          "hit": 108,
+          "hole_hit": 33,
+          "hole_union": 133,
+          "any_hole_event": 126,
+          "all_hole_event": 93,
+          "both_partner_event": 157,
+          "both_partner_hole_event": 65,
+          "hole_exact_rate": 0.11619718309859155,
+          "hole_union_rate": 0.38439306358381503,
+          "conditional_hit_rate": 0.23841059602649006,
+          "axis_nll": 5.788588145772197,
+          "cond_nll": 4.268219111983193,
+          "hole_prob": 0.014384268461751724,
+          "union_size": 5.509933774834437,
+          "tail_brier": 0.5810090772370344,
+          "conditional_mass": 0.2147785855174693,
+          "conditional_ECE": 0.052446199884704475,
+          "tail_mass": 0.753509593742252,
+          "actual_tail_rate": 0.7571743929359823
+        },
+        "H": {
+          "hit": 108,
+          "hole_hit": 33,
+          "hole_union": 130,
+          "any_hole_event": 123,
+          "all_hole_event": 92,
+          "both_partner_event": 152,
+          "both_partner_hole_event": 62,
+          "hole_exact_rate": 0.11619718309859155,
+          "hole_union_rate": 0.37572254335260113,
+          "conditional_hit_rate": 0.23841059602649006,
+          "axis_nll": 5.792131491719823,
+          "cond_nll": 4.27176245793082,
+          "hole_prob": 0.014398454526975423,
+          "union_size": 5.3907284768211925,
+          "tail_brier": 0.5820503115600054,
+          "conditional_mass": 0.21259582415018802,
+          "conditional_ECE": 0.05872051127580749,
+          "tail_mass": 0.7530480739728652,
+          "actual_tail_rate": 0.7571743929359823
+        },
+        "D": {
+          "hit": 107,
+          "hole_hit": 33,
+          "hole_union": 129,
+          "any_hole_event": 123,
+          "all_hole_event": 89,
+          "both_partner_event": 149,
+          "both_partner_hole_event": 59,
+          "hole_exact_rate": 0.11619718309859155,
+          "hole_union_rate": 0.37283236994219654,
+          "conditional_hit_rate": 0.23620309050772628,
+          "axis_nll": 5.796038547825782,
+          "cond_nll": 4.275669514036779,
+          "hole_prob": 0.014350762175634094,
+          "union_size": 5.373068432671082,
+          "tail_brier": 0.5845402110498772,
+          "conditional_mass": 0.21263076771860462,
+          "conditional_ECE": 0.06324481252550916,
+          "tail_mass": 0.7529759333135084,
+          "actual_tail_rate": 0.7571743929359823
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.0008910562190690592,
+            "CI": [
+              -0.010912815584808798,
+              0.008721209789916284
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.0008910562190690666,
+            "CI": [
+              -0.0109128155848088,
+              0.008721209789916293
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0035433459476271753,
+            "CI": [
+              -0.005364082275990534,
+              0.012579289486250088
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0035433459476271545,
+            "CI": [
+              -0.005364082275990556,
+              0.012579289486250093
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.007450402053585859,
+            "CI": [
+              -0.0028232780236188016,
+              0.018216061742954967
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0074504020535858416,
+            "CI": [
+              -0.0028232780236187947,
+              0.018216061742954932
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0039070561059586836,
+            "CI": [
+              -0.0007791674684988029,
+              0.00860971691219724
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.003907056105958687,
+            "CI": [
+              -0.0007791674684987995,
+              0.00860971691219722
+            ]
+          }
+        }
+      }
+    },
+    "2025": {
+      "fixed": {
+        "contexts": 28,
+        "axis_events": 20,
+        "hole_events": 12,
+        "hole_partners": 13,
+        "days": 25,
+        "avg_axis_q": 0.4261675810973658,
+        "actual_axis_rate": 0.7142857142857143,
+        "B": {
+          "hit": 5,
+          "hole_hit": 0,
+          "hole_union": 4,
+          "any_hole_event": 4,
+          "all_hole_event": 3,
+          "both_partner_event": 5,
+          "both_partner_hole_event": 0,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.3076923076923077,
+          "conditional_hit_rate": 0.25,
+          "axis_nll": 3.6626463766868667,
+          "cond_nll": 4.021967831299858,
+          "hole_prob": 0.014446492008718488,
+          "union_size": 5.25,
+          "tail_brier": 0.4780981249334745,
+          "conditional_mass": 0.2320037363289798,
+          "conditional_ECE": 0.018212787927173818,
+          "tail_mass": 0.777514925225947,
+          "actual_tail_rate": 0.85
+        },
+        "T": {
+          "hit": 5,
+          "hole_hit": 0,
+          "hole_union": 4,
+          "any_hole_event": 4,
+          "all_hole_event": 3,
+          "both_partner_event": 5,
+          "both_partner_hole_event": 0,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.3076923076923077,
+          "conditional_hit_rate": 0.25,
+          "axis_nll": 3.6736855874433405,
+          "cond_nll": 4.037422726358921,
+          "hole_prob": 0.014319919795194832,
+          "union_size": 5.25,
+          "tail_brier": 0.4793034078539919,
+          "conditional_mass": 0.21520107199131427,
+          "conditional_ECE": 0.03479892800868571,
+          "tail_mass": 0.7931811645466003,
+          "actual_tail_rate": 0.85
+        },
+        "H": {
+          "hit": 5,
+          "hole_hit": 0,
+          "hole_union": 4,
+          "any_hole_event": 4,
+          "all_hole_event": 3,
+          "both_partner_event": 5,
+          "both_partner_hole_event": 0,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.3076923076923077,
+          "conditional_hit_rate": 0.25,
+          "axis_nll": 3.674203455610289,
+          "cond_nll": 4.03814774179265,
+          "hole_prob": 0.014398478266550238,
+          "union_size": 5.178571428571429,
+          "tail_brier": 0.4713182188189132,
+          "conditional_mass": 0.21510999425451066,
+          "conditional_ECE": 0.03489000574548931,
+          "tail_mass": 0.7915049028276224,
+          "actual_tail_rate": 0.85
+        },
+        "D": {
+          "hit": 4,
+          "hole_hit": 0,
+          "hole_union": 4,
+          "any_hole_event": 4,
+          "all_hole_event": 3,
+          "both_partner_event": 4,
+          "both_partner_hole_event": 0,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.3076923076923077,
+          "conditional_hit_rate": 0.2,
+          "axis_nll": 3.6847374997970177,
+          "cond_nll": 4.05289540365407,
+          "hole_prob": 0.014039316406727231,
+          "union_size": 5.035714285714286,
+          "tail_brier": 0.48089183827079285,
+          "conditional_mass": 0.2182072978103403,
+          "conditional_ECE": 0.07700553641562471,
+          "tail_mass": 0.7867963255462154,
+          "actual_tail_rate": 0.85
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.01545489505906299,
+            "CI": [
+              -0.005503005183161024,
+              0.038434754737530816
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.011039210756473548,
+            "CI": [
+              -0.004652751182504431,
+              0.027649064840208938
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0007250154337282488,
+            "CI": [
+              -0.02419863630388692,
+              0.03315197382137385
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0005178681669487492,
+            "CI": [
+              -0.017863281769705638,
+              0.023394625370325814
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.015472677295148961,
+            "CI": [
+              -0.0025653410695481754,
+              0.03605098351901033
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.011051912353677798,
+            "CI": [
+              -0.0024189293740649537,
+              0.02649183994213361
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.014747661861420713,
+            "CI": [
+              -0.006305164126484497,
+              0.03267220416770361
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.01053404418672905,
+            "CI": [
+              -0.0043989571390947516,
+              0.02445532560683726
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "contexts": 82,
+        "axis_events": 34,
+        "hole_events": 20,
+        "hole_partners": 24,
+        "days": 68,
+        "avg_axis_q": 0.4210844168926621,
+        "actual_axis_rate": 0.4146341463414634,
+        "B": {
+          "hit": 10,
+          "hole_hit": 1,
+          "hole_union": 10,
+          "any_hole_event": 10,
+          "all_hole_event": 7,
+          "both_partner_event": 14,
+          "both_partner_hole_event": 4,
+          "hole_exact_rate": 0.05,
+          "hole_union_rate": 0.4166666666666667,
+          "conditional_hit_rate": 0.29411764705882354,
+          "axis_nll": 2.308994355494206,
+          "cond_nll": 4.032702906772807,
+          "hole_prob": 0.015012597320238321,
+          "union_size": 5.2073170731707314,
+          "tail_brier": 0.5010201483634648,
+          "conditional_mass": 0.23236283579700853,
+          "conditional_ECE": 0.09100546652292106,
+          "tail_mass": 0.7782055254680146,
+          "actual_tail_rate": 0.8235294117647058
+        },
+        "T": {
+          "hit": 10,
+          "hole_hit": 1,
+          "hole_union": 10,
+          "any_hole_event": 10,
+          "all_hole_event": 7,
+          "both_partner_event": 14,
+          "both_partner_hole_event": 4,
+          "hole_exact_rate": 0.05,
+          "hole_union_rate": 0.4166666666666667,
+          "conditional_hit_rate": 0.29411764705882354,
+          "axis_nll": 2.313661928507676,
+          "cond_nll": 4.043959994628823,
+          "hole_prob": 0.014780871324140799,
+          "union_size": 5.2073170731707314,
+          "tail_brier": 0.5029707586300441,
+          "conditional_mass": 0.2161849182813585,
+          "conditional_ECE": 0.07793272877746502,
+          "tail_mass": 0.7931771949723685,
+          "actual_tail_rate": 0.8235294117647058
+        },
+        "H": {
+          "hit": 10,
+          "hole_hit": 1,
+          "hole_union": 10,
+          "any_hole_event": 10,
+          "all_hole_event": 7,
+          "both_partner_event": 14,
+          "both_partner_hole_event": 4,
+          "hole_exact_rate": 0.05,
+          "hole_union_rate": 0.4166666666666667,
+          "conditional_hit_rate": 0.29411764705882354,
+          "axis_nll": 2.3118398190208618,
+          "cond_nll": 4.039565495278272,
+          "hole_prob": 0.014925352511810246,
+          "union_size": 5.097560975609756,
+          "tail_brier": 0.4944920333417677,
+          "conditional_mass": 0.216535816323243,
+          "conditional_ECE": 0.07758183073558052,
+          "tail_mass": 0.790966448699611,
+          "actual_tail_rate": 0.8235294117647058
+        },
+        "D": {
+          "hit": 9,
+          "hole_hit": 1,
+          "hole_union": 10,
+          "any_hole_event": 10,
+          "all_hole_event": 7,
+          "both_partner_event": 12,
+          "both_partner_hole_event": 3,
+          "hole_exact_rate": 0.05,
+          "hole_union_rate": 0.4166666666666667,
+          "conditional_hit_rate": 0.2647058823529412,
+          "axis_nll": 2.317566995164451,
+          "cond_nll": 4.053378096565751,
+          "hole_prob": 0.014547547470569943,
+          "union_size": 4.865853658536586,
+          "tail_brier": 0.5036046223826721,
+          "conditional_mass": 0.21960133246882146,
+          "conditional_ECE": 0.09351560325778768,
+          "tail_mass": 0.7856413414477887,
+          "actual_tail_rate": 0.8235294117647058
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.01125708785601626,
+            "CI": [
+              -0.009190397876603052,
+              0.03245429315345057
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.004667573013470167,
+            "CI": [
+              -0.004427147801648608,
+              0.013438704898154352
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.004394499350550265,
+            "CI": [
+              -0.02371139534398719,
+              0.016701797325189248
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.001822109486813573,
+            "CI": [
+              -0.010196551485788753,
+              0.006829009717469839
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.009418101936928366,
+            "CI": [
+              -0.0063205417432946375,
+              0.026694023316852195
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.003905066656775171,
+            "CI": [
+              -0.002637357730355181,
+              0.01090865059536494
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.013812601287478632,
+            "CI": [
+              -0.003838881729883259,
+              0.03076783213147819
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.005727176143588745,
+            "CI": [
+              -0.001631988521975897,
+              0.013006670322598106
+            ]
+          }
+        }
+      },
+      "hypothetical": {
+        "contexts": 246,
+        "axis_events": 246,
+        "hole_events": 144,
+        "hole_partners": 172,
+        "days": 68,
+        "avg_axis_q": 0.2603200378395282,
+        "actual_axis_rate": 1.0,
+        "B": {
+          "hit": 72,
+          "hole_hit": 19,
+          "hole_union": 72,
+          "any_hole_event": 68,
+          "all_hole_event": 52,
+          "both_partner_event": 96,
+          "both_partner_hole_event": 32,
+          "hole_exact_rate": 0.13194444444444445,
+          "hole_union_rate": 0.4186046511627907,
+          "conditional_hit_rate": 0.2926829268292683,
+          "axis_nll": 5.585126518452809,
+          "cond_nll": 4.122883271360934,
+          "hole_prob": 0.015484719444189502,
+          "union_size": 5.495934959349594,
+          "tail_brier": 0.5805944559937438,
+          "conditional_mass": 0.23350262296816102,
+          "conditional_ECE": 0.088565822636241,
+          "tail_mass": 0.7359180979083806,
+          "actual_tail_rate": 0.7398373983739838
+        },
+        "T": {
+          "hit": 72,
+          "hole_hit": 19,
+          "hole_union": 72,
+          "any_hole_event": 68,
+          "all_hole_event": 52,
+          "both_partner_event": 96,
+          "both_partner_hole_event": 32,
+          "hole_exact_rate": 0.13194444444444445,
+          "hole_union_rate": 0.4186046511627907,
+          "conditional_hit_rate": 0.2926829268292683,
+          "axis_nll": 5.594715898778069,
+          "cond_nll": 4.132472651686192,
+          "hole_prob": 0.01513983752145238,
+          "union_size": 5.495934959349594,
+          "tail_brier": 0.5819493005678263,
+          "conditional_mass": 0.21609867208145236,
+          "conditional_ECE": 0.10458834027480285,
+          "tail_mass": 0.7535207533825693,
+          "actual_tail_rate": 0.7398373983739838
+        },
+        "H": {
+          "hit": 72,
+          "hole_hit": 19,
+          "hole_union": 71,
+          "any_hole_event": 67,
+          "all_hole_event": 51,
+          "both_partner_event": 92,
+          "both_partner_hole_event": 30,
+          "hole_exact_rate": 0.13194444444444445,
+          "hole_union_rate": 0.4127906976744186,
+          "conditional_hit_rate": 0.2926829268292683,
+          "axis_nll": 5.605662621232887,
+          "cond_nll": 4.14341937414101,
+          "hole_prob": 0.015088793102386873,
+          "union_size": 5.382113821138211,
+          "tail_brier": 0.5835688669381439,
+          "conditional_mass": 0.2140149793799223,
+          "conditional_ECE": 0.11183134711551668,
+          "tail_mass": 0.7529048138730379,
+          "actual_tail_rate": 0.7398373983739838
+        },
+        "D": {
+          "hit": 71,
+          "hole_hit": 19,
+          "hole_union": 72,
+          "any_hole_event": 68,
+          "all_hole_event": 52,
+          "both_partner_event": 92,
+          "both_partner_hole_event": 30,
+          "hole_exact_rate": 0.13194444444444445,
+          "hole_union_rate": 0.4186046511627907,
+          "conditional_hit_rate": 0.2886178861788618,
+          "axis_nll": 5.610005318434527,
+          "cond_nll": 4.147762071342649,
+          "hole_prob": 0.015048997555279251,
+          "union_size": 5.357723577235772,
+          "tail_brier": 0.5862518055734878,
+          "conditional_mass": 0.21426512261964156,
+          "conditional_ECE": 0.12028862640553792,
+          "tail_mass": 0.7524887548294728,
+          "actual_tail_rate": 0.7398373983739838
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.009589380325258435,
+            "CI": [
+              -0.0025724284870547497,
+              0.020754377036135575
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.009589380325258396,
+            "CI": [
+              -0.002572428487054847,
+              0.02075437703613553
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.01094672245481823,
+            "CI": [
+              -0.0007624412550907047,
+              0.022058718116464614
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.010946722454818238,
+            "CI": [
+              -0.0007624412550906982,
+              0.02205871811646464
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.015289419656458185,
+            "CI": [
+              0.0013027493054643632,
+              0.029142139040505485
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.015289419656458188,
+            "CI": [
+              0.0013027493054643948,
+              0.029142139040505492
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.004342697201639954,
+            "CI": [
+              -0.0012637598695875594,
+              0.01025727389553441
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.004342697201639951,
+            "CI": [
+              -0.0012637598695875334,
+              0.010257273895534392
+            ]
+          }
+        }
+      }
+    },
+    "2026": {
+      "fixed": {
+        "contexts": 17,
+        "axis_events": 9,
+        "hole_events": 7,
+        "hole_partners": 10,
+        "days": 17,
+        "avg_axis_q": 0.4637240959312356,
+        "actual_axis_rate": 0.5294117647058824,
+        "B": {
+          "hit": 0,
+          "hole_hit": 0,
+          "hole_union": 3,
+          "any_hole_event": 3,
+          "all_hole_event": 1,
+          "both_partner_event": 1,
+          "both_partner_hole_event": 1,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.3,
+          "conditional_hit_rate": 0.0,
+          "axis_nll": 3.1412159146379235,
+          "cond_nll": 4.5643703878450985,
+          "hole_prob": 0.010739175650945875,
+          "union_size": 5.294117647058823,
+          "tail_brier": 0.5723191370965286,
+          "conditional_mass": 0.2716767930124693,
+          "conditional_ECE": 0.2716767930124692,
+          "tail_mass": 0.7434945755216209,
+          "actual_tail_rate": 0.8888888888888888
+        },
+        "T": {
+          "hit": 0,
+          "hole_hit": 0,
+          "hole_union": 3,
+          "any_hole_event": 3,
+          "all_hole_event": 1,
+          "both_partner_event": 1,
+          "both_partner_hole_event": 1,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.3,
+          "conditional_hit_rate": 0.0,
+          "axis_nll": 3.120122582506949,
+          "cond_nll": 4.5245274271532585,
+          "hole_prob": 0.011179395882629816,
+          "union_size": 5.294117647058823,
+          "tail_brier": 0.559160642034236,
+          "conditional_mass": 0.25204903514346566,
+          "conditional_ECE": 0.25204903514346566,
+          "tail_mass": 0.7614383121021305,
+          "actual_tail_rate": 0.8888888888888888
+        },
+        "H": {
+          "hit": 0,
+          "hole_hit": 0,
+          "hole_union": 3,
+          "any_hole_event": 3,
+          "all_hole_event": 1,
+          "both_partner_event": 1,
+          "both_partner_hole_event": 1,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.3,
+          "conditional_hit_rate": 0.0,
+          "axis_nll": 3.118570337473386,
+          "cond_nll": 4.521595408756529,
+          "hole_prob": 0.01137364241408605,
+          "union_size": 5.117647058823529,
+          "tail_brier": 0.5671375615584135,
+          "conditional_mass": 0.24984729730347677,
+          "conditional_ECE": 0.2498472973034768,
+          "tail_mass": 0.7612432236844476,
+          "actual_tail_rate": 0.8888888888888888
+        },
+        "D": {
+          "hit": 0,
+          "hole_hit": 0,
+          "hole_union": 3,
+          "any_hole_event": 3,
+          "all_hole_event": 1,
+          "both_partner_event": 1,
+          "both_partner_hole_event": 1,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.3,
+          "conditional_hit_rate": 0.0,
+          "axis_nll": 3.1157092908215094,
+          "cond_nll": 4.516191209525205,
+          "hole_prob": 0.011424837405308103,
+          "union_size": 4.882352941176471,
+          "tail_brier": 0.5618623711706677,
+          "conditional_mass": 0.2530893141596777,
+          "conditional_ECE": 0.2530893141596777,
+          "tail_mass": 0.7546978863131497,
+          "actual_tail_rate": 0.8888888888888888
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.03984296069183893,
+            "CI": [
+              -0.05082626015859682,
+              -0.02627030077201534
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.021093332130973655,
+            "CI": [
+              -0.03414408857860346,
+              -0.009090242344101928
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.0029320183967313815,
+            "CI": [
+              -0.060904870719624055,
+              0.05722334440850811
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.0015522450335636465,
+            "CI": [
+              -0.03180016888764302,
+              0.03428425114808842
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.008336217628053057,
+            "CI": [
+              -0.05291423984825406,
+              0.026357570502035656
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.004413291685439854,
+            "CI": [
+              -0.02818389493423103,
+              0.015552623548566208
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.005404199231321676,
+            "CI": [
+              -0.04593383518735665,
+              0.033761166581655455
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.002861046651876208,
+            "CI": [
+              -0.025787545889154023,
+              0.018538736880374888
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "contexts": 69,
+        "axis_events": 24,
+        "hole_events": 17,
+        "hole_partners": 23,
+        "days": 49,
+        "avg_axis_q": 0.4197448729179586,
+        "actual_axis_rate": 0.34782608695652173,
+        "B": {
+          "hit": 2,
+          "hole_hit": 1,
+          "hole_union": 7,
+          "any_hole_event": 6,
+          "all_hole_event": 3,
+          "both_partner_event": 6,
+          "both_partner_hole_event": 3,
+          "hole_exact_rate": 0.058823529411764705,
+          "hole_union_rate": 0.30434782608695654,
+          "conditional_hit_rate": 0.08333333333333333,
+          "axis_nll": 2.2140394708249787,
+          "cond_nll": 4.484878891135993,
+          "hole_prob": 0.012094525280216456,
+          "union_size": 5.405797101449275,
+          "tail_brier": 0.5995463580980055,
+          "conditional_mass": 0.21363460109511911,
+          "conditional_ECE": 0.146896145819713,
+          "tail_mass": 0.7956873916945053,
+          "actual_tail_rate": 0.8333333333333334
+        },
+        "T": {
+          "hit": 2,
+          "hole_hit": 1,
+          "hole_union": 7,
+          "any_hole_event": 6,
+          "all_hole_event": 3,
+          "both_partner_event": 6,
+          "both_partner_hole_event": 3,
+          "hole_exact_rate": 0.058823529411764705,
+          "hole_union_rate": 0.30434782608695654,
+          "conditional_hit_rate": 0.08333333333333333,
+          "axis_nll": 2.2086318058102847,
+          "cond_nll": 4.469331854218748,
+          "hole_prob": 0.012073893434539094,
+          "union_size": 5.405797101449275,
+          "tail_brier": 0.5958003560336567,
+          "conditional_mass": 0.1983938153812029,
+          "conditional_ECE": 0.11506048204786953,
+          "tail_mass": 0.8098555905168361,
+          "actual_tail_rate": 0.8333333333333334
+        },
+        "H": {
+          "hit": 2,
+          "hole_hit": 1,
+          "hole_union": 7,
+          "any_hole_event": 6,
+          "all_hole_event": 3,
+          "both_partner_event": 6,
+          "both_partner_hole_event": 3,
+          "hole_exact_rate": 0.058823529411764705,
+          "hole_union_rate": 0.30434782608695654,
+          "conditional_hit_rate": 0.08333333333333333,
+          "axis_nll": 2.207054477598765,
+          "cond_nll": 4.464797035610628,
+          "hole_prob": 0.01229742501254784,
+          "union_size": 5.159420289855072,
+          "tail_brier": 0.5970451442399806,
+          "conditional_mass": 0.1991088779573055,
+          "conditional_ECE": 0.11577554462397216,
+          "tail_mass": 0.8073564851362013,
+          "actual_tail_rate": 0.8333333333333334
+        },
+        "D": {
+          "hit": 2,
+          "hole_hit": 1,
+          "hole_union": 7,
+          "any_hole_event": 6,
+          "all_hole_event": 3,
+          "both_partner_event": 6,
+          "both_partner_hole_event": 3,
+          "hole_exact_rate": 0.058823529411764705,
+          "hole_union_rate": 0.30434782608695654,
+          "conditional_hit_rate": 0.08333333333333333,
+          "axis_nll": 2.206124220865238,
+          "cond_nll": 4.462122547501739,
+          "hole_prob": 0.012264415424505128,
+          "union_size": 4.898550724637682,
+          "tail_brier": 0.5947654699108179,
+          "conditional_mass": 0.20136262385855563,
+          "conditional_ECE": 0.14030962675454206,
+          "tail_mass": 0.8029091482905287,
+          "actual_tail_rate": 0.8333333333333334
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.015547036917244331,
+            "CI": [
+              -0.04040045989853077,
+              0.006849878537819107
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.005407665014693687,
+            "CI": [
+              -0.013901413510684203,
+              0.0024312718924656943
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.004534818608119939,
+            "CI": [
+              -0.034795813393883955,
+              0.03054920040883406
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.0015773282115199982,
+            "CI": [
+              -0.013059754948165596,
+              0.01029846949841311
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.0072093067170096075,
+            "CI": [
+              -0.029959207308038492,
+              0.014024939979509267
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.0025075849450468266,
+            "CI": [
+              -0.010480000591475701,
+              0.004809325693061553
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.0026744881088896686,
+            "CI": [
+              -0.02846063272954035,
+              0.019452124415501225
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.0009302567335268283,
+            "CI": [
+              -0.009296311843464446,
+              0.007308501373373734
+            ]
+          }
+        }
+      },
+      "hypothetical": {
+        "contexts": 207,
+        "axis_events": 207,
+        "hole_events": 140,
+        "hole_partners": 174,
+        "days": 49,
+        "avg_axis_q": 0.23571729979559305,
+        "actual_axis_rate": 1.0,
+        "B": {
+          "hit": 36,
+          "hole_hit": 14,
+          "hole_union": 61,
+          "any_hole_event": 58,
+          "all_hole_event": 41,
+          "both_partner_event": 61,
+          "both_partner_hole_event": 33,
+          "hole_exact_rate": 0.1,
+          "hole_union_rate": 0.3505747126436782,
+          "conditional_hit_rate": 0.17391304347826086,
+          "axis_nll": 6.032333115761604,
+          "cond_nll": 4.442887060100654,
+          "hole_prob": 0.013838102934147703,
+          "union_size": 5.526570048309178,
+          "tail_brier": 0.5821165503487895,
+          "conditional_mass": 0.23068357973144624,
+          "conditional_ECE": 0.06525869249002386,
+          "tail_mass": 0.7355988270584751,
+          "actual_tail_rate": 0.7777777777777778
+        },
+        "T": {
+          "hit": 36,
+          "hole_hit": 14,
+          "hole_union": 61,
+          "any_hole_event": 58,
+          "all_hole_event": 41,
+          "both_partner_event": 61,
+          "both_partner_hole_event": 33,
+          "hole_exact_rate": 0.1,
+          "hole_union_rate": 0.3505747126436782,
+          "conditional_hit_rate": 0.17391304347826086,
+          "axis_nll": 6.018987047997103,
+          "cond_nll": 4.429540992336151,
+          "hole_prob": 0.013607111714631045,
+          "union_size": 5.526570048309178,
+          "tail_brier": 0.5798917103801513,
+          "conditional_mass": 0.21320978699215612,
+          "conditional_ECE": 0.045007630371712314,
+          "tail_mass": 0.7534963315610054,
+          "actual_tail_rate": 0.7777777777777778
+        },
+        "H": {
+          "hit": 36,
+          "hole_hit": 14,
+          "hole_union": 59,
+          "any_hole_event": 56,
+          "all_hole_event": 41,
+          "both_partner_event": 60,
+          "both_partner_hole_event": 32,
+          "hole_exact_rate": 0.1,
+          "hole_union_rate": 0.3390804597701149,
+          "conditional_hit_rate": 0.17391304347826086,
+          "axis_nll": 6.013732178385459,
+          "cond_nll": 4.424286122724508,
+          "hole_prob": 0.013688391992266501,
+          "union_size": 5.400966183574879,
+          "tail_brier": 0.5802456515454057,
+          "conditional_mass": 0.21090929184818488,
+          "conditional_ECE": 0.03699624836992402,
+          "tail_mass": 0.7532183251059936,
+          "actual_tail_rate": 0.7777777777777778
+        },
+        "D": {
+          "hit": 36,
+          "hole_hit": 14,
+          "hole_union": 57,
+          "any_hole_event": 55,
+          "all_hole_event": 37,
+          "both_partner_event": 57,
+          "both_partner_hole_event": 29,
+          "hole_exact_rate": 0.1,
+          "hole_union_rate": 0.3275862068965517,
+          "conditional_hit_rate": 0.17391304347826086,
+          "axis_nll": 6.0171215160878555,
+          "cond_nll": 4.427675460426904,
+          "hole_prob": 0.01363257721371336,
+          "union_size": 5.391304347826087,
+          "tail_brier": 0.5825061421957313,
+          "conditional_mass": 0.21068849087969113,
+          "conditional_ECE": 0.03677544740143021,
+          "tail_mass": 0.7535548990481593,
+          "actual_tail_rate": 0.7777777777777778
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.013346067764501732,
+            "CI": [
+              -0.02942393815170401,
+              0.0019572292557530208
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.013346067764501705,
+            "CI": [
+              -0.029423938151703938,
+              0.0019572292557530125
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.005254869611643355,
+            "CI": [
+              -0.019925806808685487,
+              0.008621719573128898
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.005254869611643408,
+            "CI": [
+              -0.019925806808685588,
+              0.00862171957312885
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.0018655319092479206,
+            "CI": [
+              -0.01809563677522826,
+              0.015394501365762878
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.0018655319092479613,
+            "CI": [
+              -0.01809563677522827,
+              0.01539450136576279
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.003389337702395434,
+            "CI": [
+              -0.0038359855297940234,
+              0.011061228907498078
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.003389337702395447,
+            "CI": [
+              -0.0038359855297939826,
+              0.01106122890749805
+            ]
+          }
+        }
+      }
+    },
+    "validation": {
+      "fixed": {
+        "contexts": 85,
+        "axis_events": 53,
+        "hole_events": 30,
+        "hole_partners": 34,
+        "days": 80,
+        "avg_axis_q": 0.40550525333328985,
+        "actual_axis_rate": 0.6235294117647059,
+        "B": {
+          "hit": 15,
+          "hole_hit": 7,
+          "hole_union": 11,
+          "any_hole_event": 11,
+          "all_hole_event": 9,
+          "both_partner_event": 21,
+          "both_partner_hole_event": 9,
+          "hole_exact_rate": 0.23333333333333334,
+          "hole_union_rate": 0.3235294117647059,
+          "conditional_hit_rate": 0.2830188679245283,
+          "axis_nll": 3.3109320613848743,
+          "cond_nll": 4.093073875926819,
+          "hole_prob": 0.020537328162931072,
+          "union_size": 5.6,
+          "tail_brier": 0.5796473676567045,
+          "conditional_mass": 0.21858010907840725,
+          "conditional_ECE": 0.08090235533039802,
+          "tail_mass": 0.7925773147284817,
+          "actual_tail_rate": 0.7358490566037735
+        },
+        "T": {
+          "hit": 15,
+          "hole_hit": 7,
+          "hole_union": 11,
+          "any_hole_event": 11,
+          "all_hole_event": 9,
+          "both_partner_event": 21,
+          "both_partner_hole_event": 9,
+          "hole_exact_rate": 0.23333333333333334,
+          "hole_union_rate": 0.3235294117647059,
+          "conditional_hit_rate": 0.2830188679245283,
+          "axis_nll": 3.325974972202976,
+          "cond_nll": 4.117199298936982,
+          "hole_prob": 0.01898270575587761,
+          "union_size": 5.6,
+          "tail_brier": 0.5906617153971832,
+          "conditional_mass": 0.1937818677647294,
+          "conditional_ECE": 0.08923700015979896,
+          "tail_mass": 0.8152826624082619,
+          "actual_tail_rate": 0.7358490566037735
+        },
+        "H": {
+          "hit": 15,
+          "hole_hit": 7,
+          "hole_union": 11,
+          "any_hole_event": 11,
+          "all_hole_event": 9,
+          "both_partner_event": 20,
+          "both_partner_hole_event": 9,
+          "hole_exact_rate": 0.23333333333333334,
+          "hole_union_rate": 0.3235294117647059,
+          "conditional_hit_rate": 0.2830188679245283,
+          "axis_nll": 3.315606450358222,
+          "cond_nll": 4.100570537487847,
+          "hole_prob": 0.01913676500081596,
+          "union_size": 5.235294117647059,
+          "tail_brier": 0.5770294298835725,
+          "conditional_mass": 0.19581179584393993,
+          "conditional_ECE": 0.09600350651138012,
+          "tail_mass": 0.8096324105066224,
+          "actual_tail_rate": 0.7358490566037735
+        },
+        "D": {
+          "hit": 15,
+          "hole_hit": 7,
+          "hole_union": 11,
+          "any_hole_event": 11,
+          "all_hole_event": 9,
+          "both_partner_event": 18,
+          "both_partner_hole_event": 9,
+          "hole_exact_rate": 0.23333333333333334,
+          "hole_union_rate": 0.3235294117647059,
+          "conditional_hit_rate": 0.2830188679245283,
+          "axis_nll": 3.3229006129104426,
+          "cond_nll": 4.112268722713109,
+          "hole_prob": 0.019165593578406113,
+          "union_size": 4.847058823529411,
+          "tail_brier": 0.586027626824549,
+          "conditional_mass": 0.1995468275940977,
+          "conditional_ECE": 0.08347204033043058,
+          "tail_mass": 0.8039059275697226,
+          "actual_tail_rate": 0.7358490566037735
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.02412542301016257,
+            "CI": [
+              -0.008728274515719869,
+              0.054042492410959
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.015042910818101309,
+            "CI": [
+              -0.005819004454371918,
+              0.03458537505725299
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.01662876144913313,
+            "CI": [
+              -0.03935916395910195,
+              0.006148454420544855
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.010368521844753524,
+            "CI": [
+              -0.024750113586864957,
+              0.004350090695171136
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.004930576223872412,
+            "CI": [
+              -0.02486920308771697,
+              0.014290144757743078
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.003074359292532126,
+            "CI": [
+              -0.015398166321097879,
+              0.009196330087753118
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.011698185225260718,
+            "CI": [
+              -0.00554097743694501,
+              0.02810353891350061
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.007294162552221399,
+            "CI": [
+              -0.0035651513487494663,
+              0.01794644247114555
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "contexts": 292,
+        "axis_events": 114,
+        "hole_events": 72,
+        "hole_partners": 83,
+        "days": 224,
+        "avg_axis_q": 0.41867133538924045,
+        "actual_axis_rate": 0.3904109589041096,
+        "B": {
+          "hit": 29,
+          "hole_hit": 15,
+          "hole_union": 36,
+          "any_hole_event": 34,
+          "all_hole_event": 27,
+          "both_partner_event": 40,
+          "both_partner_hole_event": 19,
+          "hole_exact_rate": 0.20833333333333334,
+          "hole_union_rate": 0.43373493975903615,
+          "conditional_hit_rate": 0.2543859649122807,
+          "axis_nll": 2.3392811897457144,
+          "cond_nll": 4.2495406626988315,
+          "hole_prob": 0.016333507667021144,
+          "union_size": 5.294520547945205,
+          "tail_brier": 0.5958513123828347,
+          "conditional_mass": 0.2022822857910646,
+          "conditional_ECE": 0.05210367912121602,
+          "tail_mass": 0.805039554329251,
+          "actual_tail_rate": 0.7894736842105263
+        },
+        "T": {
+          "hit": 29,
+          "hole_hit": 15,
+          "hole_union": 36,
+          "any_hole_event": 34,
+          "all_hole_event": 27,
+          "both_partner_event": 40,
+          "both_partner_hole_event": 19,
+          "hole_exact_rate": 0.20833333333333334,
+          "hole_union_rate": 0.43373493975903615,
+          "conditional_hit_rate": 0.2543859649122807,
+          "axis_nll": 2.3438798383651966,
+          "cond_nll": 4.261319657408382,
+          "hole_prob": 0.015420117729762671,
+          "union_size": 5.294520547945205,
+          "tail_brier": 0.5980034142963473,
+          "conditional_mass": 0.17983185313455743,
+          "conditional_ECE": 0.07455411177772327,
+          "tail_mass": 0.826086219919335,
+          "actual_tail_rate": 0.7894736842105263
+        },
+        "H": {
+          "hit": 29,
+          "hole_hit": 15,
+          "hole_union": 35,
+          "any_hole_event": 33,
+          "all_hole_event": 26,
+          "both_partner_event": 38,
+          "both_partner_hole_event": 19,
+          "hole_exact_rate": 0.20833333333333334,
+          "hole_union_rate": 0.42168674698795183,
+          "conditional_hit_rate": 0.2543859649122807,
+          "axis_nll": 2.3479006413194425,
+          "cond_nll": 4.271618556203469,
+          "hole_prob": 0.015447506117345765,
+          "union_size": 4.938356164383562,
+          "tail_brier": 0.6012508846199356,
+          "conditional_mass": 0.18368450419876325,
+          "conditional_ECE": 0.07070146071351749,
+          "tail_mass": 0.819635892529688,
+          "actual_tail_rate": 0.7894736842105263
+        },
+        "D": {
+          "hit": 27,
+          "hole_hit": 14,
+          "hole_union": 31,
+          "any_hole_event": 29,
+          "all_hole_event": 23,
+          "both_partner_event": 33,
+          "both_partner_hole_event": 17,
+          "hole_exact_rate": 0.19444444444444445,
+          "hole_union_rate": 0.37349397590361444,
+          "conditional_hit_rate": 0.23684210526315788,
+          "axis_nll": 2.347926710679915,
+          "cond_nll": 4.271685330354855,
+          "hole_prob": 0.015485430584104985,
+          "union_size": 4.613013698630137,
+          "tail_brier": 0.6004398966195269,
+          "conditional_mass": 0.18772503273442212,
+          "conditional_ECE": 0.049117072528735754,
+          "tail_mass": 0.8139418383206611,
+          "actual_tail_rate": 0.7894736842105263
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.011778994709551169,
+            "CI": [
+              -0.007276306178078965,
+              0.03132231920715802
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.004598648619482303,
+            "CI": [
+              -0.00301587564397117,
+              0.012057039405303898
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.01029889879508635,
+            "CI": [
+              -0.006666777108666056,
+              0.028186001378839087
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.004020802954246036,
+            "CI": [
+              -0.0029542032601133058,
+              0.011274522013492392
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": -0.013888888888888888,
+            "CI": [
+              -0.05555555555555555,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.01036567294647186,
+            "CI": [
+              -0.0023421787360563477,
+              0.02391221280321955
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.004046872314718481,
+            "CI": [
+              -0.001153080913306838,
+              0.009414546823651677
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": -0.013888888888888888,
+            "CI": [
+              -0.05555555555555555,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 6.677415138551177e-05,
+            "CI": [
+              -0.012952935809490244,
+              0.012866420638509814
+            ]
+          },
+          "axis_NLL": {
+            "delta": 2.60693604724456e-05,
+            "CI": [
+              -0.004965918334638183,
+              0.004852162899587179
+            ]
+          }
+        }
+      },
+      "hypothetical": {
+        "contexts": 876,
+        "axis_events": 876,
+        "hole_events": 521,
+        "hole_partners": 608,
+        "days": 224,
+        "avg_axis_q": 0.24931901970318704,
+        "actual_axis_rate": 1.0,
+        "B": {
+          "hit": 194,
+          "hole_hit": 71,
+          "hole_union": 234,
+          "any_hole_event": 219,
+          "all_hole_event": 175,
+          "both_partner_event": 298,
+          "both_partner_hole_event": 119,
+          "hole_exact_rate": 0.1362763915547025,
+          "hole_union_rate": 0.3848684210526316,
+          "conditional_hit_rate": 0.22146118721461186,
+          "axis_nll": 5.755814527726447,
+          "cond_nll": 4.248401685148228,
+          "hole_prob": 0.015134975016670727,
+          "union_size": 5.433789954337899,
+          "tail_brier": 0.5839455871385425,
+          "conditional_mass": 0.2337729453192902,
+          "conditional_ECE": 0.02321673290447124,
+          "tail_mass": 0.7335554145336103,
+          "actual_tail_rate": 0.7488584474885844
+        },
+        "T": {
+          "hit": 194,
+          "hole_hit": 71,
+          "hole_union": 234,
+          "any_hole_event": 219,
+          "all_hole_event": 175,
+          "both_partner_event": 298,
+          "both_partner_hole_event": 119,
+          "hole_exact_rate": 0.1362763915547025,
+          "hole_union_rate": 0.3848684210526316,
+          "conditional_hit_rate": 0.22146118721461186,
+          "axis_nll": 5.757289395192309,
+          "cond_nll": 4.249876552614092,
+          "hole_prob": 0.014579975831094596,
+          "union_size": 5.433789954337899,
+          "tail_brier": 0.5844967874754079,
+          "conditional_mass": 0.2062037920870442,
+          "conditional_ECE": 0.017138871764776364,
+          "tail_mass": 0.7617502455153651,
+          "actual_tail_rate": 0.7488584474885844
+        },
+        "H": {
+          "hit": 194,
+          "hole_hit": 71,
+          "hole_union": 222,
+          "any_hole_event": 208,
+          "all_hole_event": 167,
+          "both_partner_event": 286,
+          "both_partner_hole_event": 115,
+          "hole_exact_rate": 0.1362763915547025,
+          "hole_union_rate": 0.3651315789473684,
+          "conditional_hit_rate": 0.22146118721461186,
+          "axis_nll": 5.7584987648161485,
+          "cond_nll": 4.25108592223793,
+          "hole_prob": 0.014659204827191363,
+          "union_size": 5.181506849315069,
+          "tail_brier": 0.5837736705197074,
+          "conditional_mass": 0.20511602743122934,
+          "conditional_ECE": 0.016654035185635453,
+          "tail_mass": 0.7583529559052037,
+          "actual_tail_rate": 0.7488584474885844
+        },
+        "D": {
+          "hit": 192,
+          "hole_hit": 69,
+          "hole_union": 220,
+          "any_hole_event": 206,
+          "all_hole_event": 164,
+          "both_partner_event": 284,
+          "both_partner_hole_event": 113,
+          "hole_exact_rate": 0.1324376199616123,
+          "hole_union_rate": 0.3618421052631579,
+          "conditional_hit_rate": 0.2191780821917808,
+          "axis_nll": 5.759181157293006,
+          "cond_nll": 4.251768314714789,
+          "hole_prob": 0.014668185610879002,
+          "union_size": 5.136986301369863,
+          "tail_brier": 0.584265920257882,
+          "conditional_mass": 0.2051318929976859,
+          "conditional_ECE": 0.01637944685997425,
+          "tail_mass": 0.7584982993447683,
+          "actual_tail_rate": 0.7488584474885844
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0014748674658626457,
+            "CI": [
+              -0.011109474199434782,
+              0.013399290031685083
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0014748674658626615,
+            "CI": [
+              -0.011109474199434763,
+              0.013399290031685107
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              -0.011278195488721804,
+              0.014477098808165082
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0012093696238384573,
+            "CI": [
+              -0.0069375806513067625,
+              0.008978789053594142
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0012093696238384506,
+            "CI": [
+              -0.006937580651306782,
+              0.008978789053594144
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": -0.003838771593090211,
+            "CI": [
+              -0.015209125475285171,
+              0.009652509652509652
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0018917621006964461,
+            "CI": [
+              -0.00758175898372169,
+              0.011255328984059272
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0018917621006964678,
+            "CI": [
+              -0.007581758983721668,
+              0.011255328984059272
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": -0.003838771593090211,
+            "CI": [
+              -0.010663051382860247,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0006823924768579888,
+            "CI": [
+              -0.003540781856181085,
+              0.004823237727863418
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0006823924768580172,
+            "CI": [
+              -0.0035407818561810525,
+              0.004823237727863431
+            ]
+          }
+        }
+      }
+    },
+    "validation_model": {
+      "base": {
+        "races": 446,
+        "horses": 6962,
+        "coeff": [
+          0.1564552327496456,
+          0.06504291978043296,
+          -0.4681619029182002,
+          -0.08656294424999614
+        ]
+      },
+      "coeffs": {
+        "T": [
+          -0.12475649739239592
+        ],
+        "H": [
+          -0.2270209681344643,
+          -0.07703393251298393,
+          -0.3483152798679292
+        ],
+        "D": [
+          -0.22900774771143798,
+          -0.1966098428329288,
+          -0.255961177047292,
+          -0.46469280838897364,
+          0.4300248041001886
+        ]
+      }
+    },
+    "gates": {
+      "H": false,
+      "D": false
+    }
+  },
+  "corrected_archive": {
+    "base_final": {
+      "races": 193,
+      "horses": 3027,
+      "coeff": [
+        -0.041286330025668304,
+        0.3086795080379189,
+        -0.5420877941710599,
+        -0.08540415993834573
+      ]
+    },
+    "calibration_oof": [
+      {
+        "year": 2024,
+        "train_end": 2023,
+        "base_train": {
+          "races": 100,
+          "horses": 1559,
+          "coeff": [
+            0.012727018809563917,
+            0.396141079191609,
+            -0.38740586616373557,
+            -0.060688433985875256
+          ]
+        },
+        "calibration_contexts": 279,
+        "calibration_races": 93
+      }
+    ],
+    "final_coeffs": {
+      "T": [
+        0.003769377204319698
+      ],
+      "H": [
+        0.005456452984136024,
+        -0.11329054315382811,
+        0.02731346566918904
+      ],
+      "D": [
+        0.008046639717656845,
+        -0.08907050583088998,
+        -0.003496996584301177,
+        0.09046355799374774,
+        -0.1690167936902829
+      ]
+    },
+    "final": {
+      "fixed": {
+        "contexts": 45,
+        "axis_events": 29,
+        "hole_events": 19,
+        "hole_partners": 23,
+        "days": 42,
+        "avg_axis_q": 0.4543171378198445,
+        "actual_axis_rate": 0.6444444444444445,
+        "B": {
+          "hit": 3,
+          "hole_hit": 1,
+          "hole_union": 8,
+          "any_hole_event": 8,
+          "all_hole_event": 4,
+          "both_partner_event": 7,
+          "both_partner_hole_event": 3,
+          "hole_exact_rate": 0.05263157894736842,
+          "hole_union_rate": 0.34782608695652173,
+          "conditional_hit_rate": 0.10344827586206896,
+          "axis_nll": 3.473347495963424,
+          "cond_nll": 4.2253729096371355,
+          "hole_prob": 0.013545321328148419,
+          "union_size": 5.4222222222222225,
+          "tail_brier": 0.47625055398673166,
+          "conditional_mass": 0.26165167781279036,
+          "conditional_ECE": 0.15820340195072138,
+          "tail_mass": 0.7512057919185133,
+          "actual_tail_rate": 0.896551724137931
+        },
+        "T": {
+          "hit": 3,
+          "hole_hit": 1,
+          "hole_union": 8,
+          "any_hole_event": 8,
+          "all_hole_event": 4,
+          "both_partner_event": 7,
+          "both_partner_hole_event": 3,
+          "hole_exact_rate": 0.05263157894736842,
+          "hole_union_rate": 0.34782608695652173,
+          "conditional_hit_rate": 0.10344827586206896,
+          "axis_nll": 3.473667527994932,
+          "cond_nll": 4.22586951106534,
+          "hole_prob": 0.013541295792033173,
+          "union_size": 5.4222222222222225,
+          "tail_brier": 0.4765095577116427,
+          "conditional_mass": 0.2625985071825695,
+          "conditional_ECE": 0.15915023132050055,
+          "tail_mass": 0.7503351378351311,
+          "actual_tail_rate": 0.896551724137931
+        },
+        "H": {
+          "hit": 3,
+          "hole_hit": 1,
+          "hole_union": 8,
+          "any_hole_event": 8,
+          "all_hole_event": 4,
+          "both_partner_event": 6,
+          "both_partner_hole_event": 3,
+          "hole_exact_rate": 0.05263157894736842,
+          "hole_union_rate": 0.34782608695652173,
+          "conditional_hit_rate": 0.10344827586206896,
+          "axis_nll": 3.4886766060497174,
+          "cond_nll": 4.249159459771039,
+          "hole_prob": 0.013199989683061344,
+          "union_size": 5.133333333333334,
+          "tail_brier": 0.4940550392623988,
+          "conditional_mass": 0.2728498351030876,
+          "conditional_ECE": 0.16940155924101863,
+          "tail_mass": 0.7359006498473688,
+          "actual_tail_rate": 0.896551724137931
+        },
+        "D": {
+          "hit": 3,
+          "hole_hit": 1,
+          "hole_union": 8,
+          "any_hole_event": 8,
+          "all_hole_event": 4,
+          "both_partner_event": 6,
+          "both_partner_hole_event": 3,
+          "hole_exact_rate": 0.05263157894736842,
+          "hole_union_rate": 0.34782608695652173,
+          "conditional_hit_rate": 0.10344827586206896,
+          "axis_nll": 3.4867401395836843,
+          "cond_nll": 4.246154598013402,
+          "hole_prob": 0.013241793912975842,
+          "union_size": 5.177777777777778,
+          "tail_brier": 0.4914027418147498,
+          "conditional_mass": 0.2726126583705951,
+          "conditional_ECE": 0.16916438250852614,
+          "tail_mass": 0.7369124539192796,
+          "actual_tail_rate": 0.896551724137931
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.00049660142820346,
+            "CI": [
+              -0.0004514522827503783,
+              0.0013794539148637374
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0003200320315089655,
+            "CI": [
+              -0.0002688343842165005,
+              0.0009333892730572475
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.02328994870569997,
+            "CI": [
+              -0.002938602671829197,
+              0.046316276961572325
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.015009078054784474,
+            "CI": [
+              -0.002244051067241896,
+              0.03066253720479876
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.02028508694806292,
+            "CI": [
+              0.001006900324097557,
+              0.03763971566264844
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.01307261158875169,
+            "CI": [
+              0.00041726444442696326,
+              0.02498487665694373
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.003004861757637049,
+            "CI": [
+              -0.010352938956282073,
+              0.006111152185552353
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.0019364664660327848,
+            "CI": [
+              -0.006732974568391868,
+              0.003926010658584177
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "contexts": 151,
+        "axis_events": 62,
+        "hole_events": 38,
+        "hole_partners": 48,
+        "days": 117,
+        "avg_axis_q": 0.42812170588221987,
+        "actual_axis_rate": 0.4105960264900662,
+        "B": {
+          "hit": 9,
+          "hole_hit": 2,
+          "hole_union": 16,
+          "any_hole_event": 15,
+          "all_hole_event": 9,
+          "both_partner_event": 18,
+          "both_partner_hole_event": 7,
+          "hole_exact_rate": 0.05263157894736842,
+          "hole_union_rate": 0.3333333333333333,
+          "conditional_hit_rate": 0.14516129032258066,
+          "axis_nll": 2.418292402424531,
+          "cond_nll": 4.316244939139787,
+          "hole_prob": 0.01254920086657634,
+          "union_size": 5.178807947019868,
+          "tail_brier": 0.5860656851124496,
+          "conditional_mass": 0.23737323064051255,
+          "conditional_ECE": 0.11151616473164686,
+          "tail_mass": 0.7743795010478594,
+          "actual_tail_rate": 0.8225806451612904
+        },
+        "T": {
+          "hit": 9,
+          "hole_hit": 2,
+          "hole_union": 16,
+          "any_hole_event": 15,
+          "all_hole_event": 9,
+          "both_partner_event": 18,
+          "both_partner_hole_event": 7,
+          "hole_exact_rate": 0.05263157894736842,
+          "hole_union_rate": 0.3333333333333333,
+          "conditional_hit_rate": 0.14516129032258066,
+          "axis_nll": 2.4185338367533427,
+          "cond_nll": 4.316832948553504,
+          "hole_prob": 0.012551770420845616,
+          "union_size": 5.178807947019868,
+          "tail_brier": 0.5863032296012375,
+          "conditional_mass": 0.2382031829256628,
+          "conditional_ECE": 0.11229851927088498,
+          "tail_mass": 0.7736181262884139,
+          "actual_tail_rate": 0.8225806451612904
+        },
+        "H": {
+          "hit": 10,
+          "hole_hit": 3,
+          "hole_union": 15,
+          "any_hole_event": 14,
+          "all_hole_event": 9,
+          "both_partner_event": 16,
+          "both_partner_hole_event": 7,
+          "hole_exact_rate": 0.07894736842105263,
+          "hole_union_rate": 0.3125,
+          "conditional_hit_rate": 0.16129032258064516,
+          "axis_nll": 2.4190847973363994,
+          "cond_nll": 4.318174804167077,
+          "hole_prob": 0.012659798678341045,
+          "union_size": 4.768211920529802,
+          "tail_brier": 0.5869360849667691,
+          "conditional_mass": 0.24710522321896736,
+          "conditional_ECE": 0.10488301387518201,
+          "tail_mass": 0.7606704055746099,
+          "actual_tail_rate": 0.8225806451612904
+        },
+        "D": {
+          "hit": 9,
+          "hole_hit": 2,
+          "hole_union": 15,
+          "any_hole_event": 14,
+          "all_hole_event": 9,
+          "both_partner_event": 16,
+          "both_partner_hole_event": 7,
+          "hole_exact_rate": 0.05263157894736842,
+          "hole_union_rate": 0.3125,
+          "conditional_hit_rate": 0.14516129032258066,
+          "axis_nll": 2.4189475159668903,
+          "cond_nll": 4.317840457605854,
+          "hole_prob": 0.012656458962287865,
+          "union_size": 4.801324503311259,
+          "tail_brier": 0.5866507349198007,
+          "conditional_mass": 0.24694497878239838,
+          "conditional_ECE": 0.12078971733823286,
+          "tail_mass": 0.7615513943095173,
+          "actual_tail_rate": 0.8225806451612904
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.000588009413717917,
+            "CI": [
+              -0.0002661096167860161,
+              0.0014413353889326142
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.00024143432881132133,
+            "CI": [
+              -0.00010577777379066072,
+              0.0006086147527956906
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.02631578947368421,
+            "CI": [
+              0.0,
+              0.10526315789473684
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0013418556135728317,
+            "CI": [
+              -0.01813893165004965,
+              0.020183869036113543
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0005509605830564386,
+            "CI": [
+              -0.007852293287363397,
+              0.008387494373719901
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.001007509052350131,
+            "CI": [
+              -0.013282046729182878,
+              0.01464056924566042
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0004136792135477918,
+            "CI": [
+              -0.005543579405829171,
+              0.006079913769271603
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": -0.02631578947368421,
+            "CI": [
+              -0.10526315789473684,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.00033434656122270065,
+            "CI": [
+              -0.006105863846385058,
+              0.006042824350088042
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.00013728136950864677,
+            "CI": [
+              -0.0024871417585856648,
+              0.0025045679495781896
+            ]
+          }
+        }
+      },
+      "hypothetical": {
+        "contexts": 453,
+        "axis_events": 453,
+        "hole_events": 284,
+        "hole_partners": 346,
+        "days": 117,
+        "avg_axis_q": 0.2504425116395851,
+        "actual_axis_rate": 1.0,
+        "B": {
+          "hit": 99,
+          "hole_hit": 36,
+          "hole_union": 126,
+          "any_hole_event": 120,
+          "all_hole_event": 88,
+          "both_partner_event": 148,
+          "both_partner_hole_event": 59,
+          "hole_exact_rate": 0.1267605633802817,
+          "hole_union_rate": 0.36416184971098264,
+          "conditional_hit_rate": 0.2185430463576159,
+          "axis_nll": 5.831341899194815,
+          "cond_nll": 4.297863001927063,
+          "hole_prob": 0.014874397991959849,
+          "union_size": 5.481236203090508,
+          "tail_brier": 0.5821664461109934,
+          "conditional_mass": 0.24341452044036763,
+          "conditional_ECE": 0.05292814230656914,
+          "tail_mass": 0.7237780305495076,
+          "actual_tail_rate": 0.7615894039735099
+        },
+        "T": {
+          "hit": 99,
+          "hole_hit": 36,
+          "hole_union": 126,
+          "any_hole_event": 120,
+          "all_hole_event": 88,
+          "both_partner_event": 148,
+          "both_partner_hole_event": 59,
+          "hole_exact_rate": 0.1267605633802817,
+          "hole_union_rate": 0.36416184971098264,
+          "conditional_hit_rate": 0.2185430463576159,
+          "axis_nll": 5.831732026658407,
+          "cond_nll": 4.298253129390655,
+          "hole_prob": 0.014889269097086509,
+          "union_size": 5.481236203090508,
+          "tail_brier": 0.582281841786257,
+          "conditional_mass": 0.24431616252440613,
+          "conditional_ECE": 0.056355820814440766,
+          "tail_mass": 0.722869650607346,
+          "actual_tail_rate": 0.7615894039735099
+        },
+        "H": {
+          "hit": 99,
+          "hole_hit": 36,
+          "hole_union": 122,
+          "any_hole_event": 116,
+          "all_hole_event": 86,
+          "both_partner_event": 139,
+          "both_partner_hole_event": 57,
+          "hole_exact_rate": 0.1267605633802817,
+          "hole_union_rate": 0.35260115606936415,
+          "conditional_hit_rate": 0.2185430463576159,
+          "axis_nll": 5.835655641800749,
+          "cond_nll": 4.302176744532997,
+          "hole_prob": 0.014870674891140889,
+          "union_size": 5.253863134657837,
+          "tail_brier": 0.5857071135547524,
+          "conditional_mass": 0.2545647262166988,
+          "conditional_ECE": 0.07396694373352695,
+          "tail_mass": 0.707363207601517,
+          "actual_tail_rate": 0.7615894039735099
+        },
+        "D": {
+          "hit": 98,
+          "hole_hit": 35,
+          "hole_union": 122,
+          "any_hole_event": 116,
+          "all_hole_event": 86,
+          "both_partner_event": 139,
+          "both_partner_hole_event": 57,
+          "hole_exact_rate": 0.12323943661971831,
+          "hole_union_rate": 0.35260115606936415,
+          "conditional_hit_rate": 0.2163355408388521,
+          "axis_nll": 5.835595929876349,
+          "cond_nll": 4.302117032608598,
+          "hole_prob": 0.014858336074887159,
+          "union_size": 5.267108167770419,
+          "tail_brier": 0.5857440658734779,
+          "conditional_mass": 0.25463801076560383,
+          "conditional_ECE": 0.0788709473360186,
+          "tail_mass": 0.707474309703622,
+          "actual_tail_rate": 0.7615894039735099
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.000390127463591642,
+            "CI": [
+              -7.926455516225955e-05,
+              0.0009108030035669448
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.00039012746359166114,
+            "CI": [
+              -7.926455516225524e-05,
+              0.0009108030035669762
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              -0.010830324909747292,
+              0.010830324909747292
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.003923615142342414,
+            "CI": [
+              -0.002027354684363889,
+              0.00962641230675297
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.003923615142342407,
+            "CI": [
+              -0.0020273546843639152,
+              0.009626412306752945
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": -0.0035211267605633804,
+            "CI": [
+              -0.013536990380210718,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.003863903217943014,
+            "CI": [
+              -0.0027569387795615395,
+              0.010285122115264455
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0038639032179430426,
+            "CI": [
+              -0.0027569387795615455,
+              0.010285122115264476
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": -0.0035211267605633804,
+            "CI": [
+              -0.013793103448275862,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -5.971192439939999e-05,
+            "CI": [
+              -0.001869667009630451,
+              0.0017717952634990718
+            ]
+          },
+          "axis_NLL": {
+            "delta": -5.971192439936421e-05,
+            "CI": [
+              -0.0018696670096304273,
+              0.001771795263499137
+            ]
+          }
+        }
+      }
+    },
+    "2025": {
+      "fixed": {
+        "contexts": 28,
+        "axis_events": 20,
+        "hole_events": 12,
+        "hole_partners": 13,
+        "days": 25,
+        "avg_axis_q": 0.4382501557412492,
+        "actual_axis_rate": 0.7142857142857143,
+        "B": {
+          "hit": 3,
+          "hole_hit": 1,
+          "hole_union": 4,
+          "any_hole_event": 4,
+          "all_hole_event": 3,
+          "both_partner_event": 6,
+          "both_partner_hole_event": 2,
+          "hole_exact_rate": 0.08333333333333333,
+          "hole_union_rate": 0.3076923076923077,
+          "conditional_hit_rate": 0.15,
+          "axis_nll": 3.687116350846128,
+          "cond_nll": 4.075539913002411,
+          "hole_prob": 0.014209453952986216,
+          "union_size": 5.571428571428571,
+          "tail_brier": 0.4524367140227391,
+          "conditional_mass": 0.2512963147346934,
+          "conditional_ECE": 0.10129631473469342,
+          "tail_mass": 0.7639167230059296,
+          "actual_tail_rate": 0.9
+        },
+        "T": {
+          "hit": 3,
+          "hole_hit": 1,
+          "hole_union": 4,
+          "any_hole_event": 4,
+          "all_hole_event": 3,
+          "both_partner_event": 6,
+          "both_partner_hole_event": 2,
+          "hole_exact_rate": 0.08333333333333333,
+          "hole_union_rate": 0.3076923076923077,
+          "conditional_hit_rate": 0.15,
+          "axis_nll": 3.6869269592170655,
+          "cond_nll": 4.0752747647217245,
+          "hole_prob": 0.014213298569045504,
+          "union_size": 5.571428571428571,
+          "tail_brier": 0.45258192829960475,
+          "conditional_mass": 0.2522155550150802,
+          "conditional_ECE": 0.10221555501508026,
+          "tail_mass": 0.7630889364970486,
+          "actual_tail_rate": 0.9
+        },
+        "H": {
+          "hit": 3,
+          "hole_hit": 1,
+          "hole_union": 4,
+          "any_hole_event": 4,
+          "all_hole_event": 3,
+          "both_partner_event": 5,
+          "both_partner_hole_event": 2,
+          "hole_exact_rate": 0.08333333333333333,
+          "hole_union_rate": 0.3076923076923077,
+          "conditional_hit_rate": 0.15,
+          "axis_nll": 3.7060384903325843,
+          "cond_nll": 4.10203090828345,
+          "hole_prob": 0.013631130266300834,
+          "union_size": 5.357142857142857,
+          "tail_brier": 0.47234047410519153,
+          "conditional_mass": 0.2611587291367733,
+          "conditional_ECE": 0.1111587291367733,
+          "tail_mass": 0.7494295489990264,
+          "actual_tail_rate": 0.9
+        },
+        "D": {
+          "hit": 3,
+          "hole_hit": 1,
+          "hole_union": 4,
+          "any_hole_event": 4,
+          "all_hole_event": 3,
+          "both_partner_event": 5,
+          "both_partner_hole_event": 2,
+          "hole_exact_rate": 0.08333333333333333,
+          "hole_union_rate": 0.3076923076923077,
+          "conditional_hit_rate": 0.15,
+          "axis_nll": 3.701687680605559,
+          "cond_nll": 4.095939774665615,
+          "hole_prob": 0.013741145181027042,
+          "union_size": 5.357142857142857,
+          "tail_brier": 0.468107470260332,
+          "conditional_mass": 0.2610977940004363,
+          "conditional_ECE": 0.11109779400043633,
+          "tail_mass": 0.7502798498013835,
+          "actual_tail_rate": 0.9
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.00026514828068668894,
+            "CI": [
+              -0.0013815820202332048,
+              0.000729718284865506
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.00018939162906177792,
+            "CI": [
+              -0.0009647549994068177,
+              0.0005480300074110288
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.02675614356172624,
+            "CI": [
+              -0.004333916099162325,
+              0.05286062528056299
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.01911153111551876,
+            "CI": [
+              -0.002517238209944465,
+              0.04013269660128169
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.020665009943890887,
+            "CI": [
+              -0.004050678447250957,
+              0.04130163233051208
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.014760721388493507,
+            "CI": [
+              -0.0025730529478807454,
+              0.031521909894169205
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.0060911336178353535,
+            "CI": [
+              -0.012716749874125785,
+              0.0025867388171671507
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.004350809727025252,
+            "CI": [
+              -0.009575851108821228,
+              0.0019806866697027418
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "contexts": 82,
+        "axis_events": 36,
+        "hole_events": 21,
+        "hole_partners": 25,
+        "days": 68,
+        "avg_axis_q": 0.42426155717902075,
+        "actual_axis_rate": 0.43902439024390244,
+        "B": {
+          "hit": 8,
+          "hole_hit": 2,
+          "hole_union": 9,
+          "any_hole_event": 9,
+          "all_hole_event": 7,
+          "both_partner_event": 14,
+          "both_partner_hole_event": 5,
+          "hole_exact_rate": 0.09523809523809523,
+          "hole_union_rate": 0.36,
+          "conditional_hit_rate": 0.2222222222222222,
+          "axis_nll": 2.4371265114753027,
+          "cond_nll": 4.088396681152284,
+          "hole_prob": 0.014913378385413009,
+          "union_size": 5.170731707317073,
+          "tail_brier": 0.5956784102845855,
+          "conditional_mass": 0.2431956007327613,
+          "conditional_ECE": 0.08494408027208043,
+          "tail_mass": 0.7695856618104437,
+          "actual_tail_rate": 0.7777777777777778
+        },
+        "T": {
+          "hit": 8,
+          "hole_hit": 2,
+          "hole_union": 9,
+          "any_hole_event": 9,
+          "all_hole_event": 7,
+          "both_partner_event": 14,
+          "both_partner_hole_event": 5,
+          "hole_exact_rate": 0.09523809523809523,
+          "hole_union_rate": 0.36,
+          "conditional_hit_rate": 0.2222222222222222,
+          "axis_nll": 2.4370624209595007,
+          "cond_nll": 4.088250697199623,
+          "hole_prob": 0.014925447468632362,
+          "union_size": 5.170731707317073,
+          "tail_brier": 0.5958416614901257,
+          "conditional_mass": 0.24403739511565511,
+          "conditional_ECE": 0.07331234102140236,
+          "tail_mass": 0.7688179980434574,
+          "actual_tail_rate": 0.7777777777777778
+        },
+        "H": {
+          "hit": 9,
+          "hole_hit": 3,
+          "hole_union": 8,
+          "any_hole_event": 8,
+          "all_hole_event": 7,
+          "both_partner_event": 12,
+          "both_partner_hole_event": 5,
+          "hole_exact_rate": 0.14285714285714285,
+          "hole_union_rate": 0.32,
+          "conditional_hit_rate": 0.25,
+          "axis_nll": 2.436631188164015,
+          "cond_nll": 4.087268444721017,
+          "hole_prob": 0.015181997470837075,
+          "union_size": 4.7439024390243905,
+          "tail_brier": 0.5943194955372841,
+          "conditional_mass": 0.2529798111990227,
+          "conditional_ECE": 0.08352662413167801,
+          "tail_mass": 0.7555423554643013,
+          "actual_tail_rate": 0.7777777777777778
+        },
+        "D": {
+          "hit": 8,
+          "hole_hit": 2,
+          "hole_union": 8,
+          "any_hole_event": 8,
+          "all_hole_event": 7,
+          "both_partner_event": 12,
+          "both_partner_hole_event": 5,
+          "hole_exact_rate": 0.09523809523809523,
+          "hole_union_rate": 0.32,
+          "conditional_hit_rate": 0.2222222222222222,
+          "axis_nll": 2.4356802943094973,
+          "cond_nll": 4.085102519830171,
+          "hole_prob": 0.015181841279504473,
+          "union_size": 4.7560975609756095,
+          "tail_brier": 0.593534368644994,
+          "conditional_mass": 0.25279965695696593,
+          "conditional_ECE": 0.06331004002534742,
+          "tail_mass": 0.7564756693808186,
+          "actual_tail_rate": 0.7777777777777778
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.00014598395266020149,
+            "CI": [
+              -0.00120417266732074,
+              0.000985268329610294
+            ]
+          },
+          "axis_NLL": {
+            "delta": -6.409051580203968e-05,
+            "CI": [
+              -0.0005112295640266379,
+              0.0004230191719340163
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.047619047619047616,
+            "CI": [
+              0.0,
+              0.19047619047619047
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.0009822524786071954,
+            "CI": [
+              -0.025113968077961797,
+              0.021928934696716557
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.0004312327954860641,
+            "CI": [
+              -0.011082773239645093,
+              0.010170239352161447
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.003148177369453362,
+            "CI": [
+              -0.02209177809651419,
+              0.014376376847804028
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.0013821266500038717,
+            "CI": [
+              -0.009801217773544403,
+              0.006839787412245585
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": -0.047619047619047616,
+            "CI": [
+              -0.19047619047619047,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.0021659248908461664,
+            "CI": [
+              -0.007950726401631863,
+              0.004078230256337386
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.0009508938545178075,
+            "CI": [
+              -0.0036719088308599605,
+              0.0018739348956911645
+            ]
+          }
+        }
+      },
+      "hypothetical": {
+        "contexts": 246,
+        "axis_events": 246,
+        "hole_events": 144,
+        "hole_partners": 172,
+        "days": 68,
+        "avg_axis_q": 0.26092020041708064,
+        "actual_axis_rate": 1.0,
+        "B": {
+          "hit": 63,
+          "hole_hit": 20,
+          "hole_union": 65,
+          "any_hole_event": 63,
+          "all_hole_event": 47,
+          "both_partner_event": 94,
+          "both_partner_hole_event": 32,
+          "hole_exact_rate": 0.1388888888888889,
+          "hole_union_rate": 0.37790697674418605,
+          "conditional_hit_rate": 0.25609756097560976,
+          "axis_nll": 5.62489674992111,
+          "cond_nll": 4.150722764385369,
+          "hole_prob": 0.01581149596585834,
+          "union_size": 5.455284552845528,
+          "tail_brier": 0.5795378891748213,
+          "conditional_mass": 0.2428311604268627,
+          "conditional_ECE": 0.06140677628594603,
+          "tail_mass": 0.725435747227631,
+          "actual_tail_rate": 0.7276422764227642
+        },
+        "T": {
+          "hit": 63,
+          "hole_hit": 20,
+          "hole_union": 65,
+          "any_hole_event": 63,
+          "all_hole_event": 47,
+          "both_partner_event": 94,
+          "both_partner_hole_event": 32,
+          "hole_exact_rate": 0.1388888888888889,
+          "hole_union_rate": 0.37790697674418605,
+          "conditional_hit_rate": 0.25609756097560976,
+          "axis_nll": 5.624772020496734,
+          "cond_nll": 4.150598034960993,
+          "hole_prob": 0.01582964951948697,
+          "union_size": 5.455284552845528,
+          "tail_brier": 0.5795116384031536,
+          "conditional_mass": 0.24371721345331773,
+          "conditional_ECE": 0.05761606221532861,
+          "tail_mass": 0.7245406550598729,
+          "actual_tail_rate": 0.7276422764227642
+        },
+        "H": {
+          "hit": 64,
+          "hole_hit": 21,
+          "hole_union": 63,
+          "any_hole_event": 61,
+          "all_hole_event": 47,
+          "both_partner_event": 89,
+          "both_partner_hole_event": 32,
+          "hole_exact_rate": 0.14583333333333334,
+          "hole_union_rate": 0.36627906976744184,
+          "conditional_hit_rate": 0.2601626016260163,
+          "axis_nll": 5.627110991989395,
+          "cond_nll": 4.152937006453654,
+          "hole_prob": 0.015848134207854025,
+          "union_size": 5.219512195121951,
+          "tail_brier": 0.5811062001839118,
+          "conditional_mass": 0.2539321844485553,
+          "conditional_ECE": 0.05147841192608579,
+          "tail_mass": 0.7090941048893815,
+          "actual_tail_rate": 0.7276422764227642
+        },
+        "D": {
+          "hit": 63,
+          "hole_hit": 20,
+          "hole_union": 63,
+          "any_hole_event": 61,
+          "all_hole_event": 47,
+          "both_partner_event": 89,
+          "both_partner_hole_event": 32,
+          "hole_exact_rate": 0.1388888888888889,
+          "hole_union_rate": 0.36627906976744184,
+          "conditional_hit_rate": 0.25609756097560976,
+          "axis_nll": 5.626597508796539,
+          "cond_nll": 4.152423523260799,
+          "hole_prob": 0.015828564507105753,
+          "union_size": 5.227642276422764,
+          "tail_brier": 0.581073013697397,
+          "conditional_mass": 0.2539841870126309,
+          "conditional_ECE": 0.05557780544259826,
+          "tail_mass": 0.7092743789135952,
+          "actual_tail_rate": 0.7276422764227642
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.00012472942437603796,
+            "CI": [
+              -0.0006909627233724765,
+              0.00048549696763086435
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.0001247294243760551,
+            "CI": [
+              -0.0006909627233725379,
+              0.00048549696763083264
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.006944444444444444,
+            "CI": [
+              0.0,
+              0.02564102564102564
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.002338971492661319,
+            "CI": [
+              -0.006085949063715512,
+              0.010567552420814683
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0023389714926613284,
+            "CI": [
+              -0.0060859490637155,
+              0.010567552420814691
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0018254882998057658,
+            "CI": [
+              -0.007733338065306033,
+              0.011031573542524204
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.001825488299805811,
+            "CI": [
+              -0.007733338065306005,
+              0.011031573542524273
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": -0.006944444444444444,
+            "CI": [
+              -0.02564102564102564,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": -0.0005134831928555528,
+            "CI": [
+              -0.0029879247235078937,
+              0.0018776421642505362
+            ]
+          },
+          "axis_NLL": {
+            "delta": -0.0005134831928555177,
+            "CI": [
+              -0.0029879247235078585,
+              0.0018776421642505963
+            ]
+          }
+        }
+      }
+    },
+    "2026": {
+      "fixed": {
+        "contexts": 17,
+        "axis_events": 9,
+        "hole_events": 7,
+        "hole_partners": 10,
+        "days": 17,
+        "avg_axis_q": 0.48078040241988385,
+        "actual_axis_rate": 0.5294117647058824,
+        "B": {
+          "hit": 0,
+          "hole_hit": 0,
+          "hole_union": 4,
+          "any_hole_event": 4,
+          "all_hole_event": 1,
+          "both_partner_event": 1,
+          "both_partner_hole_event": 1,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.4,
+          "conditional_hit_rate": 0.0,
+          "axis_nll": 3.1212576173330886,
+          "cond_nll": 4.558335124380969,
+          "hole_prob": 0.012406808256997914,
+          "union_size": 5.176470588235294,
+          "tail_brier": 0.5291701983511593,
+          "conditional_mass": 0.28466359576411693,
+          "conditional_ECE": 0.2846635957641169,
+          "tail_mass": 0.7229592783909221,
+          "actual_tail_rate": 0.8888888888888888
+        },
+        "T": {
+          "hit": 0,
+          "hole_hit": 0,
+          "hole_union": 4,
+          "any_hole_event": 4,
+          "all_hole_event": 1,
+          "both_partner_event": 1,
+          "both_partner_hole_event": 1,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.4,
+          "conditional_hit_rate": 0.0,
+          "axis_nll": 3.122416700099655,
+          "cond_nll": 4.56052450294004,
+          "hole_prob": 0.012389291031440606,
+          "union_size": 5.176470588235294,
+          "tail_brier": 0.5296820675161711,
+          "conditional_mass": 0.28567173422143455,
+          "conditional_ECE": 0.2856717342214346,
+          "tail_mass": 0.7219933630308698,
+          "actual_tail_rate": 0.8888888888888888
+        },
+        "H": {
+          "hit": 0,
+          "hole_hit": 0,
+          "hole_union": 4,
+          "any_hole_event": 4,
+          "all_hole_event": 1,
+          "both_partner_event": 1,
+          "both_partner_hole_event": 1,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.4,
+          "conditional_hit_rate": 0.0,
+          "axis_nll": 3.130668796642642,
+          "cond_nll": 4.576111796410125,
+          "hole_prob": 0.012460891540365084,
+          "union_size": 4.764705882352941,
+          "tail_brier": 0.5423096285006372,
+          "conditional_mass": 0.29883007058378613,
+          "conditional_ECE": 0.2988300705837861,
+          "tail_mass": 0.7058364295103519,
+          "actual_tail_rate": 0.8888888888888888
+        },
+        "D": {
+          "hit": 0,
+          "hole_hit": 0,
+          "hole_union": 4,
+          "any_hole_event": 4,
+          "all_hole_event": 1,
+          "both_partner_event": 1,
+          "both_partner_hole_event": 1,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.4,
+          "conditional_hit_rate": 0.0,
+          "axis_nll": 3.1327088955476556,
+          "cond_nll": 4.57996531656404,
+          "hole_prob": 0.012385763167745213,
+          "union_size": 4.882352941176471,
+          "tail_brier": 0.543170011935678,
+          "conditional_mass": 0.29820124585983687,
+          "conditional_ECE": 0.2982012458598369,
+          "tail_mass": 0.7072071297368263,
+          "actual_tail_rate": 0.8888888888888888
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0021893785590704575,
+            "CI": [
+              0.001249997394449365,
+              0.003020550587721208
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0011590827665666607,
+            "CI": [
+              0.0004469901310376912,
+              0.0019306810751202265
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.015587293470086028,
+            "CI": [
+              -0.0315076200808818,
+              0.05971537244286318
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.008252096542986824,
+            "CI": [
+              -0.017399481647152666,
+              0.031942749710557404
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.019440813624000765,
+            "CI": [
+              -0.012740254397662581,
+              0.047972328332851186
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.010292195448000458,
+            "CI": [
+              -0.006886744296328061,
+              0.027693673471200893
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.003853520153914738,
+            "CI": [
+              -0.011913639551010234,
+              0.024245702568287855
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0020400989050136328,
+            "CI": [
+              -0.00641222725064336,
+              0.013968040932912778
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "contexts": 69,
+        "axis_events": 26,
+        "hole_events": 17,
+        "hole_partners": 23,
+        "days": 49,
+        "avg_axis_q": 0.4327091289787754,
+        "actual_axis_rate": 0.37681159420289856,
+        "B": {
+          "hit": 1,
+          "hole_hit": 0,
+          "hole_union": 7,
+          "any_hole_event": 6,
+          "all_hole_event": 2,
+          "both_partner_event": 4,
+          "both_partner_hole_event": 2,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.30434782608695654,
+          "conditional_hit_rate": 0.038461538461538464,
+          "axis_nll": 2.3959098380453527,
+          "cond_nll": 4.631727142507097,
+          "hole_prob": 0.009628746284483984,
+          "union_size": 5.188405797101449,
+          "tail_brier": 0.5727557579510308,
+          "conditional_mass": 0.22931148743586044,
+          "conditional_ECE": 0.190849948974322,
+          "tail_mass": 0.7810171246073576,
+          "actual_tail_rate": 0.8846153846153846
+        },
+        "T": {
+          "hit": 1,
+          "hole_hit": 0,
+          "hole_union": 7,
+          "any_hole_event": 6,
+          "all_hole_event": 2,
+          "both_partner_event": 4,
+          "both_partner_hole_event": 2,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.30434782608695654,
+          "conditional_hit_rate": 0.038461538461538464,
+          "axis_nll": 2.3965143598706615,
+          "cond_nll": 4.633331450428108,
+          "hole_prob": 0.009619581126520813,
+          "union_size": 5.188405797101449,
+          "tail_brier": 0.5730961700627768,
+          "conditional_mass": 0.2301250429702888,
+          "conditional_ECE": 0.19166350450875036,
+          "tail_mass": 0.7802644577045073,
+          "actual_tail_rate": 0.8846153846153846
+        },
+        "H": {
+          "hit": 1,
+          "hole_hit": 0,
+          "hole_union": 7,
+          "any_hole_event": 6,
+          "all_hole_event": 2,
+          "both_partner_event": 4,
+          "both_partner_hole_event": 2,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.30434782608695654,
+          "conditional_hit_rate": 0.038461538461538464,
+          "axis_nll": 2.3982325647586524,
+          "cond_nll": 4.637891301861623,
+          "hole_prob": 0.009544141346434182,
+          "union_size": 4.797101449275362,
+          "tail_brier": 0.5767129010999018,
+          "conditional_mass": 0.2389711783235062,
+          "conditional_ECE": 0.20050963986196774,
+          "tail_mass": 0.7677707826504214,
+          "actual_tail_rate": 0.8846153846153846
+        },
+        "D": {
+          "hit": 1,
+          "hole_hit": 0,
+          "hole_union": 7,
+          "any_hole_event": 6,
+          "all_hole_event": 2,
+          "both_partner_event": 4,
+          "both_partner_hole_event": 2,
+          "hole_exact_rate": 0.0,
+          "hole_union_rate": 0.30434782608695654,
+          "conditional_hit_rate": 0.038461538461538464,
+          "axis_nll": 2.3990621851829226,
+          "cond_nll": 4.640092986833724,
+          "hole_prob": 0.00953686904102029,
+          "union_size": 4.855072463768116,
+          "tail_brier": 0.5771195497618407,
+          "conditional_mass": 0.23883850130992038,
+          "conditional_ECE": 0.2003769628483819,
+          "tail_mass": 0.7685793211338695,
+          "actual_tail_rate": 0.8846153846153846
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0016043079210106964,
+            "CI": [
+              0.000435588691551058,
+              0.002885402482823742
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0006045218253083591,
+            "CI": [
+              0.0001391152149147872,
+              0.0011442463169424656
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.004559851433514408,
+            "CI": [
+              -0.02756009441775707,
+              0.036134656806760694
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.001718204887991007,
+            "CI": [
+              -0.010981174152948697,
+              0.01433105849100189
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.006761536405616506,
+            "CI": [
+              -0.015130672331487476,
+              0.02840144795816939
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0025478253122613627,
+            "CI": [
+              -0.005980747355114416,
+              0.011255041678046546
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0022016849721020982,
+            "CI": [
+              -0.008404685045538126,
+              0.01401851920524817
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0008296204242703559,
+            "CI": [
+              -0.003249934113946346,
+              0.005532169960548009
+            ]
+          }
+        }
+      },
+      "hypothetical": {
+        "contexts": 207,
+        "axis_events": 207,
+        "hole_events": 140,
+        "hole_partners": 174,
+        "days": 49,
+        "avg_axis_q": 0.23799076555618448,
+        "actual_axis_rate": 1.0,
+        "B": {
+          "hit": 36,
+          "hole_hit": 16,
+          "hole_union": 61,
+          "any_hole_event": 57,
+          "all_hole_event": 41,
+          "both_partner_event": 54,
+          "both_partner_hole_event": 27,
+          "hole_exact_rate": 0.11428571428571428,
+          "hole_union_rate": 0.3505747126436782,
+          "conditional_hit_rate": 0.17391304347826086,
+          "axis_nll": 6.076682511375159,
+          "cond_nll": 4.472725313208498,
+          "hole_prob": 0.013910525790235688,
+          "union_size": 5.51207729468599,
+          "tail_brier": 0.5852902384119515,
+          "conditional_mass": 0.24410778886221401,
+          "conditional_ECE": 0.07466614861787789,
+          "tail_mass": 0.7218079904392739,
+          "actual_tail_rate": 0.8019323671497585
+        },
+        "T": {
+          "hit": 36,
+          "hole_hit": 16,
+          "hole_union": 61,
+          "any_hole_event": 57,
+          "all_hole_event": 41,
+          "both_partner_event": 54,
+          "both_partner_hole_event": 27,
+          "hole_exact_rate": 0.11428571428571428,
+          "hole_union_rate": 0.3505747126436782,
+          "conditional_hit_rate": 0.17391304347826086,
+          "axis_nll": 6.07768449774909,
+          "cond_nll": 4.473727299582427,
+          "hole_prob": 0.013922020662617468,
+          "union_size": 5.51207729468599,
+          "tail_brier": 0.5855739675458869,
+          "conditional_mass": 0.24502795707265615,
+          "conditional_ECE": 0.07546572108432428,
+          "tail_mass": 0.7208838192289809,
+          "actual_tail_rate": 0.8019323671497585
+        },
+        "H": {
+          "hit": 35,
+          "hole_hit": 15,
+          "hole_union": 59,
+          "any_hole_event": 55,
+          "all_hole_event": 39,
+          "both_partner_event": 50,
+          "both_partner_hole_event": 25,
+          "hole_exact_rate": 0.10714285714285714,
+          "hole_union_rate": 0.3390804597701149,
+          "conditional_hit_rate": 0.16908212560386474,
+          "axis_nll": 6.083491312591053,
+          "cond_nll": 4.47953411442439,
+          "hole_prob": 0.013865288165378806,
+          "union_size": 5.294685990338165,
+          "tail_brier": 0.5911748656766206,
+          "conditional_mass": 0.2553164425208692,
+          "conditional_ECE": 0.10069244530179039,
+          "tail_mass": 0.7053061992304319,
+          "actual_tail_rate": 0.8019323671497585
+        },
+        "D": {
+          "hit": 35,
+          "hole_hit": 15,
+          "hole_union": 59,
+          "any_hole_event": 55,
+          "all_hole_event": 39,
+          "both_partner_event": 50,
+          "both_partner_hole_event": 25,
+          "hole_exact_rate": 0.10714285714285714,
+          "hole_union_rate": 0.3390804597701149,
+          "conditional_hit_rate": 0.16908212560386474,
+          "axis_nll": 6.0839708650726445,
+          "cond_nll": 4.480013666905983,
+          "hole_prob": 0.013860386830319458,
+          "union_size": 5.314009661835748,
+          "tail_brier": 0.591295171358096,
+          "conditional_mass": 0.2554150187039193,
+          "conditional_ECE": 0.10655265219486598,
+          "tail_mass": 0.7053350970193063,
+          "actual_tail_rate": 0.8019323671497585
+        },
+        "T_minus_B": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0010019863739300443,
+            "CI": [
+              0.00021100284640134895,
+              0.0017944802369954103
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.0010019863739301066,
+            "CI": [
+              0.00021100284640134952,
+              0.00179448023699547
+            ]
+          }
+        },
+        "H_minus_T": {
+          "hole_rate": {
+            "delta": -0.007142857142857143,
+            "CI": [
+              -0.027777777777777776,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0058068148419634265,
+            "CI": [
+              -0.002116271846514886,
+              0.013432978014186222
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.005806814841963398,
+            "CI": [
+              -0.002116271846514916,
+              0.013432978014186261
+            ]
+          }
+        },
+        "D_minus_T": {
+          "hole_rate": {
+            "delta": -0.007142857142857143,
+            "CI": [
+              -0.027777777777777776,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.006286367323555396,
+            "CI": [
+              -0.0025156120255729183,
+              0.014921293511770656
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.006286367323555405,
+            "CI": [
+              -0.0025156120255729374,
+              0.014921293511770658
+            ]
+          }
+        },
+        "D_minus_H": {
+          "hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_NLL": {
+            "delta": 0.0004795524815919701,
+            "CI": [
+              -0.0021727239865951212,
+              0.0032540128284895935
+            ]
+          },
+          "axis_NLL": {
+            "delta": 0.00047955248159200657,
+            "CI": [
+              -0.002172723986595051,
+              0.0032540128284896555
+            ]
+          }
+        }
+      }
+    },
+    "gates": {
+      "H": false,
+      "D": false
+    }
+  },
+  "production_gate": false,
+  "historical_gate": {
+    "H": false,
+    "D": false
+  },
+  "note": "current prospective parity and saved independent predictions absent; no deployment"
+}

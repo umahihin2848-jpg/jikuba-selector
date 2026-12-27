@@ -1,0 +1,135 @@
+{
+  "study": "N-20261227-DB01",
+  "audit": {
+    "source_version": 135,
+    "master_sha256": "fb1ecccb14f1794bbdd1eb3e423e179405fbc4d769b1ab177d93208938f0da06",
+    "master_editions": 1384,
+    "normal_results": 20516,
+    "raw_census_races": 1082,
+    "all_valid_races": 1082,
+    "candidate_races": 1081,
+    "hole_candidates": 4937,
+    "prior_conditions_known": {
+      "cond_finish": 4558,
+      "cond_match": 4558,
+      "cond_prior": 3879
+    }
+  },
+  "training_n": 3167,
+  "dev_n": 956,
+  "coefficient": 0.0,
+  "periods": {
+    "2023–24": {
+      "n": 956,
+      "races": 207,
+      "active": 817,
+      "A": {
+        "brier": 0.16075367014156802,
+        "logloss": 0.4999368112781237,
+        "selected_hole_top3": 62,
+        "selected_hole_races": 207
+      },
+      "B": {
+        "brier": 0.16075367014156802,
+        "logloss": 0.4999368112781237,
+        "selected_hole_top3": 62,
+        "selected_hole_races": 207
+      },
+      "brier_diff_B_A_ci95": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "2025": {
+      "n": 454,
+      "races": 97,
+      "active": 390,
+      "A": {
+        "brier": 0.15138973209250026,
+        "logloss": 0.4805966167484772,
+        "selected_hole_top3": 25,
+        "selected_hole_races": 97
+      },
+      "B": {
+        "brier": 0.15138973209250026,
+        "logloss": 0.4805966167484772,
+        "selected_hole_top3": 25,
+        "selected_hole_races": 97
+      },
+      "brier_diff_B_A_ci95": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "2026": {
+      "n": 360,
+      "races": 77,
+      "active": 325,
+      "A": {
+        "brier": 0.16797312476189138,
+        "logloss": 0.516787687470005,
+        "selected_hole_top3": 20,
+        "selected_hole_races": 77
+      },
+      "B": {
+        "brier": 0.16797312476189138,
+        "logloss": 0.516787687470005,
+        "selected_hole_top3": 20,
+        "selected_hole_races": 77
+      },
+      "brier_diff_B_A_ci95": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "2025–26": {
+      "n": 814,
+      "races": 174,
+      "active": 715,
+      "A": {
+        "brier": 0.15872835988297793,
+        "logloss": 0.4966122055160498,
+        "selected_hole_top3": 45,
+        "selected_hole_races": 174
+      },
+      "B": {
+        "brier": 0.15872835988297793,
+        "logloss": 0.4966122055160498,
+        "selected_hole_top3": 45,
+        "selected_hole_races": 174
+      },
+      "brier_diff_B_A_ci95": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "2025–26 active": {
+      "n": 715,
+      "races": 152,
+      "active": 715,
+      "A": {
+        "brier": 0.1569146784401706,
+        "logloss": 0.4934574559993983,
+        "selected_hole_top3": 36,
+        "selected_hole_races": 152
+      },
+      "B": {
+        "brier": 0.1569146784401706,
+        "logloss": 0.4934574559993983,
+        "selected_hole_top3": 36,
+        "selected_hole_races": 152
+      },
+      "brier_diff_B_A_ci95": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "retrospective_gate_pass": false,
+  "production": "HOLD; actual frozen app incremental and independent future validation not done"
+}

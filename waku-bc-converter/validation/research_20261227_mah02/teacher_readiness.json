@@ -1,0 +1,11 @@
+{
+  "source_races": 394,
+  "eligible_teacher_races": 256,
+  "excluded": {
+    "out of scope": 97,
+    "abnormal or tied results": 12,
+    "field count mismatch": 28,
+    "invalid closing/popularity": 1
+  },
+  "note": "teacher readiness only, not a prospective prediction"
+}

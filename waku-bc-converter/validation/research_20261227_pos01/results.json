@@ -1,0 +1,3475 @@
+{
+  "old_audit": {
+    "archive_races": 973,
+    "scope_integrity": 12,
+    "accepted": 961,
+    "axis_archive": 271,
+    "axis_accepted": 266
+  },
+  "corrected_audit": {
+    "archive_races": 344,
+    "accepted": 344
+  },
+  "history_audit": {
+    "valid_runs": 74007,
+    "valid_transition_runs": 73173,
+    "B2_control_match": true
+  },
+  "old_archive": {
+    "final_model": {
+      "races": 738,
+      "horses": 11543,
+      "models": {
+        "B1": {
+          "aq": 0.09708138072834455,
+          "mq": 0.11963064292844285,
+          "gap": -0.5067423323102213,
+          "history": -0.07914587408686871
+        },
+        "B2": {
+          "aq": 0.09771504740898408,
+          "mq": 0.11923085926096394,
+          "gap": -0.46884374986064525,
+          "history": -0.28028505351562133,
+          "front": 0.6507198148938959,
+          "front_hist": 0.2731035629635959,
+          "front_xavg": -0.5231529160534407,
+          "front_xturf": 0.05861230896609987,
+          "front_xdist": -0.15234720933188192
+        },
+        "C": {
+          "aq": 0.0984313171988799,
+          "mq": 0.1203425094275199,
+          "gap": -0.4665195909236958,
+          "history": -0.28049544452845376,
+          "front": 0.59658452573055,
+          "front_hist": -0.07245702962682044,
+          "front_xavg": -0.5644004725206446,
+          "front_xturf": 0.06306933611064394,
+          "front_xdist": -0.15855503968512813,
+          "relative_front": 0.1006891219970138,
+          "advance": 0.012688108158878409,
+          "adv_hist": 0.34745416126101264
+        },
+        "D": {
+          "aq": 0.08352158390408107,
+          "mq": 0.13332448644298844,
+          "gap": -0.47158349358385854,
+          "history": -0.28076879155007983,
+          "front": 0.6166917768221505,
+          "front_hist": -0.0674989419804612,
+          "front_xavg": -0.5669904721560702,
+          "front_xturf": 0.06215390959324729,
+          "front_xdist": -0.16197628741200432,
+          "relative_front": 0.09237206969498007,
+          "advance": -0.001692455519616015,
+          "adv_hist": 0.34143972669776684,
+          "delta_x_relative": -0.023099925981550765,
+          "delta_x_advance": 0.059891678769607694
+        }
+      }
+    },
+    "final": {
+      "fixed": {
+        "contexts": 45,
+        "axis_events": 29,
+        "hole_events": 19,
+        "hole_n": 23,
+        "B1": {
+          "cand_hole": 6,
+          "cand_partner": 27,
+          "form_hit": 4,
+          "form_hole": 1,
+          "pair_hit": 5,
+          "pair_hole": 0,
+          "union_hole": 7,
+          "union_partner": 32,
+          "cand_hole_rate": 0.2608695652173913,
+          "union_hole_rate": 0.30434782608695654,
+          "cond_brier": 0.11763798042460842,
+          "cond_nll": 4.190299659193209,
+          "axis_nll": 3.4656615354683757,
+          "axis_q": 0.44035559781238326,
+          "union_size": 5.266666666666667,
+          "cand_mass": 1.0140059852386962
+        },
+        "B2": {
+          "cand_hole": 6,
+          "cand_partner": 28,
+          "form_hit": 5,
+          "form_hole": 1,
+          "pair_hit": 8,
+          "pair_hole": 3,
+          "union_hole": 7,
+          "union_partner": 36,
+          "cand_hole_rate": 0.2608695652173913,
+          "union_hole_rate": 0.30434782608695654,
+          "cond_brier": 0.11668661582968562,
+          "cond_nll": 4.144354188487986,
+          "axis_nll": 3.4347812360221166,
+          "axis_q": 0.4481637768614171,
+          "union_size": 5.466666666666667,
+          "cand_mass": 1.0247713425841711
+        },
+        "C": {
+          "cand_hole": 6,
+          "cand_partner": 28,
+          "form_hit": 5,
+          "form_hole": 1,
+          "pair_hit": 8,
+          "pair_hole": 3,
+          "union_hole": 8,
+          "union_partner": 36,
+          "cand_hole_rate": 0.2608695652173913,
+          "union_hole_rate": 0.34782608695652173,
+          "cond_brier": 0.11634335471449007,
+          "cond_nll": 4.129584171223389,
+          "axis_nll": 3.425381493475134,
+          "axis_q": 0.44707062925589164,
+          "union_size": 5.466666666666667,
+          "cand_mass": 1.028736621543115
+        },
+        "D": {
+          "cand_hole": 6,
+          "cand_partner": 28,
+          "form_hit": 4,
+          "form_hole": 1,
+          "pair_hit": 7,
+          "pair_hole": 2,
+          "union_hole": 8,
+          "union_partner": 35,
+          "cand_hole_rate": 0.2608695652173913,
+          "union_hole_rate": 0.34782608695652173,
+          "cond_brier": 0.11616780104653032,
+          "cond_nll": 4.123121978722285,
+          "axis_nll": 3.417911409037991,
+          "axis_q": 0.44814820153296736,
+          "union_size": 5.4,
+          "cand_mass": 1.0328378875023592
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.06717768047092383,
+            "CI": [
+              -0.1454987596885613,
+              0.011635963897342227
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.04775012643038557,
+            "CI": [
+              -0.11557934146713024,
+              0.017487774718629702
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.021232209765700987,
+            "CI": [
+              -0.04651611839952733,
+              0.004869977613275049
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.016869826984126077,
+            "CI": [
+              -0.03600270493025318,
+              0.0016365435949337178
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.006462192501104496,
+            "CI": [
+              -0.031064734555424252,
+              0.01802117041826693
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.007470084437142918,
+            "CI": [
+              -0.023905722803004834,
+              0.00934998376412611
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "contexts": 151,
+        "axis_events": 58,
+        "hole_events": 37,
+        "hole_n": 47,
+        "B1": {
+          "cand_hole": 13,
+          "cand_partner": 56,
+          "form_hit": 10,
+          "form_hole": 4,
+          "pair_hit": 12,
+          "pair_hole": 2,
+          "union_hole": 17,
+          "union_partner": 71,
+          "cand_hole_rate": 0.2765957446808511,
+          "union_hole_rate": 0.3617021276595745,
+          "cond_brier": 0.11493414840363014,
+          "cond_nll": 4.219810210647228,
+          "axis_nll": 2.2656043750824395,
+          "axis_q": 0.4204723073942876,
+          "union_size": 5.298013245033113,
+          "cand_mass": 0.9754646912190866
+        },
+        "B2": {
+          "cand_hole": 13,
+          "cand_partner": 57,
+          "form_hit": 11,
+          "form_hole": 3,
+          "pair_hit": 16,
+          "pair_hole": 5,
+          "union_hole": 16,
+          "union_partner": 75,
+          "cand_hole_rate": 0.2765957446808511,
+          "union_hole_rate": 0.3404255319148936,
+          "cond_brier": 0.11532702728949636,
+          "cond_nll": 4.205143623957505,
+          "axis_nll": 2.25882596381775,
+          "axis_q": 0.4277033778210848,
+          "union_size": 5.410596026490066,
+          "cand_mass": 0.9873138313662663
+        },
+        "C": {
+          "cand_hole": 12,
+          "cand_partner": 58,
+          "form_hit": 12,
+          "form_hole": 3,
+          "pair_hit": 16,
+          "pair_hole": 5,
+          "union_hole": 17,
+          "union_partner": 75,
+          "cand_hole_rate": 0.2553191489361702,
+          "union_hole_rate": 0.3617021276595745,
+          "cond_brier": 0.11517216413617352,
+          "cond_nll": 4.201416507642622,
+          "axis_nll": 2.2535864083720547,
+          "axis_q": 0.4269900706523361,
+          "union_size": 5.3841059602649,
+          "cand_mass": 0.9898629160141825
+        },
+        "D": {
+          "cand_hole": 12,
+          "cand_partner": 56,
+          "form_hit": 10,
+          "form_hole": 3,
+          "pair_hit": 15,
+          "pair_hole": 5,
+          "union_hole": 16,
+          "union_partner": 74,
+          "cand_hole_rate": 0.2553191489361702,
+          "union_hole_rate": 0.3404255319148936,
+          "cond_brier": 0.11505600928235299,
+          "cond_nll": 4.19978429567038,
+          "axis_nll": 2.2535602594158197,
+          "axis_q": 0.42664729127673184,
+          "union_size": 5.3907284768211925,
+          "cand_mass": 0.9930805535596952
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": -0.02127659574468085,
+            "CI": [
+              -0.10638297872340426,
+              0.05942647058823508
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.02002591497684885,
+            "CI": [
+              -0.08077957774965056,
+              0.04516218352155347
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.01204411566661967,
+            "CI": [
+              -0.04155199537517713,
+              0.01858628394652254
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": -0.02127659574468085,
+            "CI": [
+              -0.07923529411764697,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.005359328287125184,
+            "CI": [
+              -0.02753085995891165,
+              0.017455909956895877
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.0052657044019302586,
+            "CI": [
+              -0.016500249015185417,
+              0.006082758855634411
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              -0.06744318181818174,
+              0.06744318181818154
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.0016322119722425108,
+            "CI": [
+              -0.02129334025106591,
+              0.016338762817436965
+            ]
+          },
+          "axis_nll": {
+            "delta": -2.6148956234746582e-05,
+            "CI": [
+              -0.009282055549053939,
+              0.008397830562465073
+            ]
+          }
+        }
+      },
+      "hypothetical": {
+        "contexts": 453,
+        "axis_events": 453,
+        "hole_events": 284,
+        "hole_n": 346,
+        "B1": {
+          "cand_hole": 85,
+          "cand_partner": 423,
+          "form_hit": 89,
+          "form_hole": 29,
+          "pair_hit": 108,
+          "pair_hole": 33,
+          "union_hole": 133,
+          "union_partner": 541,
+          "cand_hole_rate": 0.24566473988439305,
+          "union_hole_rate": 0.38439306358381503,
+          "cond_brier": 0.11130512718349443,
+          "cond_nll": 4.269110168202262,
+          "axis_nll": 5.7894792019912655,
+          "axis_q": 0.24907772707773002,
+          "union_size": 5.509933774834437,
+          "cand_mass": 0.9825448872046157
+        },
+        "B2": {
+          "cand_hole": 84,
+          "cand_partner": 432,
+          "form_hit": 91,
+          "form_hole": 28,
+          "pair_hit": 114,
+          "pair_hole": 36,
+          "union_hole": 132,
+          "union_partner": 561,
+          "cand_hole_rate": 0.24277456647398843,
+          "union_hole_rate": 0.3815028901734104,
+          "cond_brier": 0.1110893308750598,
+          "cond_nll": 4.2495025355086575,
+          "axis_nll": 5.76125131384054,
+          "axis_q": 0.25253232900658956,
+          "union_size": 5.576158940397351,
+          "cand_mass": 1.0001353387132437
+        },
+        "C": {
+          "cand_hole": 83,
+          "cand_partner": 434,
+          "form_hit": 95,
+          "form_hole": 30,
+          "pair_hit": 114,
+          "pair_hole": 36,
+          "union_hole": 133,
+          "union_partner": 560,
+          "cand_hole_rate": 0.2398843930635838,
+          "union_hole_rate": 0.38439306358381503,
+          "cond_brier": 0.1108631487037424,
+          "cond_nll": 4.239520843108088,
+          "axis_nll": 5.747727589252316,
+          "axis_q": 0.25350648872686765,
+          "union_size": 5.584988962472406,
+          "cand_mass": 1.0003267865776189
+        },
+        "D": {
+          "cand_hole": 82,
+          "cand_partner": 429,
+          "form_hit": 92,
+          "form_hole": 30,
+          "pair_hit": 111,
+          "pair_hole": 37,
+          "union_hole": 125,
+          "union_partner": 544,
+          "cand_hole_rate": 0.23699421965317918,
+          "union_hole_rate": 0.36127167630057805,
+          "cond_brier": 0.11084747472208477,
+          "cond_nll": 4.2449844244147386,
+          "axis_nll": 5.755905386728705,
+          "axis_q": 0.2536809870161653,
+          "union_size": 5.576158940397351,
+          "cand_mass": 1.0027987175045965
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": -0.008670520231213872,
+            "CI": [
+              -0.03433147321428571,
+              0.012272282445046644
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.024125743787524054,
+            "CI": [
+              -0.05865038971728957,
+              0.011279385838054913
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.03357381526256156,
+            "CI": [
+              -0.08134378786226149,
+              0.015705190854826512
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": -0.005780346820809248,
+            "CI": [
+              -0.02285007251631617,
+              0.00980392156862745
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.004518111093919418,
+            "CI": [
+              -0.018863757787276232,
+              0.009668147861752411
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.005345927111834741,
+            "CI": [
+              -0.024735472667564453,
+              0.014167114472605425
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": -0.002890173410404624,
+            "CI": [
+              -0.024786490683229807,
+              0.015151515151515152
+            ]
+          },
+          "cond_nll": {
+            "delta": 0.005463581306649606,
+            "CI": [
+              -0.006447529423187153,
+              0.01736957293681836
+            ]
+          },
+          "axis_nll": {
+            "delta": 0.008177797476388735,
+            "CI": [
+              -0.007980860650879022,
+              0.024736552456354095
+            ]
+          }
+        }
+      },
+      "all_races": {
+        "races": 151,
+        "horses": 2385,
+        "holes": 173,
+        "position_hist": 2098,
+        "advance_hist": 2094,
+        "B1": {
+          "brier": 0.14394477941186584,
+          "top3": 162,
+          "top4_hole": 38
+        },
+        "B2": {
+          "brier": 0.1434999031036902,
+          "top3": 157,
+          "top4_hole": 35
+        },
+        "C": {
+          "brier": 0.1431638081399226,
+          "top3": 157,
+          "top4_hole": 36
+        },
+        "D": {
+          "brier": 0.14318302616994377,
+          "top3": 165,
+          "top4_hole": 36
+        }
+      }
+    },
+    "2025": {
+      "fixed": {
+        "contexts": 28,
+        "axis_events": 20,
+        "hole_events": 12,
+        "hole_n": 13,
+        "B1": {
+          "cand_hole": 3,
+          "cand_partner": 20,
+          "form_hit": 3,
+          "form_hole": 0,
+          "pair_hit": 5,
+          "pair_hole": 0,
+          "union_hole": 4,
+          "union_partner": 23,
+          "cand_hole_rate": 0.23076923076923078,
+          "union_hole_rate": 0.3076923076923077,
+          "cond_brier": 0.11159620117987475,
+          "cond_nll": 4.021967831299858,
+          "axis_nll": 3.6626463766868667,
+          "axis_q": 0.4261675810973658,
+          "union_size": 5.25,
+          "cand_mass": 0.9924840527177133
+        },
+        "B2": {
+          "cand_hole": 3,
+          "cand_partner": 21,
+          "form_hit": 4,
+          "form_hole": 0,
+          "pair_hit": 8,
+          "pair_hole": 3,
+          "union_hole": 4,
+          "union_partner": 27,
+          "cand_hole_rate": 0.23076923076923078,
+          "union_hole_rate": 0.3076923076923077,
+          "cond_brier": 0.11062064235006801,
+          "cond_nll": 3.985362172387159,
+          "axis_nll": 3.6374603344520087,
+          "axis_q": 0.4423617486853114,
+          "union_size": 5.571428571428571,
+          "cand_mass": 0.9987528419711363
+        },
+        "C": {
+          "cand_hole": 3,
+          "cand_partner": 21,
+          "form_hit": 4,
+          "form_hole": 0,
+          "pair_hit": 8,
+          "pair_hole": 3,
+          "union_hole": 5,
+          "union_partner": 27,
+          "cand_hole_rate": 0.23076923076923078,
+          "union_hole_rate": 0.38461538461538464,
+          "cond_brier": 0.1103494274456828,
+          "cond_nll": 3.972843669269035,
+          "axis_nll": 3.629128716932953,
+          "axis_q": 0.4402532470141361,
+          "union_size": 5.535714285714286,
+          "cand_mass": 1.0053749115858064
+        },
+        "D": {
+          "cand_hole": 3,
+          "cand_partner": 20,
+          "form_hit": 3,
+          "form_hole": 0,
+          "pair_hit": 7,
+          "pair_hole": 2,
+          "union_hole": 5,
+          "union_partner": 26,
+          "cand_hole_rate": 0.23076923076923078,
+          "union_hole_rate": 0.38461538461538464,
+          "cond_brier": 0.1103423150321238,
+          "cond_nll": 3.9718141125815665,
+          "axis_nll": 3.6230455858203783,
+          "axis_q": 0.44140162663869453,
+          "union_size": 5.392857142857143,
+          "cand_mass": 1.0089887180843697
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.050153718718291815,
+            "CI": [
+              -0.13613533448374127,
+              0.03139522012889073
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.03960079086648855,
+            "CI": [
+              -0.11745423916374813,
+              0.039914759821147894
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.01354805980559346,
+            "CI": [
+              -0.044198193094072885,
+              0.020049471670439505
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.014414748631630251,
+            "CI": [
+              -0.03865217061467339,
+              0.009892896855253887
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.0010295566874687577,
+            "CI": [
+              -0.030520140071441035,
+              0.030223504835660935
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.0060831311125750815,
+            "CI": [
+              -0.027253525065893375,
+              0.015748798374572888
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "contexts": 82,
+        "axis_events": 34,
+        "hole_events": 20,
+        "hole_n": 24,
+        "B1": {
+          "cand_hole": 7,
+          "cand_partner": 35,
+          "form_hit": 6,
+          "form_hole": 1,
+          "pair_hit": 10,
+          "pair_hole": 1,
+          "union_hole": 10,
+          "union_partner": 44,
+          "cand_hole_rate": 0.2916666666666667,
+          "union_hole_rate": 0.4166666666666667,
+          "cond_brier": 0.11346322840295586,
+          "cond_nll": 4.032702906772807,
+          "axis_nll": 2.308994355494206,
+          "axis_q": 0.4210844168926621,
+          "union_size": 5.2073170731707314,
+          "cand_mass": 0.9914448898136596
+        },
+        "B2": {
+          "cand_hole": 6,
+          "cand_partner": 36,
+          "form_hit": 8,
+          "form_hole": 1,
+          "pair_hit": 13,
+          "pair_hole": 4,
+          "union_hole": 9,
+          "union_partner": 47,
+          "cand_hole_rate": 0.25,
+          "union_hole_rate": 0.375,
+          "cond_brier": 0.11367502482389753,
+          "cond_nll": 4.016866889509291,
+          "axis_nll": 2.300350010470771,
+          "axis_q": 0.43428159427841456,
+          "union_size": 5.365853658536586,
+          "cand_mass": 1.0056822499012277
+        },
+        "C": {
+          "cand_hole": 6,
+          "cand_partner": 37,
+          "form_hit": 8,
+          "form_hole": 1,
+          "pair_hit": 13,
+          "pair_hole": 4,
+          "union_hole": 10,
+          "union_partner": 47,
+          "cand_hole_rate": 0.25,
+          "union_hole_rate": 0.4166666666666667,
+          "cond_brier": 0.11363796061998731,
+          "cond_nll": 4.017246355060733,
+          "axis_nll": 2.29595079804106,
+          "axis_q": 0.4344148693215489,
+          "union_size": 5.329268292682927,
+          "cand_mass": 1.0110002149302262
+        },
+        "D": {
+          "cand_hole": 5,
+          "cand_partner": 34,
+          "form_hit": 7,
+          "form_hole": 1,
+          "pair_hit": 13,
+          "pair_hole": 4,
+          "union_hole": 9,
+          "union_partner": 46,
+          "cand_hole_rate": 0.20833333333333334,
+          "union_hole_rate": 0.375,
+          "cond_brier": 0.11353575212282772,
+          "cond_nll": 4.014585268821204,
+          "axis_nll": 2.293869556683547,
+          "axis_q": 0.43341803923155764,
+          "union_size": 5.2926829268292686,
+          "cand_mass": 1.0141595426072576
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": -0.08333333333333333,
+            "CI": [
+              -0.2,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.018117637951602684,
+            "CI": [
+              -0.09284820797583593,
+              0.0733484463379477
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.015124798810658318,
+            "CI": [
+              -0.05113064789951252,
+              0.027541665390411987
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": -0.041666666666666664,
+            "CI": [
+              -0.14285714285714285,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.0022816206880867484,
+            "CI": [
+              -0.03154745630650016,
+              0.029763768979019823
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.006480453787223162,
+            "CI": [
+              -0.021668529070220075,
+              0.010952956508990416
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": -0.041666666666666664,
+            "CI": [
+              -0.14285714285714285,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.002661086239528928,
+            "CI": [
+              -0.028120782612085966,
+              0.022030137945544995
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.00208124135751211,
+            "CI": [
+              -0.014308252995671934,
+              0.009940198417721747
+            ]
+          }
+        }
+      },
+      "hypothetical": {
+        "contexts": 246,
+        "axis_events": 246,
+        "hole_events": 144,
+        "hole_n": 172,
+        "B1": {
+          "cand_hole": 41,
+          "cand_partner": 243,
+          "form_hit": 57,
+          "form_hole": 15,
+          "pair_hit": 72,
+          "pair_hole": 19,
+          "union_hole": 72,
+          "union_partner": 308,
+          "cand_hole_rate": 0.23837209302325582,
+          "union_hole_rate": 0.4186046511627907,
+          "cond_brier": 0.10966828597371228,
+          "cond_nll": 4.122883271360934,
+          "axis_nll": 5.585126518452809,
+          "axis_q": 0.26032003783952823,
+          "union_size": 5.495934959349594,
+          "cand_mass": 0.9850928038096088
+        },
+        "B2": {
+          "cand_hole": 40,
+          "cand_partner": 245,
+          "form_hit": 57,
+          "form_hole": 15,
+          "pair_hit": 78,
+          "pair_hole": 22,
+          "union_hole": 72,
+          "union_partner": 322,
+          "cand_hole_rate": 0.23255813953488372,
+          "union_hole_rate": 0.4186046511627907,
+          "cond_brier": 0.10931852037758717,
+          "cond_nll": 4.103504682595216,
+          "axis_nll": 5.5576594020524945,
+          "axis_q": 0.2646840218160094,
+          "union_size": 5.605691056910569,
+          "cand_mass": 1.0076498753467042
+        },
+        "C": {
+          "cand_hole": 39,
+          "cand_partner": 245,
+          "form_hit": 58,
+          "form_hole": 15,
+          "pair_hit": 78,
+          "pair_hole": 22,
+          "union_hole": 72,
+          "union_partner": 320,
+          "cand_hole_rate": 0.22674418604651161,
+          "union_hole_rate": 0.4186046511627907,
+          "cond_brier": 0.10910047820854347,
+          "cond_nll": 4.093610674510306,
+          "axis_nll": 5.544235236343035,
+          "axis_q": 0.26576209659958705,
+          "union_size": 5.573170731707317,
+          "cand_mass": 1.0097161882805867
+        },
+        "D": {
+          "cand_hole": 39,
+          "cand_partner": 241,
+          "form_hit": 56,
+          "form_hole": 15,
+          "pair_hit": 74,
+          "pair_hole": 21,
+          "union_hole": 66,
+          "union_partner": 306,
+          "cand_hole_rate": 0.22674418604651161,
+          "union_hole_rate": 0.38372093023255816,
+          "cond_brier": 0.10915790732168598,
+          "cond_nll": 4.101198885085838,
+          "axis_nll": 5.555265696212521,
+          "axis_q": 0.2656710435348501,
+          "union_size": 5.540650406504065,
+          "cand_mass": 1.0126494232155285
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": -0.011627906976744186,
+            "CI": [
+              -0.044444444444444446,
+              0.016666666666666666
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.02168438627509582,
+            "CI": [
+              -0.0648838857430075,
+              0.027558278990117504
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.02986082224028824,
+            "CI": [
+              -0.08953347966562826,
+              0.038258495981128425
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": -0.005813953488372093,
+            "CI": [
+              -0.020618556701030927,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.0023057975093775302,
+            "CI": [
+              -0.024649480033044714,
+              0.017691418678140596
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.0023937058399728737,
+            "CI": [
+              -0.0322665824754329,
+              0.024847713582397648
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              -0.01744186046511628,
+              0.0189873417721519
+            ]
+          },
+          "cond_nll": {
+            "delta": 0.007588210575531037,
+            "CI": [
+              -0.010573922102912262,
+              0.024508704151857453
+            ]
+          },
+          "axis_nll": {
+            "delta": 0.011030459869486161,
+            "CI": [
+              -0.013417357883716098,
+              0.034008498653957955
+            ]
+          }
+        }
+      },
+      "all_races": {
+        "races": 82,
+        "horses": 1285,
+        "holes": 86,
+        "position_hist": 1107,
+        "advance_hist": 1105,
+        "B1": {
+          "brier": 0.14105145109548203,
+          "top3": 97,
+          "top4_hole": 19
+        },
+        "B2": {
+          "brier": 0.14042591410031297,
+          "top3": 94,
+          "top4_hole": 17
+        },
+        "C": {
+          "brier": 0.14010228412824513,
+          "top3": 91,
+          "top4_hole": 17
+        },
+        "D": {
+          "brier": 0.14024272293479104,
+          "top3": 95,
+          "top4_hole": 17
+        }
+      }
+    },
+    "2026": {
+      "fixed": {
+        "contexts": 17,
+        "axis_events": 9,
+        "hole_events": 7,
+        "hole_n": 10,
+        "B1": {
+          "cand_hole": 3,
+          "cand_partner": 7,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 3,
+          "union_partner": 9,
+          "cand_hole_rate": 0.3,
+          "union_hole_rate": 0.3,
+          "cond_brier": 0.13106415652401657,
+          "cond_nll": 4.5643703878450985,
+          "axis_nll": 3.1412159146379235,
+          "axis_q": 0.4637240959312356,
+          "union_size": 5.294117647058823,
+          "cand_mass": 1.061832501951991
+        },
+        "B2": {
+          "cand_hole": 3,
+          "cand_partner": 7,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 3,
+          "union_partner": 9,
+          "cand_hole_rate": 0.3,
+          "union_hole_rate": 0.3,
+          "cond_brier": 0.13016655689550244,
+          "cond_nll": 4.497669779823154,
+          "axis_nll": 3.1009568386081794,
+          "axis_q": 0.45772005856323855,
+          "union_size": 5.294117647058823,
+          "cand_mass": 1.0825902328353605
+        },
+        "C": {
+          "cand_hole": 3,
+          "cand_partner": 7,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 3,
+          "union_partner": 9,
+          "cand_hole_rate": 0.3,
+          "union_hole_rate": 0.3,
+          "cond_brier": 0.12966319308961738,
+          "cond_nll": 4.47789639778862,
+          "axis_nll": 3.0897978313093155,
+          "axis_q": 0.4582992588305477,
+          "union_size": 5.352941176470588,
+          "cand_mass": 1.0806515325593564
+        },
+        "D": {
+          "cand_hole": 3,
+          "cand_partner": 8,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 3,
+          "union_partner": 9,
+          "cand_hole_rate": 0.3,
+          "union_hole_rate": 0.3,
+          "cond_brier": 0.1291133255229892,
+          "cond_nll": 4.4593616812572145,
+          "axis_nll": 3.080043353161119,
+          "axis_q": 0.4592602072411814,
+          "union_size": 5.411764705882353,
+          "cand_mass": 1.0858360417645574
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.10500870658788387,
+            "CI": [
+              -0.278508665550183,
+              0.0583739244281576
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.061172561476804194,
+            "CI": [
+              -0.1792074034161023,
+              0.04807030517724885
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.03830809856593994,
+            "CI": [
+              -0.07664958571842329,
+              0.0004182438320693834
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.02091348544706037,
+            "CI": [
+              -0.05051612189624894,
+              0.008335438281961885
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.018534716531406134,
+            "CI": [
+              -0.05743297966480977,
+              0.015147315461864127
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.009754478148195826,
+            "CI": [
+              -0.03520804030205874,
+              0.014842309104631695
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "contexts": 69,
+        "axis_events": 24,
+        "hole_events": 17,
+        "hole_n": 23,
+        "B1": {
+          "cand_hole": 6,
+          "cand_partner": 21,
+          "form_hit": 4,
+          "form_hole": 3,
+          "pair_hit": 2,
+          "pair_hole": 1,
+          "union_hole": 7,
+          "union_partner": 27,
+          "cand_hole_rate": 0.2608695652173913,
+          "union_hole_rate": 0.30434782608695654,
+          "cond_brier": 0.11701795173791868,
+          "cond_nll": 4.484878891135993,
+          "axis_nll": 2.2140394708249787,
+          "axis_q": 0.41974487291795864,
+          "union_size": 5.405797101449275,
+          "cand_mass": 0.9528260765434418
+        },
+        "B2": {
+          "cand_hole": 7,
+          "cand_partner": 21,
+          "form_hit": 3,
+          "form_hole": 2,
+          "pair_hit": 3,
+          "pair_hole": 1,
+          "union_hole": 7,
+          "union_partner": 28,
+          "cand_hole_rate": 0.30434782608695654,
+          "union_hole_rate": 0.30434782608695654,
+          "cond_brier": 0.11766736411576136,
+          "cond_nll": 4.471868997759141,
+          "axis_nll": 2.2094785460561894,
+          "axis_q": 0.419885787248606,
+          "union_size": 5.463768115942029,
+          "cand_mass": 0.9612919051084043
+        },
+        "C": {
+          "cand_hole": 6,
+          "cand_partner": 21,
+          "form_hit": 4,
+          "form_hole": 2,
+          "pair_hit": 3,
+          "pair_hole": 1,
+          "union_hole": 7,
+          "union_partner": 28,
+          "cand_hole_rate": 0.2608695652173913,
+          "union_hole_rate": 0.30434782608695654,
+          "cond_brier": 0.11734561911743735,
+          "cond_nll": 4.462324223800298,
+          "axis_nll": 2.2032403220987447,
+          "axis_q": 0.4181663968715327,
+          "union_size": 5.449275362318841,
+          "cand_mass": 0.959918409216454
+        },
+        "D": {
+          "cand_hole": 7,
+          "cand_partner": 22,
+          "form_hit": 3,
+          "form_hole": 2,
+          "pair_hit": 2,
+          "pair_hole": 1,
+          "union_hole": 7,
+          "union_partner": 28,
+          "cand_hole_rate": 0.30434782608695654,
+          "union_hole_rate": 0.30434782608695654,
+          "cond_brier": 0.11720970692501376,
+          "cond_nll": 4.462149583706711,
+          "axis_nll": 2.2056564568657664,
+          "axis_q": 0.418600895156504,
+          "union_size": 5.507246376811594,
+          "cand_mass": 0.9632186524089817
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": 0.043478260869565216,
+            "CI": [
+              0.0,
+              0.15384615384615385
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.02272930742928092,
+            "CI": [
+              -0.1131747445083018,
+              0.07553194316411616
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.008383013959211427,
+            "CI": [
+              -0.05167897354018966,
+              0.035407780172757274
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.009719414052429634,
+            "CI": [
+              -0.045230138854035,
+              0.024758741584230203
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.0038220891904227486,
+            "CI": [
+              -0.020994979011880296,
+              0.012254552127134598
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.043478260869565216,
+            "CI": [
+              0.0,
+              0.15384615384615385
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.00017464009358675314,
+            "CI": [
+              -0.029063405635414964,
+              0.02661946023637471
+            ]
+          },
+          "axis_nll": {
+            "delta": 0.00241613476702241,
+            "CI": [
+              -0.010938406700418237,
+              0.015514468189238764
+            ]
+          }
+        }
+      },
+      "hypothetical": {
+        "contexts": 207,
+        "axis_events": 207,
+        "hole_events": 140,
+        "hole_n": 174,
+        "B1": {
+          "cand_hole": 44,
+          "cand_partner": 180,
+          "form_hit": 32,
+          "form_hole": 14,
+          "pair_hit": 36,
+          "pair_hole": 14,
+          "union_hole": 61,
+          "union_partner": 233,
+          "cand_hole_rate": 0.25287356321839083,
+          "union_hole_rate": 0.3505747126436782,
+          "cond_brier": 0.11325035876613411,
+          "cond_nll": 4.442887060100654,
+          "axis_nll": 6.032333115761604,
+          "axis_q": 0.23571729979559305,
+          "union_size": 5.526570048309178,
+          "cand_mass": 0.9795169283407108
+        },
+        "B2": {
+          "cand_hole": 44,
+          "cand_partner": 187,
+          "form_hit": 34,
+          "form_hole": 13,
+          "pair_hit": 36,
+          "pair_hole": 14,
+          "union_hole": 60,
+          "union_partner": 239,
+          "cand_hole_rate": 0.25287356321839083,
+          "union_hole_rate": 0.3448275862068966,
+          "cond_brier": 0.11319377233582435,
+          "cond_nll": 4.423007230275358,
+          "axis_nll": 6.003201122052419,
+          "axis_q": 0.23809118682727903,
+          "union_size": 5.541062801932367,
+          "cand_mass": 0.9912050198155077
+        },
+        "C": {
+          "cand_hole": 44,
+          "cand_partner": 189,
+          "form_hit": 37,
+          "form_hole": 15,
+          "pair_hit": 36,
+          "pair_hole": 14,
+          "union_hole": 61,
+          "union_partner": 240,
+          "cand_hole_rate": 0.25287356321839083,
+          "union_hole_rate": 0.3505747126436782,
+          "cond_brier": 0.11295791653861646,
+          "cond_nll": 4.412921333325743,
+          "axis_nll": 5.989559081115518,
+          "axis_q": 0.23894185328392578,
+          "union_size": 5.599033816425121,
+          "cand_mass": 0.9891683671624978
+        },
+        "D": {
+          "cand_hole": 43,
+          "cand_partner": 188,
+          "form_hit": 36,
+          "form_hole": 15,
+          "pair_hit": 37,
+          "pair_hole": 16,
+          "union_hole": 59,
+          "union_partner": 238,
+          "cand_hole_rate": 0.2471264367816092,
+          "union_hole_rate": 0.3390804597701149,
+          "cond_brier": 0.1128553664153123,
+          "cond_nll": 4.415859992892563,
+          "axis_nll": 5.994346758066777,
+          "axis_q": 0.23943193434178647,
+          "union_size": 5.618357487922705,
+          "cand_mass": 0.9910920817321847
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": -0.005747126436781609,
+            "CI": [
+              -0.04413426763110306,
+              0.025510204081632654
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.02702706720809095,
+            "CI": [
+              -0.0751144225446649,
+              0.02455358079252478
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.037986357694828415,
+            "CI": [
+              -0.1043695160292825,
+              0.03337516514567782
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": -0.005747126436781609,
+            "CI": [
+              -0.03618932250742098,
+              0.022988505747126436
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.007147237382795285,
+            "CI": [
+              -0.026744393731984846,
+              0.01237865975381552
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.008854363985641597,
+            "CI": [
+              -0.03584338331778337,
+              0.018206794148755923
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": -0.005747126436781609,
+            "CI": [
+              -0.043478260869565216,
+              0.02631578947368421
+            ]
+          },
+          "cond_nll": {
+            "delta": 0.002938659566819502,
+            "CI": [
+              -0.013317001876936038,
+              0.020598215861246542
+            ]
+          },
+          "axis_nll": {
+            "delta": 0.004787676951258458,
+            "CI": [
+              -0.017572960182579072,
+              0.02963161507757938
+            ]
+          }
+        }
+      },
+      "all_races": {
+        "races": 69,
+        "horses": 1100,
+        "holes": 87,
+        "position_hist": 991,
+        "advance_hist": 989,
+        "B1": {
+          "brier": 0.14738322755597416,
+          "top3": 65,
+          "top4_hole": 19
+        },
+        "B2": {
+          "brier": 0.14715304945552987,
+          "top3": 63,
+          "top4_hole": 18
+        },
+        "C": {
+          "brier": 0.14680214102336536,
+          "top3": 66,
+          "top4_hole": 19
+        },
+        "D": {
+          "brier": 0.14667729957983547,
+          "top3": 70,
+          "top4_hole": 19
+        }
+      }
+    },
+    "validation": {
+      "fixed": {
+        "contexts": 85,
+        "axis_events": 53,
+        "hole_events": 30,
+        "hole_n": 34,
+        "B1": {
+          "cand_hole": 10,
+          "cand_partner": 60,
+          "form_hit": 14,
+          "form_hole": 7,
+          "pair_hit": 15,
+          "pair_hole": 7,
+          "union_hole": 11,
+          "union_partner": 69,
+          "cand_hole_rate": 0.29411764705882354,
+          "union_hole_rate": 0.3235294117647059,
+          "cond_brier": 0.11024725346588204,
+          "cond_nll": 4.093073875926819,
+          "axis_nll": 3.3109320613848743,
+          "axis_q": 0.4055052533332898,
+          "union_size": 5.6,
+          "cand_mass": 0.9597532279267678
+        },
+        "B2": {
+          "cand_hole": 9,
+          "cand_partner": 56,
+          "form_hit": 12,
+          "form_hole": 7,
+          "pair_hit": 18,
+          "pair_hole": 7,
+          "union_hole": 11,
+          "union_partner": 70,
+          "cand_hole_rate": 0.2647058823529412,
+          "union_hole_rate": 0.3235294117647059,
+          "cond_brier": 0.10982861713046911,
+          "cond_nll": 4.085083363680749,
+          "axis_nll": 3.316920831003336,
+          "axis_q": 0.4080188697542689,
+          "union_size": 5.470588235294118,
+          "cand_mass": 0.9736145760190178
+        },
+        "C": {
+          "cand_hole": 9,
+          "cand_partner": 58,
+          "form_hit": 14,
+          "form_hole": 7,
+          "pair_hit": 18,
+          "pair_hole": 7,
+          "union_hole": 11,
+          "union_partner": 70,
+          "cand_hole_rate": 0.2647058823529412,
+          "union_hole_rate": 0.3235294117647059,
+          "cond_brier": 0.10972287158213789,
+          "cond_nll": 4.080947123692281,
+          "axis_nll": 3.313896145272719,
+          "axis_q": 0.40802899455051683,
+          "union_size": 5.4941176470588236,
+          "cand_mass": 0.974926344661995
+        },
+        "D": {
+          "cand_hole": 9,
+          "cand_partner": 58,
+          "form_hit": 13,
+          "form_hole": 7,
+          "pair_hit": 17,
+          "pair_hole": 7,
+          "union_hole": 12,
+          "union_partner": 70,
+          "cand_hole_rate": 0.2647058823529412,
+          "union_hole_rate": 0.35294117647058826,
+          "cond_brier": 0.10942837857517594,
+          "cond_nll": 4.070910998894464,
+          "axis_nll": 3.3085517684803554,
+          "axis_q": 0.4106252090419346,
+          "union_size": 5.423529411764706,
+          "cand_mass": 0.9778118856453338
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": -0.029411764705882353,
+            "CI": [
+              -0.11764705882352941,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.022162877032355185,
+            "CI": [
+              -0.09688382930533719,
+              0.05738262447964671
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.0023802929045185794,
+            "CI": [
+              -0.06058367899661198,
+              0.05213553631328772
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.014172364786285835,
+            "CI": [
+              -0.04330940784783168,
+              0.01393615488916322
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.008369062522981106,
+            "CI": [
+              -0.0306763700056226,
+              0.011805532479488595
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.010036124797818076,
+            "CI": [
+              -0.038053894869886945,
+              0.016693064672567936
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.005344376792363949,
+            "CI": [
+              -0.02602730007035854,
+              0.01386815160754201
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "contexts": 292,
+        "axis_events": 114,
+        "hole_events": 72,
+        "hole_n": 83,
+        "B1": {
+          "cand_hole": 26,
+          "cand_partner": 107,
+          "form_hit": 24,
+          "form_hole": 13,
+          "pair_hit": 29,
+          "pair_hole": 15,
+          "union_hole": 36,
+          "union_partner": 135,
+          "cand_hole_rate": 0.3132530120481928,
+          "union_hole_rate": 0.43373493975903615,
+          "cond_brier": 0.11028994999439948,
+          "cond_nll": 4.2495406626988315,
+          "axis_nll": 2.3392811897457144,
+          "axis_q": 0.41867133538924045,
+          "union_size": 5.294520547945205,
+          "cand_mass": 0.9320792241356831
+        },
+        "B2": {
+          "cand_hole": 28,
+          "cand_partner": 111,
+          "form_hit": 23,
+          "form_hole": 14,
+          "pair_hit": 29,
+          "pair_hole": 13,
+          "union_hole": 34,
+          "union_partner": 139,
+          "cand_hole_rate": 0.3373493975903614,
+          "union_hole_rate": 0.40963855421686746,
+          "cond_brier": 0.11007659017646876,
+          "cond_nll": 4.233158676801803,
+          "axis_nll": 2.340540998973702,
+          "axis_q": 0.4202116743468939,
+          "union_size": 5.445205479452055,
+          "cand_mass": 0.954837999820113
+        },
+        "C": {
+          "cand_hole": 27,
+          "cand_partner": 109,
+          "form_hit": 23,
+          "form_hole": 13,
+          "pair_hit": 29,
+          "pair_hole": 13,
+          "union_hole": 34,
+          "union_partner": 138,
+          "cand_hole_rate": 0.3253012048192771,
+          "union_hole_rate": 0.40963855421686746,
+          "cond_brier": 0.11007592295033308,
+          "cond_nll": 4.231351422948743,
+          "axis_nll": 2.340068103788353,
+          "axis_q": 0.4206594365584545,
+          "union_size": 5.462328767123288,
+          "cand_mass": 0.9563591470577828
+        },
+        "D": {
+          "cand_hole": 26,
+          "cand_partner": 110,
+          "form_hit": 26,
+          "form_hole": 15,
+          "pair_hit": 28,
+          "pair_hole": 13,
+          "union_hole": 35,
+          "union_partner": 137,
+          "cand_hole_rate": 0.3132530120481928,
+          "union_hole_rate": 0.42168674698795183,
+          "cond_brier": 0.1099090872239958,
+          "cond_nll": 4.227973117999882,
+          "axis_nll": 2.3372372161309407,
+          "axis_q": 0.4224412428724474,
+          "union_size": 5.407534246575342,
+          "cand_mass": 0.9577653200718227
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              -0.052918533034714416,
+              0.05333333333333334
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.02156754469894875,
+            "CI": [
+              -0.07448027444212624,
+              0.033876868128054884
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.002043973614773285,
+            "CI": [
+              -0.026250155925357538,
+              0.02154637256242038
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": -0.024096385542168676,
+            "CI": [
+              -0.08045977011494253,
+              0.025
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.005185558801919652,
+            "CI": [
+              -0.02558763866822087,
+              0.015728345315390718
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.003303782842761016,
+            "CI": [
+              -0.012802072159551607,
+              0.005912652470556111
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": -0.012048192771084338,
+            "CI": [
+              -0.060240963855421686,
+              0.03488372093023256
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.003378304948859262,
+            "CI": [
+              -0.022577229517951204,
+              0.016397187007155055
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.0028308876574120964,
+            "CI": [
+              -0.01158667382570385,
+              0.005726359486201132
+            ]
+          }
+        }
+      },
+      "hypothetical": {
+        "contexts": 876,
+        "axis_events": 876,
+        "hole_events": 521,
+        "hole_n": 608,
+        "B1": {
+          "cand_hole": 164,
+          "cand_partner": 858,
+          "form_hit": 188,
+          "form_hole": 65,
+          "pair_hit": 194,
+          "pair_hole": 71,
+          "union_hole": 234,
+          "union_partner": 1049,
+          "cand_hole_rate": 0.26973684210526316,
+          "union_hole_rate": 0.3848684210526316,
+          "cond_brier": 0.11297143782317491,
+          "cond_nll": 4.248401685148228,
+          "axis_nll": 5.755814527726447,
+          "axis_q": 0.24931901970318704,
+          "union_size": 5.433789954337899,
+          "cand_mass": 0.9889338166304299
+        },
+        "B2": {
+          "cand_hole": 174,
+          "cand_partner": 861,
+          "form_hit": 183,
+          "form_hole": 71,
+          "pair_hit": 193,
+          "pair_hole": 64,
+          "union_hole": 240,
+          "union_partner": 1074,
+          "cand_hole_rate": 0.28618421052631576,
+          "union_hole_rate": 0.39473684210526316,
+          "cond_brier": 0.11296733076728122,
+          "cond_nll": 4.239603068654525,
+          "axis_nll": 5.742328094366695,
+          "axis_q": 0.25226078580353717,
+          "union_size": 5.442922374429224,
+          "cand_mass": 1.0120739835495391
+        },
+        "C": {
+          "cand_hole": 171,
+          "cand_partner": 861,
+          "form_hit": 187,
+          "form_hole": 70,
+          "pair_hit": 192,
+          "pair_hole": 65,
+          "union_hole": 242,
+          "union_partner": 1075,
+          "cand_hole_rate": 0.28125,
+          "union_hole_rate": 0.3980263157894737,
+          "cond_brier": 0.11300155293400004,
+          "cond_nll": 4.239525923146619,
+          "axis_nll": 5.7420154372599725,
+          "axis_q": 0.25234563366873275,
+          "union_size": 5.445205479452055,
+          "cand_mass": 1.013551080577049
+        },
+        "D": {
+          "cand_hole": 170,
+          "cand_partner": 860,
+          "form_hit": 188,
+          "form_hole": 71,
+          "pair_hit": 199,
+          "pair_hole": 68,
+          "union_hole": 243,
+          "union_partner": 1070,
+          "cand_hole_rate": 0.27960526315789475,
+          "union_hole_rate": 0.3996710526315789,
+          "cond_brier": 0.11299491148307596,
+          "cond_nll": 4.239267131774064,
+          "axis_nll": 5.741672777885793,
+          "axis_q": 0.2525685289191646,
+          "union_size": 5.429223744292237,
+          "cand_mass": 1.0154428962482556
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": 0.009868421052631578,
+            "CI": [
+              -0.01569924193134993,
+              0.035773906468124686
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.009134553374165801,
+            "CI": [
+              -0.037860962698518984,
+              0.020622282765668885
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.014141749840653995,
+            "CI": [
+              -0.05462870728294069,
+              0.02776407153896055
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": -0.006578947368421052,
+            "CI": [
+              -0.025,
+              0.010309278350515464
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.0003359368804623967,
+            "CI": [
+              -0.010564931555540858,
+              0.010265987116272815
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.0006553164809023293,
+            "CI": [
+              -0.014887754198207122,
+              0.01402109822215544
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": -0.001644736842105263,
+            "CI": [
+              -0.018607966468020813,
+              0.014423076923076924
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.00025879137255578225,
+            "CI": [
+              -0.010027435615978898,
+              0.009591482647712514
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.00034265937417917504,
+            "CI": [
+              -0.013779857486057421,
+              0.013313705593415406
+            ]
+          }
+        }
+      },
+      "all_races": {
+        "races": 292,
+        "horses": 4581,
+        "holes": 304,
+        "position_hist": 4074,
+        "advance_hist": 4070,
+        "B1": {
+          "brier": 0.14578029138229065,
+          "top3": 309,
+          "top4_hole": 74
+        },
+        "B2": {
+          "brier": 0.1456427822783942,
+          "top3": 310,
+          "top4_hole": 77
+        },
+        "C": {
+          "brier": 0.1456821468415343,
+          "top3": 311,
+          "top4_hole": 76
+        },
+        "D": {
+          "brier": 0.14569041594074733,
+          "top3": 305,
+          "top4_hole": 77
+        }
+      }
+    },
+    "validation_model": {
+      "races": 446,
+      "horses": 6962,
+      "models": {
+        "B1": {
+          "aq": 0.1564552327496456,
+          "mq": 0.06504291978043296,
+          "gap": -0.4681619029182002,
+          "history": -0.08656294424999614
+        },
+        "B2": {
+          "aq": 0.16449838570523592,
+          "mq": 0.06054775310273716,
+          "gap": -0.4213315174751732,
+          "history": -0.32589418810336357,
+          "front": 0.48743567397040816,
+          "front_hist": 0.3044969282990671,
+          "front_xavg": -0.5126597492799211,
+          "front_xturf": 0.22338952057811778,
+          "front_xdist": -0.11747321554186431
+        },
+        "C": {
+          "aq": 0.16441438105090758,
+          "mq": 0.06022936235117297,
+          "gap": -0.41947217032687645,
+          "history": -0.32916670467532205,
+          "front": 0.5012445082506297,
+          "front_hist": 0.09975204676644854,
+          "front_xavg": -0.4986652551724949,
+          "front_xturf": 0.22015167003900707,
+          "front_xdist": -0.11164396667492316,
+          "relative_front": -0.025594476712547075,
+          "advance": 0.009639483189510308,
+          "adv_hist": 0.20569143487250707
+        },
+        "D": {
+          "aq": 0.15260788544202766,
+          "mq": 0.06983490501073752,
+          "gap": -0.42659642589297514,
+          "history": -0.32497807595888833,
+          "front": 0.5398332496746409,
+          "front_hist": 0.10028426728108952,
+          "front_xavg": -0.4963646184195264,
+          "front_xturf": 0.20964433563463156,
+          "front_xdist": -0.12316854389667753,
+          "relative_front": -0.03380725079620617,
+          "advance": -0.006463309633482862,
+          "adv_hist": 0.1996977698345996,
+          "delta_x_relative": -0.053995719524890455,
+          "delta_x_advance": 0.05531782867403404
+        }
+      }
+    },
+    "gate": false
+  },
+  "corrected_archive": {
+    "final_model": {
+      "races": 193,
+      "horses": 3027,
+      "models": {
+        "B1": {
+          "aq": -0.041286330025668304,
+          "mq": 0.3086795080379189,
+          "gap": -0.5420877941710599,
+          "history": -0.08540415993834573
+        },
+        "B2": {
+          "aq": -0.0538187718396389,
+          "mq": 0.3337473457840668,
+          "gap": -0.5048833626358814,
+          "history": -0.19535969897501024,
+          "front": 0.5186697092874517,
+          "front_hist": 0.17870910637222326,
+          "front_xavg": -0.03784634238089885,
+          "front_xturf": -0.16923763526667104,
+          "front_xdist": -0.24807796663153864
+        },
+        "C": {
+          "aq": -0.039343482586570104,
+          "mq": 0.34091518245864677,
+          "gap": -0.48843762634950694,
+          "history": -0.19888317251148746,
+          "front": 0.38512606083920176,
+          "front_hist": -0.30095518071933897,
+          "front_xavg": -0.2522204742414215,
+          "front_xturf": -0.179682607632074,
+          "front_xdist": -0.28421866393957357,
+          "relative_front": 0.38800351322356486,
+          "advance": 0.022011805666708996,
+          "adv_hist": 0.48736162085526336
+        },
+        "D": {
+          "aq": -0.059057690310315006,
+          "mq": 0.36154118420947723,
+          "gap": -0.4917504005468275,
+          "history": -0.20056197933455613,
+          "front": 0.3814763700877315,
+          "front_hist": -0.29736738718525146,
+          "front_xavg": -0.26068799105365015,
+          "front_xturf": -0.16471678780472176,
+          "front_xdist": -0.2818569154059878,
+          "relative_front": 0.3876906662219535,
+          "advance": 0.012035704742018555,
+          "adv_hist": 0.48186525562718135,
+          "delta_x_relative": 0.012323512055125826,
+          "delta_x_advance": 0.06900576276698142
+        }
+      }
+    },
+    "final": {
+      "fixed": {
+        "contexts": 45,
+        "axis_events": 29,
+        "hole_events": 19,
+        "hole_n": 23,
+        "B1": {
+          "cand_hole": 6,
+          "cand_partner": 27,
+          "form_hit": 3,
+          "form_hole": 1,
+          "pair_hit": 3,
+          "pair_hole": 1,
+          "union_hole": 8,
+          "union_partner": 35,
+          "cand_hole_rate": 0.2608695652173913,
+          "union_hole_rate": 0.34782608695652173,
+          "cond_brier": 0.11798515408350561,
+          "cond_nll": 4.2253729096371355,
+          "axis_nll": 3.473347495963424,
+          "axis_q": 0.4543171378198445,
+          "union_size": 5.4222222222222225,
+          "cand_mass": 1.0435652686704733
+        },
+        "B2": {
+          "cand_hole": 6,
+          "cand_partner": 29,
+          "form_hit": 5,
+          "form_hole": 2,
+          "pair_hit": 4,
+          "pair_hole": 1,
+          "union_hole": 7,
+          "union_partner": 34,
+          "cand_hole_rate": 0.2608695652173913,
+          "union_hole_rate": 0.30434782608695654,
+          "cond_brier": 0.11805416133523325,
+          "cond_nll": 4.228020256719956,
+          "axis_nll": 3.4623565391838707,
+          "axis_q": 0.46508576932846707,
+          "union_size": 5.466666666666667,
+          "cand_mass": 1.0581299153219483
+        },
+        "C": {
+          "cand_hole": 6,
+          "cand_partner": 29,
+          "form_hit": 5,
+          "form_hole": 2,
+          "pair_hit": 5,
+          "pair_hole": 2,
+          "union_hole": 6,
+          "union_partner": 32,
+          "cand_hole_rate": 0.2608695652173913,
+          "union_hole_rate": 0.2608695652173913,
+          "cond_brier": 0.11694629055565221,
+          "cond_nll": 4.178816868601065,
+          "axis_nll": 3.4322354963205512,
+          "axis_q": 0.45931334435506416,
+          "union_size": 5.311111111111111,
+          "cand_mass": 1.0749583776765648
+        },
+        "D": {
+          "cand_hole": 6,
+          "cand_partner": 27,
+          "form_hit": 4,
+          "form_hole": 2,
+          "pair_hit": 5,
+          "pair_hole": 2,
+          "union_hole": 6,
+          "union_partner": 33,
+          "cand_hole_rate": 0.2608695652173913,
+          "union_hole_rate": 0.2608695652173913,
+          "cond_brier": 0.11675954863821737,
+          "cond_nll": 4.16758956614114,
+          "axis_nll": 3.4248521116800252,
+          "axis_q": 0.45839855925486644,
+          "union_size": 5.311111111111111,
+          "cand_mass": 1.075797334370416
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.05778334349599543,
+            "CI": [
+              -0.15721718047120048,
+              0.04293968475239747
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.04849538428339755,
+            "CI": [
+              -0.12585129268394563,
+              0.022602465162611662
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.06043069057881553,
+            "CI": [
+              -0.11979967007729221,
+              -0.007468124051755956
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.03750442750384375,
+            "CI": [
+              -0.08846830355306359,
+              0.008592756302018448
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.011227302459924308,
+            "CI": [
+              -0.041282129432532025,
+              0.014890897789872608
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.007383384640524164,
+            "CI": [
+              -0.025698255588020587,
+              0.009507754033198017
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "contexts": 151,
+        "axis_events": 62,
+        "hole_events": 38,
+        "hole_n": 48,
+        "B1": {
+          "cand_hole": 11,
+          "cand_partner": 56,
+          "form_hit": 11,
+          "form_hole": 5,
+          "pair_hit": 9,
+          "pair_hole": 2,
+          "union_hole": 16,
+          "union_partner": 72,
+          "cand_hole_rate": 0.22916666666666666,
+          "union_hole_rate": 0.3333333333333333,
+          "cond_brier": 0.1159350205709316,
+          "cond_nll": 4.316244939139787,
+          "axis_nll": 2.418292402424531,
+          "axis_q": 0.42812170588221987,
+          "union_size": 5.178807947019868,
+          "cand_mass": 0.9969518664410222
+        },
+        "B2": {
+          "cand_hole": 12,
+          "cand_partner": 60,
+          "form_hit": 13,
+          "form_hole": 6,
+          "pair_hit": 13,
+          "pair_hole": 4,
+          "union_hole": 14,
+          "union_partner": 71,
+          "cand_hole_rate": 0.25,
+          "union_hole_rate": 0.2916666666666667,
+          "cond_brier": 0.11542605787337637,
+          "cond_nll": 4.281606086960358,
+          "axis_nll": 2.4092566119306316,
+          "axis_q": 0.4300741109155272,
+          "union_size": 5.3907284768211925,
+          "cand_mass": 1.0156423719886678
+        },
+        "C": {
+          "cand_hole": 11,
+          "cand_partner": 60,
+          "form_hit": 14,
+          "form_hole": 6,
+          "pair_hit": 14,
+          "pair_hole": 5,
+          "union_hole": 12,
+          "union_partner": 66,
+          "cand_hole_rate": 0.22916666666666666,
+          "union_hole_rate": 0.25,
+          "cond_brier": 0.1151602531220072,
+          "cond_nll": 4.270269605783452,
+          "axis_nll": 2.388778521490492,
+          "axis_q": 0.4262125717909689,
+          "union_size": 5.377483443708609,
+          "cand_mass": 1.0301019908903204
+        },
+        "D": {
+          "cand_hole": 12,
+          "cand_partner": 59,
+          "form_hit": 14,
+          "form_hole": 6,
+          "pair_hit": 15,
+          "pair_hole": 5,
+          "union_hole": 12,
+          "union_partner": 68,
+          "cand_hole_rate": 0.25,
+          "union_hole_rate": 0.25,
+          "cond_brier": 0.11515538817396061,
+          "cond_nll": 4.270708874777357,
+          "axis_nll": 2.3906474748485897,
+          "axis_q": 0.4255464425168029,
+          "union_size": 5.377483443708609,
+          "cand_mass": 1.03596146569412
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": 0.020833333333333332,
+            "CI": [
+              -0.06666666666666667,
+              0.09615384615384616
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.04553606436242961,
+            "CI": [
+              -0.1322983327043372,
+              0.04963529509469714
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.027644927575941496,
+            "CI": [
+              -0.0689897211628515,
+              0.01477781372428832
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.010897212183000746,
+            "CI": [
+              -0.06035351992610248,
+              0.044725178404764435
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.01860913708204253,
+            "CI": [
+              -0.044663097738277716,
+              0.009233982614820918
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.020833333333333332,
+            "CI": [
+              0.0,
+              0.07692307692307693
+            ]
+          },
+          "cond_nll": {
+            "delta": 0.0004392689939048561,
+            "CI": [
+              -0.02167927797567893,
+              0.021840459266097387
+            ]
+          },
+          "axis_nll": {
+            "delta": 0.0018689533580971906,
+            "CI": [
+              -0.008192032973896857,
+              0.012024149492524365
+            ]
+          }
+        }
+      },
+      "hypothetical": {
+        "contexts": 453,
+        "axis_events": 453,
+        "hole_events": 284,
+        "hole_n": 346,
+        "B1": {
+          "cand_hole": 93,
+          "cand_partner": 432,
+          "form_hit": 94,
+          "form_hole": 38,
+          "pair_hit": 99,
+          "pair_hole": 36,
+          "union_hole": 126,
+          "union_partner": 535,
+          "cand_hole_rate": 0.26878612716763006,
+          "union_hole_rate": 0.36416184971098264,
+          "cond_brier": 0.11157433258708128,
+          "cond_nll": 4.297863001927063,
+          "axis_nll": 5.831341899194815,
+          "axis_q": 0.2504425116395851,
+          "union_size": 5.481236203090508,
+          "cand_mass": 1.001206477005451
+        },
+        "B2": {
+          "cand_hole": 88,
+          "cand_partner": 441,
+          "form_hit": 105,
+          "form_hole": 39,
+          "pair_hit": 103,
+          "pair_hole": 35,
+          "union_hole": 132,
+          "union_partner": 545,
+          "cand_hole_rate": 0.2543352601156069,
+          "union_hole_rate": 0.3815028901734104,
+          "cond_brier": 0.11145052825960354,
+          "cond_nll": 4.279783273049637,
+          "axis_nll": 5.805019803926467,
+          "axis_q": 0.2535653543635436,
+          "union_size": 5.631346578366446,
+          "cand_mass": 1.0167415305615182
+        },
+        "C": {
+          "cand_hole": 96,
+          "cand_partner": 451,
+          "form_hit": 106,
+          "form_hole": 42,
+          "pair_hit": 104,
+          "pair_hole": 41,
+          "union_hole": 131,
+          "union_partner": 543,
+          "cand_hole_rate": 0.2774566473988439,
+          "union_hole_rate": 0.3786127167630058,
+          "cond_brier": 0.11082976373383928,
+          "cond_nll": 4.252089219824377,
+          "axis_nll": 5.767289307266988,
+          "axis_q": 0.2570365952152218,
+          "union_size": 5.545253863134658,
+          "cand_mass": 1.0231228274215063
+        },
+        "D": {
+          "cand_hole": 96,
+          "cand_partner": 445,
+          "form_hit": 99,
+          "form_hole": 39,
+          "pair_hit": 106,
+          "pair_hole": 41,
+          "union_hole": 133,
+          "union_partner": 549,
+          "cand_hole_rate": 0.2774566473988439,
+          "union_hole_rate": 0.38439306358381503,
+          "cond_brier": 0.11086460650033149,
+          "cond_nll": 4.256413074140327,
+          "axis_nll": 5.773541907546474,
+          "axis_q": 0.25730107052565615,
+          "union_size": 5.547461368653422,
+          "cand_mass": 1.0267275885513618
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": 0.008670520231213872,
+            "CI": [
+              -0.044516985138004235,
+              0.05807689836823844
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.04144992778673643,
+            "CI": [
+              -0.08549224405053851,
+              0.0024489983052726418
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.05779999164834007,
+            "CI": [
+              -0.11955756244041867,
+              0.003916143833751609
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": 0.023121387283236993,
+            "CI": [
+              -0.008357192737430165,
+              0.05774927745664738
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.02337019890931032,
+            "CI": [
+              -0.05310966703946145,
+              0.006221277945875449
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.031477896379992,
+            "CI": [
+              -0.07242016570849628,
+              0.009196873644550152
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              -0.019581142512871068,
+              0.017241379310344827
+            ]
+          },
+          "cond_nll": {
+            "delta": 0.004323854315949955,
+            "CI": [
+              -0.009987177861112645,
+              0.01784579481100762
+            ]
+          },
+          "axis_nll": {
+            "delta": 0.006252600279487765,
+            "CI": [
+              -0.013699315341403458,
+              0.025018926811660618
+            ]
+          }
+        }
+      },
+      "all_races": {
+        "races": 151,
+        "horses": 2385,
+        "holes": 173,
+        "position_hist": 2098,
+        "advance_hist": 2094,
+        "B1": {
+          "brier": 0.1445207088878486,
+          "top3": 158,
+          "top4_hole": 42
+        },
+        "B2": {
+          "brier": 0.1442567694686346,
+          "top3": 162,
+          "top4_hole": 37
+        },
+        "C": {
+          "brier": 0.14331523260870155,
+          "top3": 162,
+          "top4_hole": 42
+        },
+        "D": {
+          "brier": 0.14338691929134606,
+          "top3": 159,
+          "top4_hole": 43
+        }
+      }
+    },
+    "2025": {
+      "fixed": {
+        "contexts": 28,
+        "axis_events": 20,
+        "hole_events": 12,
+        "hole_n": 13,
+        "B1": {
+          "cand_hole": 3,
+          "cand_partner": 19,
+          "form_hit": 2,
+          "form_hole": 0,
+          "pair_hit": 3,
+          "pair_hole": 1,
+          "union_hole": 4,
+          "union_partner": 25,
+          "cand_hole_rate": 0.23076923076923078,
+          "union_hole_rate": 0.3076923076923077,
+          "cond_brier": 0.11268883747055014,
+          "cond_nll": 4.075539913002411,
+          "axis_nll": 3.687116350846128,
+          "axis_q": 0.43825015574124926,
+          "union_size": 5.571428571428571,
+          "cand_mass": 1.0188252317932394
+        },
+        "B2": {
+          "cand_hole": 3,
+          "cand_partner": 21,
+          "form_hit": 4,
+          "form_hole": 1,
+          "pair_hit": 4,
+          "pair_hole": 1,
+          "union_hole": 3,
+          "union_partner": 25,
+          "cand_hole_rate": 0.23076923076923078,
+          "union_hole_rate": 0.23076923076923078,
+          "cond_brier": 0.11256954520111388,
+          "cond_nll": 4.090707155915583,
+          "axis_nll": 3.68978547228187,
+          "axis_q": 0.45783485735204493,
+          "union_size": 5.571428571428571,
+          "cand_mass": 1.0228194634950083
+        },
+        "C": {
+          "cand_hole": 3,
+          "cand_partner": 21,
+          "form_hit": 4,
+          "form_hole": 1,
+          "pair_hit": 5,
+          "pair_hole": 2,
+          "union_hole": 3,
+          "union_partner": 24,
+          "cand_hole_rate": 0.23076923076923078,
+          "union_hole_rate": 0.23076923076923078,
+          "cond_brier": 0.11180041056992436,
+          "cond_nll": 4.054974123780071,
+          "axis_nll": 3.6731182157648306,
+          "axis_q": 0.4479764936721232,
+          "union_size": 5.392857142857143,
+          "cand_mass": 1.0506098453342951
+        },
+        "D": {
+          "cand_hole": 3,
+          "cand_partner": 19,
+          "form_hit": 3,
+          "form_hole": 1,
+          "pair_hit": 5,
+          "pair_hole": 2,
+          "union_hole": 3,
+          "union_partner": 25,
+          "cand_hole_rate": 0.23076923076923078,
+          "union_hole_rate": 0.23076923076923078,
+          "cond_brier": 0.11179996591722256,
+          "cond_nll": 4.050955973185665,
+          "axis_nll": 3.666965695209618,
+          "axis_q": 0.44623739937918894,
+          "union_size": 5.357142857142857,
+          "cand_mass": 1.0512420399019542
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.02458393981674618,
+            "CI": [
+              -0.1315899810320832,
+              0.08766951279711248
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.020150655636509217,
+            "CI": [
+              -0.10653857743009862,
+              0.060085339766306256
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.03975118272991855,
+            "CI": [
+              -0.11833590727972361,
+              0.025851046606628486
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.022819777072252762,
+            "CI": [
+              -0.08990926428822991,
+              0.03765886940843463
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.004018150594405934,
+            "CI": [
+              -0.04271936129319378,
+              0.027525574742871862
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.00615252055521245,
+            "CI": [
+              -0.031711383281245516,
+              0.015910999198119162
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "contexts": 82,
+        "axis_events": 36,
+        "hole_events": 21,
+        "hole_n": 25,
+        "B1": {
+          "cand_hole": 7,
+          "cand_partner": 35,
+          "form_hit": 8,
+          "form_hole": 4,
+          "pair_hit": 8,
+          "pair_hole": 2,
+          "union_hole": 9,
+          "union_partner": 46,
+          "cand_hole_rate": 0.28,
+          "union_hole_rate": 0.36,
+          "cond_brier": 0.11330447181862612,
+          "cond_nll": 4.088396681152284,
+          "axis_nll": 2.4371265114753027,
+          "axis_q": 0.42426155717902075,
+          "union_size": 5.170731707317073,
+          "cand_mass": 1.0078402620162825
+        },
+        "B2": {
+          "cand_hole": 6,
+          "cand_partner": 36,
+          "form_hit": 9,
+          "form_hole": 4,
+          "pair_hit": 10,
+          "pair_hole": 3,
+          "union_hole": 7,
+          "union_partner": 45,
+          "cand_hole_rate": 0.24,
+          "union_hole_rate": 0.28,
+          "cond_brier": 0.11330337099052125,
+          "cond_nll": 4.09507877695822,
+          "axis_nll": 2.4507006132504157,
+          "axis_q": 0.4282469006116722,
+          "union_size": 5.414634146341464,
+          "cand_mass": 1.019634922636207
+        },
+        "C": {
+          "cand_hole": 6,
+          "cand_partner": 37,
+          "form_hit": 10,
+          "form_hole": 4,
+          "pair_hit": 11,
+          "pair_hole": 4,
+          "union_hole": 6,
+          "union_partner": 40,
+          "cand_hole_rate": 0.24,
+          "union_hole_rate": 0.24,
+          "cond_brier": 0.11326555494409919,
+          "cond_nll": 4.089284344833969,
+          "axis_nll": 2.4349294319858967,
+          "axis_q": 0.42886170961904474,
+          "union_size": 5.280487804878049,
+          "cand_mass": 1.0421991141457723
+        },
+        "D": {
+          "cand_hole": 6,
+          "cand_partner": 35,
+          "form_hit": 10,
+          "form_hole": 4,
+          "pair_hit": 11,
+          "pair_hole": 4,
+          "union_hole": 6,
+          "union_partner": 42,
+          "cand_hole_rate": 0.24,
+          "union_hole_rate": 0.24,
+          "cond_brier": 0.11340049692819616,
+          "cond_nll": 4.089661021927679,
+          "axis_nll": 2.4350943007443018,
+          "axis_q": 0.42755106895071715,
+          "union_size": 5.317073170731708,
+          "cand_mass": 1.0479170258959611
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": -0.04,
+            "CI": [
+              -0.16,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": 0.0012643407753945137,
+            "CI": [
+              -0.11313300747027158,
+              0.1277504781433511
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.0020322107310012166,
+            "CI": [
+              -0.055131003390948945,
+              0.0571612790856323
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.005417755030541131,
+            "CI": [
+              -0.0785165100074709,
+              0.07429497207836963
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.015606312506114566,
+            "CI": [
+              -0.05178383002725038,
+              0.023703800206256127
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": 0.0003766770937092052,
+            "CI": [
+              -0.030212005521236127,
+              0.0299902059943458
+            ]
+          },
+          "axis_nll": {
+            "delta": 0.0001648687584049326,
+            "CI": [
+              -0.013196396109038968,
+              0.013890956677317847
+            ]
+          }
+        }
+      },
+      "hypothetical": {
+        "contexts": 246,
+        "axis_events": 246,
+        "hole_events": 144,
+        "hole_n": 172,
+        "B1": {
+          "cand_hole": 53,
+          "cand_partner": 252,
+          "form_hit": 61,
+          "form_hole": 22,
+          "pair_hit": 63,
+          "pair_hole": 20,
+          "union_hole": 65,
+          "union_partner": 309,
+          "cand_hole_rate": 0.3081395348837209,
+          "union_hole_rate": 0.37790697674418605,
+          "cond_brier": 0.11008075770545936,
+          "cond_nll": 4.150722764385369,
+          "axis_nll": 5.62489674992111,
+          "axis_q": 0.26092020041708064,
+          "union_size": 5.455284552845528,
+          "cand_mass": 1.0015756616490301
+        },
+        "B2": {
+          "cand_hole": 43,
+          "cand_partner": 252,
+          "form_hit": 68,
+          "form_hole": 21,
+          "pair_hit": 63,
+          "pair_hole": 17,
+          "union_hole": 69,
+          "union_partner": 311,
+          "cand_hole_rate": 0.25,
+          "union_hole_rate": 0.4011627906976744,
+          "cond_brier": 0.10996186885616667,
+          "cond_nll": 4.132996009151121,
+          "axis_nll": 5.598958041597186,
+          "axis_q": 0.26380573641733873,
+          "union_size": 5.658536585365853,
+          "cand_mass": 1.0144801208682581
+        },
+        "C": {
+          "cand_hole": 47,
+          "cand_partner": 255,
+          "form_hit": 63,
+          "form_hole": 20,
+          "pair_hit": 63,
+          "pair_hole": 20,
+          "union_hole": 72,
+          "union_partner": 317,
+          "cand_hole_rate": 0.27325581395348836,
+          "union_hole_rate": 0.4186046511627907,
+          "cond_brier": 0.10953476722504192,
+          "cond_nll": 4.110702537618491,
+          "axis_nll": 5.568185225682547,
+          "axis_q": 0.26694994186557147,
+          "union_size": 5.58130081300813,
+          "cand_mass": 1.0259895839474782
+        },
+        "D": {
+          "cand_hole": 48,
+          "cand_partner": 245,
+          "form_hit": 57,
+          "form_hole": 18,
+          "pair_hit": 64,
+          "pair_hole": 21,
+          "union_hole": 75,
+          "union_partner": 319,
+          "cand_hole_rate": 0.27906976744186046,
+          "union_hole_rate": 0.436046511627907,
+          "cond_brier": 0.10963332032473165,
+          "cond_nll": 4.1184776072423155,
+          "axis_nll": 5.579317304096337,
+          "axis_q": 0.26709749491004364,
+          "union_size": 5.5772357723577235,
+          "cand_mass": 1.031508423304322
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": -0.029069767441860465,
+            "CI": [
+              -0.11176470588235295,
+              0.04849397590361435
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.032245157143053774,
+            "CI": [
+              -0.0937195866109224,
+              0.03037696759374967
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.04557944582477328,
+            "CI": [
+              -0.13094848363963935,
+              0.041882163071765184
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": 0.029069767441860465,
+            "CI": [
+              -0.006097560975609756,
+              0.08125
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.014518401908805852,
+            "CI": [
+              -0.05917195696611771,
+              0.028057229393250095
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.019640737500848948,
+            "CI": [
+              -0.08069763699640782,
+              0.038841317518025525
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.005813953488372093,
+            "CI": [
+              0.0,
+              0.022222222222222223
+            ]
+          },
+          "cond_nll": {
+            "delta": 0.007775069623824044,
+            "CI": [
+              -0.013988724689288773,
+              0.027240549920871764
+            ]
+          },
+          "axis_nll": {
+            "delta": 0.011132078413790006,
+            "CI": [
+              -0.018283537882817946,
+              0.038029396900428704
+            ]
+          }
+        }
+      },
+      "all_races": {
+        "races": 82,
+        "horses": 1285,
+        "holes": 86,
+        "position_hist": 1107,
+        "advance_hist": 1105,
+        "B1": {
+          "brier": 0.14184882694758813,
+          "top3": 93,
+          "top4_hole": 25
+        },
+        "B2": {
+          "brier": 0.1415468924093915,
+          "top3": 95,
+          "top4_hole": 19
+        },
+        "C": {
+          "brier": 0.14088733053808872,
+          "top3": 92,
+          "top4_hole": 22
+        },
+        "D": {
+          "brier": 0.1410877384930501,
+          "top3": 89,
+          "top4_hole": 22
+        }
+      }
+    },
+    "2026": {
+      "fixed": {
+        "contexts": 17,
+        "axis_events": 9,
+        "hole_events": 7,
+        "hole_n": 10,
+        "B1": {
+          "cand_hole": 3,
+          "cand_partner": 8,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 4,
+          "union_partner": 10,
+          "cand_hole_rate": 0.3,
+          "union_hole_rate": 0.4,
+          "cond_brier": 0.12975474655674007,
+          "cond_nll": 4.558335124380969,
+          "axis_nll": 3.1212576173330886,
+          "axis_q": 0.48078040241988385,
+          "union_size": 5.176470588235294,
+          "cand_mass": 1.098543128397659
+        },
+        "B2": {
+          "cand_hole": 3,
+          "cand_partner": 8,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 4,
+          "union_partner": 9,
+          "cand_hole_rate": 0.3,
+          "union_hole_rate": 0.4,
+          "cond_brier": 0.1302421971888319,
+          "cond_nll": 4.5331604807296735,
+          "axis_nll": 3.0877677081989274,
+          "axis_q": 0.4770284478778683,
+          "union_size": 5.294117647058823,
+          "cand_mass": 1.136597586048482
+        },
+        "C": {
+          "cand_hole": 3,
+          "cand_partner": 8,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 3,
+          "union_partner": 8,
+          "cand_hole_rate": 0.3,
+          "union_hole_rate": 0.3,
+          "cond_brier": 0.12838157941282524,
+          "cond_nll": 4.454022968203274,
+          "axis_nll": 3.0354874878240885,
+          "axis_q": 0.47798580430343734,
+          "union_size": 5.176470588235294,
+          "cand_mass": 1.1290662273260539
+        },
+        "D": {
+          "cand_hole": 3,
+          "cand_partner": 8,
+          "form_hit": 1,
+          "form_hole": 1,
+          "pair_hit": 0,
+          "pair_hole": 0,
+          "union_hole": 3,
+          "union_partner": 8,
+          "cand_hole_rate": 0.3,
+          "union_hole_rate": 0.3,
+          "cond_brier": 0.1277808435737614,
+          "cond_nll": 4.42677532826442,
+          "axis_nll": 3.026076797631287,
+          "axis_q": 0.4784287049324528,
+          "union_size": 5.235294117647059,
+          "cand_mass": 1.130364655411442
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.13155979611654933,
+            "CI": [
+              -0.3450383727988224,
+              0.0732775199755485
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.09518081970180188,
+            "CI": [
+              -0.23127339485296242,
+              0.03125813359614606
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.10638515246525326,
+            "CI": [
+              -0.17115398411196744,
+              -0.03201233957791376
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.06169091056764067,
+            "CI": [
+              -0.13227754495898245,
+              0.004585243882993891
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.027247639938854026,
+            "CI": [
+              -0.06242097690356359,
+              0.004811890514616667
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.009410690192802282,
+            "CI": [
+              -0.03534485463133626,
+              0.013261475267648851
+            ]
+          }
+        }
+      },
+      "shadow": {
+        "contexts": 69,
+        "axis_events": 26,
+        "hole_events": 17,
+        "hole_n": 23,
+        "B1": {
+          "cand_hole": 4,
+          "cand_partner": 21,
+          "form_hit": 3,
+          "form_hole": 1,
+          "pair_hit": 1,
+          "pair_hole": 0,
+          "union_hole": 7,
+          "union_partner": 26,
+          "cand_hole_rate": 0.17391304347826086,
+          "union_hole_rate": 0.30434782608695654,
+          "cond_brier": 0.11957731884335457,
+          "cond_nll": 4.631727142507097,
+          "axis_nll": 2.3959098380453527,
+          "axis_q": 0.4327091289787754,
+          "union_size": 5.188405797101449,
+          "cand_mass": 0.9818756264137389
+        },
+        "B2": {
+          "cand_hole": 6,
+          "cand_partner": 24,
+          "form_hit": 4,
+          "form_hole": 2,
+          "pair_hit": 3,
+          "pair_hole": 1,
+          "union_hole": 7,
+          "union_partner": 26,
+          "cand_hole_rate": 0.2608695652173913,
+          "union_hole_rate": 0.30434782608695654,
+          "cond_brier": 0.11836516278809882,
+          "cond_nll": 4.53987467004024,
+          "axis_nll": 2.3600043205071204,
+          "axis_q": 0.432245578233152,
+          "union_size": 5.36231884057971,
+          "cand_mass": 1.0101142249382289
+        },
+        "C": {
+          "cand_hole": 5,
+          "cand_partner": 23,
+          "form_hit": 4,
+          "form_hole": 2,
+          "pair_hit": 3,
+          "pair_hole": 1,
+          "union_hole": 6,
+          "union_partner": 26,
+          "cand_hole_rate": 0.21739130434782608,
+          "union_hole_rate": 0.2608695652173913,
+          "cond_brier": 0.11778368136834137,
+          "cond_nll": 4.520864582482735,
+          "axis_nll": 2.333932511916244,
+          "axis_q": 0.42306432103876296,
+          "union_size": 5.492753623188406,
+          "cand_mass": 1.0133521279212332
+        },
+        "D": {
+          "cand_hole": 6,
+          "cand_partner": 24,
+          "form_hit": 4,
+          "form_hole": 2,
+          "pair_hit": 4,
+          "pair_hole": 1,
+          "union_hole": 6,
+          "union_partner": 26,
+          "cand_hole_rate": 0.2608695652173913,
+          "union_hole_rate": 0.2608695652173913,
+          "cond_brier": 0.11758523759117288,
+          "cond_nll": 4.521390517184603,
+          "axis_nll": 2.3378266092913664,
+          "axis_q": 0.42316413284171633,
+          "union_size": 5.449275362318841,
+          "cand_mass": 1.0194076131069547
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": 0.08695652173913043,
+            "CI": [
+              0.0,
+              0.2
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.11033662532249378,
+            "CI": [
+              -0.2465168772503438,
+              0.026973747211285565
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.05808322875398646,
+            "CI": [
+              -0.12057542958895352,
+              0.0036566750534620038
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": 0.0,
+            "CI": [
+              0.0,
+              0.0
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.018484152855637134,
+            "CI": [
+              -0.08080953118008657,
+              0.06069548000069822
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.02217771121575401,
+            "CI": [
+              -0.05855971532308482,
+              0.017709819474504344
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": 0.043478260869565216,
+            "CI": [
+              0.0,
+              0.1559210526315782
+            ]
+          },
+          "cond_nll": {
+            "delta": 0.0005259347018680651,
+            "CI": [
+              -0.028324832746973734,
+              0.031146080062189243
+            ]
+          },
+          "axis_nll": {
+            "delta": 0.0038940973751227723,
+            "CI": [
+              -0.010003363911986444,
+              0.017297027004232458
+            ]
+          }
+        }
+      },
+      "hypothetical": {
+        "contexts": 207,
+        "axis_events": 207,
+        "hole_events": 140,
+        "hole_n": 174,
+        "B1": {
+          "cand_hole": 40,
+          "cand_partner": 180,
+          "form_hit": 33,
+          "form_hole": 16,
+          "pair_hit": 36,
+          "pair_hole": 16,
+          "union_hole": 61,
+          "union_partner": 226,
+          "cand_hole_rate": 0.22988505747126436,
+          "union_hole_rate": 0.3505747126436782,
+          "cond_brier": 0.11334930563480589,
+          "cond_nll": 4.472725313208498,
+          "axis_nll": 6.076682511375159,
+          "axis_q": 0.23799076555618448,
+          "union_size": 5.51207729468599,
+          "cand_mass": 1.0007677358348201
+        },
+        "B2": {
+          "cand_hole": 45,
+          "cand_partner": 189,
+          "form_hit": 37,
+          "form_hole": 18,
+          "pair_hit": 40,
+          "pair_hole": 18,
+          "union_hole": 63,
+          "union_partner": 234,
+          "cand_hole_rate": 0.25862068965517243,
+          "union_hole_rate": 0.3620689655172414,
+          "cond_brier": 0.11321965972455751,
+          "cond_nll": 4.454226108407294,
+          "axis_nll": 6.049904796839525,
+          "axis_q": 0.24139562496627975,
+          "union_size": 5.599033816425121,
+          "cand_mass": 1.0194290029506097
+        },
+        "C": {
+          "cand_hole": 49,
+          "cand_partner": 196,
+          "form_hit": 43,
+          "form_hole": 22,
+          "pair_hit": 41,
+          "pair_hole": 21,
+          "union_hole": 59,
+          "union_partner": 226,
+          "cand_hole_rate": 0.28160919540229884,
+          "union_hole_rate": 0.3390804597701149,
+          "cond_brier": 0.1123687450921202,
+          "cond_nll": 4.420113972590792,
+          "axis_nll": 6.003905752048495,
+          "axis_q": 0.2452555165872701,
+          "union_size": 5.502415458937198,
+          "cand_mass": 1.0197159573471628
+        },
+        "D": {
+          "cand_hole": 48,
+          "cand_partner": 200,
+          "form_hit": 42,
+          "form_hole": 21,
+          "pair_hit": 42,
+          "pair_hole": 20,
+          "union_hole": 58,
+          "union_partner": 230,
+          "cand_hole_rate": 0.27586206896551724,
+          "union_hole_rate": 0.3333333333333333,
+          "cond_brier": 0.1123278741293052,
+          "cond_nll": 4.42033638262782,
+          "axis_nll": 6.00435955222635,
+          "axis_q": 0.2456589429963841,
+          "union_size": 5.51207729468599,
+          "cand_mass": 1.0210460168159603
+        },
+        "D_minus_B1": {
+          "cand_hole_rate": {
+            "delta": 0.04597701149425287,
+            "CI": [
+              -0.012048192771084338,
+              0.10894341838029956
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.05238893058067814,
+            "CI": [
+              -0.11610814899320514,
+              0.005663079825085919
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.07232295914881075,
+            "CI": [
+              -0.1611543727630562,
+              0.008651427047201945
+            ]
+          }
+        },
+        "D_minus_B2": {
+          "cand_hole_rate": {
+            "delta": 0.017241379310344827,
+            "CI": [
+              -0.03074137062232299,
+              0.07142857142857142
+            ]
+          },
+          "cond_nll": {
+            "delta": -0.033889725779475056,
+            "CI": [
+              -0.0748409309439675,
+              0.006768244834030098
+            ]
+          },
+          "axis_nll": {
+            "delta": -0.04554524461317649,
+            "CI": [
+              -0.10258370688236139,
+              0.011296383693666192
+            ]
+          }
+        },
+        "D_minus_C": {
+          "cand_hole_rate": {
+            "delta": -0.005747126436781609,
+            "CI": [
+              -0.04372312470138555,
+              0.024390243902439025
+            ]
+          },
+          "cond_nll": {
+            "delta": 0.0002224100370271235,
+            "CI": [
+              -0.019493560859883314,
+              0.01946780808047087
+            ]
+          },
+          "axis_nll": {
+            "delta": 0.0004538001778532176,
+            "CI": [
+              -0.027290336348511923,
+              0.027746903277531793
+            ]
+          }
+        }
+      },
+      "all_races": {
+        "races": 69,
+        "horses": 1100,
+        "holes": 87,
+        "position_hist": 991,
+        "advance_hist": 989,
+        "B1": {
+          "brier": 0.14769598887482482,
+          "top3": 65,
+          "top4_hole": 17
+        },
+        "B2": {
+          "brier": 0.14747720307527137,
+          "top3": 67,
+          "top4_hole": 18
+        },
+        "C": {
+          "brier": 0.14620056550421245,
+          "top3": 70,
+          "top4_hole": 20
+        },
+        "D": {
+          "brier": 0.14611927908062533,
+          "top3": 70,
+          "top4_hole": 21
+        }
+      }
+    },
+    "gate": false
+  },
+  "historical_gate": false,
+  "production_gate": false
+}

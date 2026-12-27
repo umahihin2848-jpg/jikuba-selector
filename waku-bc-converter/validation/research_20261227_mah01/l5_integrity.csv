@@ -1,0 +1,13 @@
+,value
+l5_detail_pages,24
+dated_rows,536
+unparsed_rows,128
+parsed_rows,408
+chosen_rows,357
+l5_ambiguous_rows,0
+exact_L3_L5_pair_rows,278
+pair_same_I_and_L3,278
+L5_equals_S_plus_L3_within_one_point,277
+L3_P_equals_P5_plus_S_within_one_point,278
+L5_S_plus_L3_max_abs_diff,2
+pairs_after_target_cutoff,55
